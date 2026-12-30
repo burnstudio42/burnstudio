@@ -1,0 +1,348 @@
+#settingBBToggle .settings-app-badge { background: var(--color-slot-04); }
+#bbLarge { accent-color: var(--color-slot-04); }
+#texgenAiBBDialog .ui-switch { --color-slot-01: var(--color-slot-04); align-self: center; }
+#texgenAiBBSettings.is-on {
+  color: var(--color-slot-04);
+  border-color: var(--color-slot-04);
+  background: var(--color-surface-raised);
+}
+#bbImportInfo,
+#bbImportReason {
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+#bbImportInfo {
+  color: var(--color-text-muted);
+}
+#bbImport {
+  white-space: nowrap;
+}
+@media (max-width: 980px) {
+  #texgenLibrary:has(#bbImportLibrary:not([hidden])) .scene-library__controls {
+    gap: var(--space-1);
+  }
+  #texgenLibrary #bbImportLibrary,
+  #texgenLibrary #texgenProjectNew {
+    padding-inline: var(--space-2);
+  }
+  #bbCamera.select-input {
+    min-width: 0;
+    width: 94px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1180px) {
+  .slot-card {
+    padding: var(--space-3);
+    gap: var(--space-3);
+    min-height: 0;
+  }
+  .slot-card__title {
+    font-size: clamp(18px, 2.45vw, 26px);
+  }
+  .slot-card__meta-tag {
+    font-size: 10px;
+    text-align: right;
+  }
+  .slot-card__desc {
+    font-size: 13px;
+  }
+  .slot-format-chip {
+    font-size: 10px;
+    padding: 4px;
+  }
+  .slot-formats {
+    gap: 4px;
+  }
+  .slot-card__primary-btn {
+    padding-inline: var(--space-2);
+  }
+}
+.texgen:not(.is-bb) .bb-only,
+.is-bb:not(.bb-model) .bb-view-only,
+.is-bb :is(#texgenAiKind, #texgenAiCount, #texgenAiFind, #texgenSkinViewToggle, #texgenResizeOpen, .texgen-ai-tool-sep),
+.is-bb .texgen-bar__file > :not(#texgenPanelToggle, #texgenAdjustOpen, #bbPng, .bb-only),
+.is-bb:has(#bbEmpty:not([hidden])) #texgenAiSketch,
+.bb-model .texgen-bar__file,
+.bb-model .texgen-bar__view > :not(#bbFit, #bbCamera, #texgenUndo, #texgenRedo, #texgenAiToggle, #texgenGridLight, .schem-sep),
+.bb-model :is(.texgen-sidebar, #texgenStage, #texgenSplitter),
+.bb-model .texgen-footer > :not(.bb-only),
+.is-bb:not(.bb-model) #bbStats,
+.is-bb:not(.bb-model) #bbStatus:empty,
+.bb-model #bbPng {
+  display: none;
+}
+.texgen.is-bb {
+  --ai-accent: var(--color-slot-04);
+  --color-slot-02: var(--color-slot-04);
+}
+.is-bb .texgen-bar {
+  justify-content: flex-start;
+}
+.is-bb .texgen-bar__view {
+  margin-left: auto;
+}
+.is-bb .scene-segmented {
+  gap: 0;
+  border: 1px solid var(--color-border-control);
+  background: var(--color-canvas);
+}
+.is-bb .scene-segmented button {
+  height: var(--bar-size);
+  min-height: var(--bar-size);
+  border: 0;
+  background: transparent;
+  font-size: var(--type-caption);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding-inline: var(--space-3);
+}
+.is-bb .scene-segmented button + button {
+  border-left: 1px solid var(--color-border-hairline);
+}
+.is-bb .scene-segmented button[aria-pressed='true'],
+.is-bb .scene-segmented button[aria-pressed='true']:hover {
+  background: var(--color-surface-raised);
+  color: var(--color-slot-04);
+  box-shadow: inset 0 -2px var(--color-slot-04);
+}
+#bbCamera {
+  font-size: 13px;
+}
+.texgen.bb-model .texgen-workspace {
+  grid-template-columns: minmax(0, 1fr) var(--texgen-right-width, var(--texgen-inspector-width));
+  grid-template-rows: minmax(0, 1fr);
+}
+.texgen.bb-model .texgen-workspace.ai-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+.bb-model #bbView {
+  background: radial-gradient(circle, var(--color-border-control) 1px, transparent 1.3px) center / 20px 20px
+    var(--color-canvas);
+}
+.bb-model #bbView.light {
+  background: #e4e3df;
+}
+#bbCanvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+#bbCanvas:active {
+  cursor: grabbing;
+}
+.texgen-workspace:not(.ai-collapsed) #bbEmpty .texgen-actions:has(#bbAsk),
+.texgen-workspace:not(.ai-collapsed) #bbAnimateAsk {
+  display: none;
+}
+
+#bbEmpty {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(94%, 400px);
+  height: fit-content;
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+#bbEmpty svg {
+  color: var(--color-slot-04);
+}
+#bbEmpty p {
+  margin: 0;
+  max-width: 320px;
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+#bbEmpty .btn {
+  padding-inline: var(--space-3);
+}
+#bbEmpty .texgen-actions {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#bbEmpty .btn--secondary:hover {
+  color: var(--color-text);
+  background: var(--color-surface-raised);
+}
+#bbStatus {
+  margin-left: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 980px) {
+  .texgen.bb-model .texgen-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .is-bb .scene-segmented button {
+    padding-inline: 7px;
+    font-size: 11px;
+  }
+  .is-bb #texgenZoom {
+    width: 106px;
+  }
+}
+
+.bb-animation #bbView {
+  grid-template-rows: minmax(0, 1fr) auto;
+  container-type: inline-size;
+}
+#bbTimeline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background: var(--color-canvas);
+  border-top: 1px solid var(--color-border-hairline);
+  min-width: 0;
+}
+#bbTimeline [hidden], #bbTimeline[hidden] { display: none; }
+#bbTimeline .scene-anim-btn[aria-pressed="true"] {
+  border-color: var(--color-slot-04);
+  color: var(--color-slot-04);
+  background: var(--color-surface-raised);
+}
+#bbTimeline .scene-anim-btn { white-space: nowrap; }
+#bbClips {
+  width: var(--view-select-width);
+  flex-shrink: 1;
+  text-overflow: ellipsis;
+}
+#bbScrub {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--color-slot-04);
+  cursor: pointer;
+}
+#bbTime { white-space: nowrap; }
+@container (max-width: 540px) {
+  #bbTimeline { flex-wrap: wrap; gap: var(--space-1); }
+  #bbClips { flex: 1; }
+  #bbScrub { order: 1; flex-basis: 60%; }
+  #bbTime { order: 2; }
+}
+
+
+.bb-display #bbView {
+  grid-template-columns: auto minmax(0, 1fr);
+  container-type: inline-size;
+}
+#bbDisplayPanel {
+  --color-slot-01: var(--color-slot-04);
+  touch-action: pan-y;
+}
+.bb-display #bbView, .bb-display #bbView.light {
+  --tile-a: var(--color-surface-raised);
+  --tile-b: color-mix(in srgb, var(--tile-a), var(--color-surface) 45%);
+  background: conic-gradient(var(--tile-a) 25%,var(--tile-b) 0 50%,var(--tile-a) 0 75%,var(--tile-b) 0) center / 32px 32px;
+}
+.bb-display #bbView.light {
+  --tile-a: #e4e3df;
+  --tile-b: #dcdad6;
+}
+#bbDisplayPanel { width: clamp(272px, 30cqw, 328px); }
+#bbDisplayPanel .texgen-skin3d__section { padding: var(--space-2) var(--space-3); }
+#bbSlotTitle { color: var(--color-text); }
+#bbReferenceTitle { font-weight: 500; text-align: right; }
+.bb-display-tabs { display: flex; }
+.bb-display-tabs button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 0 1 11.111%;
+  min-width: 0;
+  height: var(--space-8);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+.bb-display-tabs svg { width: 18px; height: 18px; }
+.bb-display-tabs button:hover {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+}
+.bb-display-tabs button[aria-pressed=true] {
+  background: var(--color-surface-raised);
+  color: var(--color-slot-04);
+  box-shadow: inset 0 -2px var(--color-slot-04);
+}
+.bb-display-tabs .is-set::after {
+  content: "";
+  position: absolute;
+  right: 1px;
+  top: 1px;
+  width: 4px;
+  height: 4px;
+  background: var(--color-slot-04);
+}
+@container (max-width: 540px) {
+  #bbDisplayPanel { width: min(226px, 58cqw); }
+  #bbDisplayPanel .texgen-skin3d__section { padding-inline: var(--space-1); }
+  .bb-display-tabs svg { width: 16px; height: 16px; }
+}
+#bbDisplayPanel .texgen-skin3d__seg {
+  display: flex;
+  margin-top: var(--space-2);
+}
+#bbDisplayPanel .texgen-skin3d__seg button {
+  font-size: var(--type-caption);
+  flex: 1 1 auto;
+}
+#bbDisplayPanel .texgen-skin3d__seg button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+#bbDisplayPanel .texgen-skin3d__link:disabled { visibility: hidden; }
+#bbDisplayPanel .texgen-skin3d__axis-row {
+  grid-template-columns: var(--space-6) minmax(0, 1fr) calc(var(--space-8) + var(--space-8) + var(--space-2));
+}
+#bbDisplayPanel .scene-range-num {
+  width: 100%;
+  height: var(--space-6);
+  padding-inline: var(--space-1);
+  font-size: var(--type-caption);
+}
+#bbDisplayPanel .scene-lock-btn { margin-right: auto; }
+#bbSlotFields { order: 2; }
+#bbSlotFields .texgen-skin3d__section { border-bottom: 1px solid var(--color-border-hairline); }
+#bbDisplayPanel .texgen-skin3d__axis { color: var(--color-text-muted); }
+#bbDisplayPanel .texgen-skin3d__axis:hover { color: var(--color-slot-04); }
+#bbDisplayPanel input[type=range] {
+  width: 100%;
+  height: var(--space-6);
+  margin: 0;
+  appearance: none;
+  border: none;
+  background: transparent;
+  accent-color: var(--color-slot-04);
+  touch-action: none;
+  cursor: pointer;
+}
+#bbDisplayPanel input[type=range]::-webkit-slider-runnable-track {
+  height: 3px;
+  background: var(--color-border-subtle);
+}
+#bbDisplayPanel input[type=range]::-webkit-slider-thumb {
+  appearance: none;
+  margin-top: -6px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid var(--color-slot-04);
+  border-radius: 50%;
+  background: var(--color-surface);
+}
+#bbDisplayPanel input[type=range]:is(:hover,:active,:focus-visible)::-webkit-slider-thumb {
+  background: var(--color-slot-04);
+}
+@media (max-width: 860px) {
+  .is-bb .scene-segmented button { padding-inline: var(--space-1); font-size: 10px; }
+  .is-bb #bbImport { padding-inline: var(--space-1); }
+}
+

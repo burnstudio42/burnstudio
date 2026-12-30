@@ -1,0 +1,131 @@
+/* BurnStudio Launcher Design Tokens */
+
+@font-face {
+  font-family: "Pixelify Sans";
+  src: url("../assets/fonts/PixelifySans.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("../assets/fonts/Outfit-VariableFont_wght.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bahnschrift";
+  src: local("Bahnschrift");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Fonts */
+  --font-ui: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-brand: "Pixelify Sans", "Outfit", "Segoe UI", system-ui, sans-serif;
+
+  /* Type scale */
+  --type-brand: 21px;
+  --type-slot-title: 26px;
+  --type-h2: 18px;
+  --type-body: 14px;
+  --type-label: 12px;
+  --type-caption: 11px;
+
+  /* Colors (Dark Theme anchored on #050505 & BurnStudioLogo.png) */
+  --color-canvas: #050505;
+  --color-surface: #0C0C0E;
+  --color-surface-raised: #141417;
+  --color-surface-elevated: #1B1B20;
+  --color-text: #F5F4F2;
+  --color-text-primary: var(--color-text);
+  --color-text-muted: #A3A19D;
+  --color-text-secondary: var(--color-text-muted);
+  --color-text-subtle: #858380;
+  --color-border-hairline: #242429;
+  --color-border-subtle: #383840;
+  --color-border-control: #606068;
+  --color-border-strong: #858380;
+
+  --color-action: #F5F4F2;
+  --color-on-action: #050505;
+  --color-focus: #FDAF4B;
+
+  --color-slot-01: #F57C4C;
+  --color-slot-02: #FDAF4B;
+  --color-slot-03: #E85A4F;
+  --color-slot-04: #168fd5;
+
+  --color-success: #4ADE80;
+  --color-danger: #E85A4F;
+  --color-scene-matte: #212125;
+  --color-scene-axis-x: #ff8283;
+  --color-scene-axis-y: #88d783;
+  --color-scene-axis-z: #86bafc;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-sharp: 0px;
+  --radius-subtle: 2px;
+  --radius-xs: var(--radius-subtle);
+
+  /* Sizes */
+  --header-height: 52px;
+  --footer-height: 36px;
+  --control-height: 38px;
+  --btn-height: 40px;
+  --bar-size: 36px;
+  --view-select-width: clamp(136px, 11.5vw, 160px);
+  --scene-inspector-width: 332px;
+  --texgen-panel-width: 224px;
+  --schem-panel-width: 264px;
+  --texgen-inspector-width: 400px;
+  --color-skin-matte: #43434a;
+  --color-skin-view-light: #f7f7f8;
+  --color-skin-view-dot: #caced4;
+
+  /* Shadows (overlays only) */
+  --shadow-overlay: 0 18px 48px rgb(0 0 0 / 0.78);
+
+  /* Motion tokens */
+  --ui-press-down: 75ms;
+  --ui-release: 180ms;
+  --ui-hover: 140ms;
+  --ui-focus: 140ms;
+  --ui-state: 180ms;
+  --ui-ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --ui-ease-color: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ui-focus-ring: var(--color-focus);
+}
+
+/* Font overrides */
+html[data-font="bahnschrift"] {
+  --font-ui: "Bahnschrift", "Outfit", "Segoe UI", system-ui, sans-serif;
+}
+
+html[data-font="outfit"] {
+  --font-ui: "Outfit", "Segoe UI", system-ui, sans-serif;
+}
+
+html[data-font="segoe"] {
+  --font-ui: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html[data-font="mono"] {
+  --font-ui: "Consolas", "Cascadia Mono", ui-monospace, monospace;
+}

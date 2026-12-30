@@ -1,0 +1,2354 @@
+<!doctype html>
+<html lang="en" data-font="outfit">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BurnStudio</title>
+  <link rel="icon" type="image/png" href="assets/brand/BurnStudioLogo.png" />
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/interaction-kit.css" />
+  <link rel="stylesheet" href="styles/app.css" />
+  <link rel="stylesheet" href="styles/scene.css" />
+  <link rel="stylesheet" href="styles/texgen.css" />
+  <link rel="stylesheet" href="styles/schembuild.css" />
+  <link rel="stylesheet" href="styles/bbenchgen.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="header-left" data-tauri-drag-region>
+        <div class="brand-cell" data-tauri-drag-region>
+          <img class="brand-logo" src="assets/brand/BurnStudioLogo.png" alt="" width="28" height="28" data-tauri-drag-region />
+          <span class="brand-wordmark" data-tauri-drag-region>BurnStudio</span>
+        </div>
+        <div id="launcherTitle" class="suite-cell" data-tauri-drag-region>
+          <span id="suitePill" class="suite-pill" data-tauri-drag-region>LAUNCHER</span>
+        </div>
+        <div id="sceneTitle" class="suite-cell scene-title" data-tauri-drag-region hidden>
+          <span id="workspaceIndex" class="slot-index-badge slot-index-badge--ember" data-tauri-drag-region>01</span>
+          <h1 id="sceneHeading" tabindex="-1" data-tauri-drag-region>Scene Creator</h1>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <div id="texgenHeaderActions" class="scene-header-actions" hidden>
+          <button id="texgenBack" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            <span>Launcher</span>
+          </button>
+          <select id="texgenProjectSelect" class="select-input ui-field" aria-label="Canvases"></select>
+          <button type="button" id="texgenSave" class="btn btn--sm btn--primary ui-press ui-focus" data-texgen-label="saveFull" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            <span data-texgen-text="saveFull">Save</span>
+          </button>
+          <button type="button" id="bbExport" class="btn btn--sm btn--primary ui-press ui-focus" disabled hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            <span>.bbmodel</span>
+          </button>
+          <button type="button" id="schemExport" class="btn btn--sm btn--primary ui-press ui-focus" disabled hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            <span data-sb="export">Export</span>
+          </button>
+        </div>
+        <div id="sceneHeaderActions" class="scene-header-actions" hidden>
+          <button id="sceneBack" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+            <span id="sceneBackLabel">Launcher</span>
+          </button>
+          <select id="sceneProjectSelect" class="select-input ui-field" aria-label="Scenes" disabled></select>
+          <button id="sceneExport" class="btn btn--sm btn--primary ui-press ui-focus" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>
+            <span data-scene-text="export">Export</span>
+          </button>
+        </div>
+        <div class="header-cell view-switch-cell" role="group" aria-label="View mode" data-launcher-chrome>
+          <button id="btnViewGrid" type="button" class="view-btn ui-press ui-press--on-dark ui-focus" aria-pressed="true">GRID</button>
+          <button id="btnViewTable" type="button" class="view-btn ui-press ui-press--on-dark ui-focus" aria-pressed="false">TABLE</button>
+        </div>
+
+        <div class="header-cell">
+          <button id="btnSettings" type="button" class="header-icon-btn ui-press ui-press--on-dark ui-focus" aria-label="Settings">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="window-controls-cell">
+          <button id="btnWinMin" type="button" class="win-btn ui-press ui-press--on-dark ui-focus" aria-label="Minimize">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <line x1="2" y1="6" x2="10" y2="6" />
+            </svg>
+          </button>
+          <button id="btnWinMax" type="button" class="win-btn ui-press ui-press--on-dark ui-focus" aria-label="Maximize">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <rect x="2.25" y="2.25" width="7.5" height="7.5" />
+            </svg>
+          </button>
+          <button id="btnWinClose" type="button" class="win-btn win-btn--close ui-press ui-press--on-dark ui-focus" aria-label="Close">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+              <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="launcherMain" class="app-main app-main--launcher">
+      <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;">BurnStudio</h1>
+
+      <div class="launcher-content">
+        <div class="section-rail">
+          <span id="sectionRailTitle" class="section-rail__title">01 / EDITORS</span>
+          <span id="sectionRailCount" class="section-rail__count">4 EDITORS</span>
+        </div>
+
+        <section id="catalogStage" class="catalog-stage" aria-label="Editors">
+          <div id="modulesGrid" class="modules-grid"></div>
+
+          <div id="tableWrap" class="table-wrap" hidden>
+            <table class="modules-table">
+              <thead>
+                <tr>
+                  <th id="thIndex" scope="col">#</th>
+                  <th id="thModule" scope="col">EDITOR</th>
+                  <th id="thDesc" scope="col">DESCRIPTION</th>
+                  <th id="thTarget" scope="col">FORMATS</th>
+                  <th id="thActions" scope="col" style="text-align:right;">ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="modulesTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer id="launcherFooter" class="app-footer">
+      <div id="footerStatus" class="footer-status" role="status" aria-live="polite"></div>
+    </footer>
+
+    <main id="texgenLibrary" class="scene-library" aria-labelledby="texgenLibraryHeading" hidden>
+      <header class="scene-library__head">
+        <h2 id="texgenLibraryHeading" tabindex="-1">Canvases</h2>
+        <div class="scene-library__controls">
+          <div class="search-wrap">
+            <input id="texgenLibrarySearch" type="search" class="search-input ui-field" placeholder="Search…" aria-label="Search" autocomplete="off" />
+            <button id="texgenLibrarySearchClear" type="button" class="search-clear ui-press ui-press--on-dark ui-focus" aria-label="Clear search" hidden>
+              <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5" /><line x1="9.5" y1="2.5" x2="2.5" y2="9.5" /></svg>
+            </button>
+          </div>
+          <select id="texgenLibrarySort" class="select-input ui-field" aria-label="Sort projects">
+            <option value="recent">Recent</option>
+            <option value="name">Name A–Z</option>
+          </select>
+          <button type="button" class="btn btn--secondary ui-press ui-focus" id="bbImportLibrary" data-bb="importModel" hidden></button>
+          <button id="texgenProjectNew" type="button" class="btn btn--primary ui-press ui-focus" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New canvas</span>
+          </button>
+        </div>
+      </header>
+      <p id="texgenLibraryStatus" class="scene-library__status" role="status" hidden></p>
+      <button id="texgenLibraryRetry" type="button" class="btn btn--secondary ui-press ui-focus" hidden>Try again</button>
+      <ul id="texgenProjectGrid" class="scene-library__grid"></ul>
+      <div id="texgenCardMenu" class="slot-menu" popover>
+        <button id="texgenMenuRename" type="button" class="slot-menu__item ui-focus">Rename</button>
+        <button id="texgenMenuDelete" type="button" class="slot-menu__item slot-menu__item--danger ui-focus">Delete</button>
+      </div>
+      <dialog id="texgenDeleteDialog" class="bc-dialog ui-pop-in" aria-labelledby="texgenDeleteTitle">
+        <form id="texgenDeleteForm">
+          <header class="dialog-head"><h2 id="texgenDeleteTitle" class="dialog-title">Delete canvas?</h2></header>
+          <div class="dialog-body"><span id="texgenDeleteName"></span></div>
+          <footer class="dialog-foot"><div class="dialog-foot__right">
+            <button type="button" id="texgenDeleteCancel" class="btn btn--secondary ui-press ui-focus" autofocus>Cancel</button>
+            <button type="submit" id="texgenDeleteConfirm" class="btn btn--danger ui-press ui-focus">Delete</button>
+          </div></footer>
+        </form>
+      </dialog>
+    </main>
+      <input id="bbImportFile" type="file" accept=".bbmodel,.png,.jpg,.jpeg,.webp" multiple hidden />
+      <dialog id="bbImportError" class="bc-dialog ui-pop-in" aria-labelledby="bbImportErrorTitle">
+        <form method="dialog">
+          <header class="dialog-head"><h2 class="dialog-title" id="bbImportErrorTitle" data-bb="importFailed"></h2></header>
+          <div class="dialog-body" id="bbImportReason"></div>
+          <footer class="dialog-foot"><div class="dialog-foot__right"><button type="submit" class="btn btn--primary ui-press ui-focus" autofocus>OK</button></div></footer>
+        </form>
+      </dialog>
+      <dialog id="texgenProjectDialog" class="bc-dialog ui-pop-in" aria-labelledby="texgenProjectDialogTitle">
+        <form id="texgenProjectForm" autocomplete="off" novalidate>
+          <header class="dialog-head"><h2 id="texgenProjectDialogTitle" class="dialog-title">New canvas</h2></header>
+          <div class="dialog-body">
+            <label class="field"><span id="texgenProjectNameLabel">Name</span><input id="texgenProjectName" class="text-input ui-field" maxlength="80" autocomplete="off" spellcheck="false" required /></label>
+            <div id="bbImportInfo" role="status" hidden></div>
+            <div class="texgen-size-fields" id="texgenProjectSize">
+              <label class="field"><span id="texgenProjectWidthLabel">Width, px</span><input id="texgenProjectWidth" type="number" class="text-input ui-field" min="16" max="512" value="16" /></label>
+              <label class="field"><span id="texgenProjectHeightLabel">Height, px</span><input id="texgenProjectHeight" type="number" class="text-input ui-field" min="16" max="512" value="16" /></label>
+            </div>
+            <label class="field" id="schemPresetField" hidden>
+              <span id="schemPresetLabel">Starting template</span>
+              <select id="schemProjectPreset" class="select-input ui-field"></select>
+            </label>
+          </div>
+          <footer class="dialog-foot"><div class="dialog-foot__right">
+            <button type="button" id="texgenProjectCancel" class="btn btn--secondary ui-press ui-focus">Cancel</button>
+            <button type="submit" id="texgenProjectSubmit" class="btn btn--primary ui-press ui-focus">Create</button>
+          </div></footer>
+        </form>
+      </dialog>
+
+    <main id="texgenEditor" class="texgen" aria-labelledby="sceneHeading" hidden>
+      <header class="texgen-bar">
+        <div class="texgen-actions bb-only">
+          <div class="scene-tools scene-segmented">
+            <button type="button" id="bbModel" class="scene-tool ui-press ui-focus" data-bb="model"></button>
+            <button type="button" id="bbTexture" class="scene-tool ui-press ui-focus" data-bb="texture"></button>
+            <button type="button" id="bbAnimation" class="scene-tool ui-press ui-focus" data-bb="animation" aria-controls="bbTimeline" disabled></button>
+            <button type="button" id="bbDisplay" class="scene-tool ui-press ui-focus" data-bb="display" aria-controls="bbDisplayPanel" disabled></button>
+          </div>
+          <span class="texgen-bar__sep bb-view-only" aria-hidden="true"></span>
+          <button type="button" id="bbImport" class="btn btn--secondary ui-press ui-focus bb-view-only" data-bb="importModel"></button>
+        </div>
+        <div class="texgen-actions schem-only schem-bar-left">
+          <button type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" id="schemPalette" aria-expanded="true" aria-controls="schemSidebar">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M9 4v16"/></svg>
+            <span data-sb="blocks">Blocks</span>
+          </button>
+          <span class="texgen-bar__sep" aria-hidden="true"></span>
+          <div class="schem-split">
+            <button type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" id="schemExample">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+              <span data-sb="example">Example</span>
+            </button>
+            <button type="button" class="scene-tool texgen-icon ui-press ui-press--on-dark ui-focus" id="schemExamplePick" popovertarget="schemExampleMenu" data-sb-label="chooseExample" aria-haspopup="menu">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+          </div>
+          <button type="button" class="btn btn--secondary scene-tool--danger ui-press ui-press--on-dark ui-focus" id="schemClear">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+            <span data-sb="clear">Clear</span>
+          </button>
+        </div>
+        <div class="texgen-actions schem-only schem-bar-modes">
+          <div class="scene-tools" role="group" data-sb-label="toolsGroup">
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb="orbit" data-sb-tool="orbit" aria-pressed="true"></button>
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb="place" data-sb-tool="place" aria-pressed="false"></button>
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb="erase" data-sb-tool="erase" aria-pressed="false"></button>
+            <button type="button" id="schemSelect" class="scene-tool ui-press ui-press--on-dark ui-focus" aria-pressed="false" aria-controls="schemCanvas" data-sb-label="selectArea" disabled>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1" stroke-dasharray="3 3"/></svg>
+              <span data-sb="selectShort">Area</span>
+            </button>
+          </div>
+        </div>
+        <div class="texgen-actions texgen-bar__file">
+          <span class="texgen-bar__sep bb-only" aria-hidden="true"></span>
+          <button type="button" id="texgenPanelToggle" class="scene-tool texgen-icon ui-press ui-press--on-dark ui-focus" aria-expanded="true" aria-controls="texgenSidebar" data-texgen-label="toggleTools">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M9 4v16"/></svg>
+          </button>
+          <span class="texgen-bar__sep texgen-only" aria-hidden="true"></span>
+          <div id="texgenSkinViewToggle" class="scene-tools scene-segmented texgen-skin-view-switch" role="group" data-skin3d-label="viewMode" hidden>
+            <button type="button" id="texgenSkinView2d" class="scene-tool ui-press ui-press--on-dark ui-focus" data-skin-view-btn="2d" aria-pressed="true">2D</button>
+            <button type="button" id="texgenSkinView3d" class="scene-tool ui-press ui-press--on-dark ui-focus" data-skin-view-btn="3d" aria-pressed="false">3D</button>
+          </div>
+          <button type="button" id="texgenOpen" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-texgen-label="openFull">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M4 17v3h16v-3M12 15V3m-5 5 5-5 5 5"/></svg>
+            <span data-texgen-text="openFull">Open</span>
+          </button>
+          <input id="texgenFile" type="file" accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp,image/*" hidden />
+          <button type="button" id="texgenItemsOpen" class="btn btn--secondary ui-press ui-press--on-dark ui-focus">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+            <span data-texgen-text="items">Items</span>
+          </button>
+          <button type="button" id="texgenAdjustOpen" class="btn btn--secondary ui-press ui-press--on-dark ui-focus">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" stroke="none"/></svg>
+            <span data-texgen-text="adjust">Colors</span>
+          </button>
+          <button type="button" id="bbPng" class="btn btn--secondary ui-press ui-focus bb-only">PNG</button>
+          <button type="button" id="texgenResizeOpen" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-texgen-label="resize">16 × 16</button>
+        </div>
+        <div class="texgen-actions texgen-bar__view">
+          <button id="schemFlyCam" type="button" class="btn btn--secondary schem-only ui-press ui-press--on-dark ui-focus" aria-pressed="false" aria-controls="schemCanvas" disabled></button>
+          <button type="button" id="schemFit" class="scene-tool texgen-icon schem-only ui-press ui-press--on-dark ui-focus" data-sb-label="fit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <select id="schemCamera" class="select-input ui-field schem-only" data-sb-label="camera">
+            <option value="free" data-sb="free" disabled></option>
+            <option value="angle" selected>3/4</option>
+            <option value="front" data-sb="front"></option>
+            <option value="right" data-sb="right"></option>
+            <option value="top" data-sb="above"></option>
+          </select>
+          <button type="button" id="bbFit" class="scene-tool texgen-icon ui-press ui-press--on-dark ui-focus bb-only bb-view-only">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <select id="bbCamera" class="select-input ui-field bb-only bb-view-only">
+            <option value="angle">3/4</option>
+            <option value="front" data-bb="front"></option>
+            <option value="side" data-bb="side"></option>
+            <option value="back" data-bb="back"></option>
+            <option value="top" data-bb="top"></option>
+            <option value="free" data-bb="free" disabled></option>
+          </select>
+          <button type="button" id="texgenGridToggle" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon texgen-bar-2d-only" data-texgen-label="grid" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zm0 8h16M12 4v16"/></svg>
+          </button>
+          <select id="texgenZoom" class="select-input ui-field texgen-bar-2d-only" data-texgen-label="zoom">
+            <option value="fit" data-texgen-text="fit">Fit</option>
+            <option value="8">800%</option>
+            <option value="16">1600%</option>
+            <option value="24">2400%</option>
+            <option value="32">3200%</option>
+          </select>
+          <button type="button" id="texgenSkin3dCamReset" class="scene-tool texgen-icon texgen-bar-3d-only ui-focus" data-skin3d-label="camReset">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <select id="texgenSkin3dCamera" class="select-input ui-field texgen-bar-3d-only" data-skin3d-label="cameraGroup">
+            <option value="free" data-skin3d-text="freeCam" disabled></option>
+            <option value="front" data-skin3d-text="camFront"></option>
+            <option value="angled" data-skin3d-text="cam34" selected></option>
+            <option value="back" data-skin3d-text="camBack"></option>
+          </select>
+          <button type="button" id="texgenGridLight" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-label="lightBackground" aria-pressed="false" aria-controls="texgenBoard texgenSkin3dViewport">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2m0 14v2M3 12h2m14 0h2M6 6l1.5 1.5m9 9L18 18m0-12-1.5 1.5m-9 9L6 18"/></svg>
+          </button>
+          <span class="texgen-bar__sep schem-sep" aria-hidden="true"></span>
+          <button type="button" id="texgenUndo" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-label="undo" aria-keyshortcuts="Control+Z" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 4 10l5 5M4 10h10a5 5 0 0 1 0 10h-2"/></svg>
+          </button>
+          <button type="button" id="texgenRedo" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-label="redo" aria-keyshortcuts="Control+Shift+Z" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5 5 5-5 5m5-5H10a5 5 0 0 0 0 10h2"/></svg>
+          </button>
+          <span class="texgen-bar__sep schem-sep" aria-hidden="true"></span>
+          <button type="button" id="texgenAiToggle" class="btn btn--secondary ui-press ui-focus" aria-controls="texgenAiPanel" aria-expanded="true" data-ai="chatToggle">AI Chat</button>
+        </div>
+      </header>
+      <div id="schemExampleMenu" class="slot-menu" popover></div>
+      <div class="texgen-workspace">
+        <section id="bbView" class="texgen-stage bb-only bb-view-only">
+          <aside id="bbDisplayPanel" class="texgen-skin3d__panel" hidden>
+            <section class="texgen-skin3d__section">
+              <div class="texgen-skin3d__sec-head">
+                <span id="bbSlotTitle"></span>
+                <button type="button" id="bbSlotReset" class="texgen-skin3d__link ui-focus" data-bd="reset"></button>
+              </div>
+              <div id="bbSlot" class="bb-display-tabs" role="group"></div>
+              <div class="texgen-skin3d__seg">
+                <button type="button" id="bbSlotFit" class="ui-press ui-press--on-dark ui-focus" data-bd="fit"></button>
+                <button type="button" id="bbSlotCopy" class="ui-press ui-press--on-dark ui-focus" data-bd="copy"></button>
+                <button type="button" id="bbSlotPaste" class="ui-press ui-press--on-dark ui-focus" data-bd="paste" disabled></button>
+              </div>
+            </section>
+            <section class="texgen-skin3d__section" id="bbReferencePanel">
+              <div class="texgen-skin3d__sec-head"><span data-bd="reference"></span><span id="bbReferenceTitle"></span></div>
+              <div id="bbReferenceType" class="bb-display-tabs" role="group"></div>
+            </section>
+            <div id="bbSlotFields"></div>
+            <section id="bbPoseRow" class="texgen-skin3d__section">
+                <div class="texgen-skin3d__sec-head">
+                  <label for="bbPose" data-bd="pose"></label>
+                  <output for="bbPose" id="bbPoseValue"></output>
+                </div>
+                <input id="bbPose" type="range" min="-90" max="180" step="0.5" class="ui-focus" />
+            </section>
+            <section class="texgen-skin3d__section">
+              <button type="button" id="bbSlotJava" class="texgen-skin3d__pill ui-press ui-press--on-dark ui-focus" data-bd="java"></button>
+            </section>
+          </aside>
+          <canvas id="bbCanvas" tabindex="0"></canvas>
+          <div id="bbTimeline" hidden>
+            <div id="bbTransport" class="scene-anim-transport" role="group"></div>
+            <select id="bbClips" class="select-input scene-anim-select ui-field"></select>
+            <input id="bbScrub" class="ui-focus" type="range" min="0" max="1" step="1" value="0" />
+            <span id="bbTime" class="scene-anim-time"></span>
+            <button id="bbDemo" type="button" class="scene-tool scene-anim-btn ui-press ui-focus" data-bb="demo"></button>
+            <button id="bbAnimateAsk" type="button" class="scene-tool scene-anim-btn ui-press ui-focus" data-bb="animate"></button>
+          </div>
+          <div id="bbEmpty">
+            <svg width="60" height="64" viewBox="0 0 60 64" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true">
+              <path d="M30 3 56 17V47L30 61 4 47V17ZM4 17 30 31 56 17M30 31V61M17 10 43 24V54M43 10 17 24V54M4 32 30 46 56 32"/>
+            </svg>
+            <h2 class="dialog-title" data-bb="start"></h2>
+            <p data-bb="intro"></p>
+            <div class="texgen-actions">
+              <button type="button" id="bbAsk" class="btn btn--primary ui-press ui-focus" data-bb="ask"></button>
+              <button type="button" id="bbReference" class="btn btn--secondary ui-press ui-focus" data-bb="reference"></button>
+            </div>
+            <div class="texgen-actions">
+              <button type="button" id="bbCameraSample" class="btn btn--secondary ui-press ui-focus" data-bb="camera"></button>
+              <button type="button" id="bbHeadphones" class="btn btn--secondary ui-press ui-focus" data-bb="headphones"></button>
+              <button type="button" id="bbSample" class="btn btn--secondary ui-press ui-focus" data-bb="example"></button>
+            </div>
+          </div>
+        </section>
+        <aside class="schem-only" id="schemSidebar">
+          <section class="schem-section schem-section--brush">
+            <div class="schem-section__head">
+              <span class="schem-section__title" data-sb="activeBlock">Active block</span>
+              <code id="schemSelectedId" class="schem-selected-id"></code>
+            </div>
+            <div class="schem-row">
+              <button type="button" id="schemSelected" class="scene-tool scene-block-tile ui-press ui-press--on-dark ui-focus" disabled>
+                <canvas width="32" height="32" aria-hidden="true"></canvas><span></span>
+              </button>
+              <button type="button" id="schemFavorite" class="scene-tool texgen-icon ui-press ui-press--on-dark ui-focus" data-sb-label="favorite" aria-pressed="false" disabled>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg>
+              </button>
+            </div>
+            <div class="schem-orient">
+              <div class="schem-orient__row">
+                <span class="schem-orient__label" data-sb="rotation">Rotation</span>
+                <div class="scene-tools scene-tools--compact scene-tools--4" role="group" data-sb-label="rotation">
+                  <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb-rot="0" aria-pressed="true">0°</button>
+                  <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb-rot="90" aria-pressed="false">90°</button>
+                  <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb-rot="180" aria-pressed="false">180°</button>
+                  <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb-rot="270" aria-pressed="false">270°</button>
+                </div>
+                <select id="schemRotation" class="select-input ui-field" data-sb-label="rotation" hidden>
+                  <option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option>
+                </select>
+              </div>
+              <div class="schem-orient__row">
+                <span class="schem-orient__label" data-sb="halfLabel">Half</span>
+                <div class="scene-tools scene-tools--compact scene-tools--2" role="group" data-sb-label="halfLabel">
+                  <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" id="schemHalfBottom" data-sb="bottom" aria-pressed="true" disabled>Bottom</button>
+                  <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" id="schemHalf" data-sb="top" aria-pressed="false" disabled>Top</button>
+                </div>
+              </div>
+            </div>
+          </section>
+          <section class="schem-section schem-section--filters">
+            <div class="search-wrap schem-search-wrap">
+              <input type="search" class="text-input ui-field" id="schemSearch" data-sb-label="search" autocomplete="off" />
+              <button type="button" id="schemSearchClear" class="search-clear ui-press ui-press--on-dark ui-focus" data-sb-label="clearSearch" hidden>
+                <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5" /><line x1="9.5" y1="2.5" x2="2.5" y2="9.5" /></svg>
+              </button>
+            </div>
+            <div class="scene-tools scene-tools--compact scene-tools--4 schem-quick-tabs" role="group" data-sb-label="category">
+              <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb-quick="all" data-sb="quickAll" aria-pressed="true">All</button>
+              <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb-quick="used" data-sb="quickUsed" aria-pressed="false">Used</button>
+              <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb-quick="favorites" data-sb="quickFav" aria-pressed="false">★</button>
+              <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb-quick="recent" data-sb="quickRecent" aria-pressed="false">Recent</button>
+            </div>
+            <div class="schem-row">
+              <select id="schemCategory" class="select-input ui-field" data-sb-label="category"></select>
+              <output id="schemMatches" for="schemCategory schemSearch"></output>
+              <button type="button" id="schemLayout" class="scene-tool texgen-icon ui-press ui-press--on-dark ui-focus" data-sb-label="list" aria-pressed="false" aria-controls="schemList">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg>
+              </button>
+            </div>
+          </section>
+          <div id="schemList" class="scene-block-list is-grid" data-sb-label="blocks"></div>
+        </aside>
+        <div id="schemSplitter" class="texgen-splitter schem-only" role="separator" aria-orientation="vertical" tabindex="0" data-sb-label="sidebar"></div>
+        <section id="schemView" class="schem-only texgen-stage">
+          <canvas id="schemGrid" aria-hidden="true"></canvas>
+          <canvas id="schemCanvas" class="ui-focus" tabindex="0" data-sb-label="viewport"></canvas>
+          <canvas id="schemGuide" aria-hidden="true"></canvas>
+          <canvas id="schemOutline" aria-hidden="true"></canvas>
+          <div id="schemScope" hidden>
+            <span class="schem-scope__badge" data-sb="aiScopeTag">AI</span>
+            <button type="button" id="schemRange" class="scene-tool ui-press ui-press--on-dark ui-focus" data-sb-label="bounds"></button>
+            <button type="button" id="schemDeselect" class="scene-tool texgen-icon ui-press ui-press--on-dark ui-focus" data-sb-label="deselect">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+            </button>
+          </div>
+          <div id="schemHotbar" role="group" data-sb-label="hotbar" hidden></div>
+          <div id="schemNotice" role="status"><span></span><button type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" data-sb="retry" hidden></button></div>
+        </section>
+        <aside class="texgen-sidebar" id="texgenSidebar">
+        <div class="texgen-tools" role="group" data-texgen-label="tools">
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="pencil" data-texgen-label="pencil" aria-keyshortcuts="B" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4M4 20l5-1 12-12-4-4L5 15z"/></svg>
+          </button>
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="eraser" data-texgen-label="eraser" aria-keyshortcuts="E" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 9-9 7 7-9 9H8l-4-4zm4-4 8 8m-5 3h10"/></svg>
+          </button>
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="fill" data-texgen-label="fill" aria-keyshortcuts="G" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 9 9m-4-6-7 7 5 5h4l7-7-5-5zM4 14h13m3 2s2 2 2 3a2 2 0 0 1-4 0c0-1 2-3 2-3Z"/></svg>
+          </button>
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="eyedropper" data-texgen-label="eyedropper" aria-keyshortcuts="I" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 7 4 4m-6-2 2-2 3-3a2 2 0 0 1 3 3l-3 3-2 2m-3-1-6 6-1 3 3-1 6-6"/></svg>
+          </button>
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="line" data-texgen-label="line" aria-keyshortcuts="L" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5"/></svg>
+          </button>
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="rectangle" data-texgen-label="rectangle" aria-keyshortcuts="R" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="12"/></svg>
+          </button>
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="ellipse" data-texgen-label="ellipse" aria-keyshortcuts="O" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="8" ry="7"/></svg>
+          </button>
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="gradient" data-texgen-label="gradient" aria-keyshortcuts="D" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14"/><path d="M8 5v14m4-14v14m4-11v8"/></svg>
+          </button>
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="marquee" data-texgen-label="marquee" aria-keyshortcuts="M" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" stroke-dasharray="3 2"/></svg>
+          </button>
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="wand" data-texgen-label="wand" aria-keyshortcuts="W" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 18 11-11 3 3L7 21zM12 5V2m6 3 2-2m0 11h3M5 8h4m-2-2v4m13 7v4m-2-2h4"/></svg>
+          </button>
+          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus texgen-icon" data-texgen-tool="blur" data-texgen-label="blur" aria-keyshortcuts="J" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c-3 4-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-3-7-6-11Z"/><path d="M9 14a3 3 0 0 0 3 3"/></svg>
+          </button>
+        </div>
+          <section class="texgen-panel" id="texgenToolOptions">
+            <div class="scene-range texgen-range" id="texgenSizeOptions">
+              <label for="texgenBrush" data-texgen-text="brush">Brush size</label>
+              <span class="scene-range-box"><input id="texgenBrushValue" class="scene-range-num ui-focus" type="number" min="1" max="16" value="1" data-texgen-label="brush" /> px</span>
+              <input id="texgenBrush" class="ui-focus" type="range" min="1" max="16" step="1" value="1" />
+            </div>
+            <div class="scene-range texgen-range" id="texgenBlurOptions" hidden>
+              <label for="texgenBlur" data-texgen-text="strength">Strength</label>
+              <span class="scene-range-box"><input id="texgenBlurValue" class="scene-range-num ui-focus" type="number" min="1" max="100" value="50" data-texgen-label="strength" /> %</span>
+              <input id="texgenBlur" class="ui-focus" type="range" min="1" max="100" value="50" />
+            </div>
+            <div class="scene-range texgen-range" id="texgenOpacityOptions">
+              <label for="texgenOpacity" data-texgen-text="opacity">Opacity</label>
+              <span class="scene-range-box"><input id="texgenOpacityValue" class="scene-range-num ui-focus" type="number" min="0" max="100" value="100" data-texgen-label="opacity" /> %</span>
+              <input id="texgenOpacity" class="ui-focus" type="range" min="0" max="100" value="100" />
+            </div>
+            <label id="texgenShapeOptions" class="texgen-invert" hidden><input id="texgenShapeFill" type="checkbox" class="ui-focus" /><span data-texgen-text="shapeFill">Fill shape</span></label>
+            <div id="texgenWandOptions" class="texgen-gradient-options" hidden>
+              <div class="scene-range texgen-range">
+                <label for="texgenTolerance" data-texgen-text="tolerance">Tolerance</label>
+                <span class="scene-range-box"><input id="texgenToleranceValue" class="scene-range-num ui-focus" type="number" min="0" max="255" value="0" data-texgen-label="tolerance" /></span>
+                <input id="texgenTolerance" class="ui-focus" type="range" min="0" max="255" value="0" />
+              </div>
+              <label class="texgen-invert"><input id="texgenWandConnected" type="checkbox" class="ui-focus" checked /><span data-texgen-text="connected">Contiguous</span></label>
+              <label class="texgen-invert"><input id="texgenWandDiagonal" type="checkbox" class="ui-focus" /><span data-texgen-text="diagonal">Include diagonals</span></label>
+            </div>
+            <div class="texgen-gradient-options" id="texgenGradientOptions" hidden>
+              <label class="texgen-color-option"><span data-texgen-text="gradientEnd">End color</span><input id="texgenGradientEnd" type="color" class="ui-focus" value="#101014" /></label>
+              <label class="field"><span data-texgen-text="gradientType">Gradient type</span>
+                <select id="texgenGradientType" class="select-input ui-field">
+                  <option value="linear" data-texgen-text="linear">Linear</option><option value="radial" data-texgen-text="radial">Radial</option>
+                </select>
+              </label>
+              <label class="field"><span data-texgen-text="dither">Dithering</span>
+                <select id="texgenDither" class="select-input ui-field">
+                  <option value="0" data-texgen-text="smooth">None</option><option value="2">Bayer 2 × 2</option><option value="4">Bayer 4 × 4</option><option value="8">Bayer 8 × 8</option>
+                </select>
+              </label>
+            </div>
+          </section>
+          <section class="texgen-panel" aria-labelledby="texgenPaletteTitle">
+            <div class="texgen-palette-head">
+              <h2 id="texgenPaletteTitle" data-texgen-text="palette">Palette</h2>
+              <button type="button" id="texgenAddColor" class="scene-tool texgen-palette-action ui-focus" data-texgen-label="addColor"><span aria-hidden="true">+</span></button>
+              <button type="button" id="texgenRemoveColor" class="scene-tool texgen-palette-action ui-focus" data-texgen-label="removeColor" disabled><span aria-hidden="true">−</span></button>
+            </div>
+            <div class="texgen-color-row">
+              <input id="texgenColor" type="color" class="ui-focus" data-texgen-label="color" value="#FDAF4B" />
+              <input id="texgenHex" type="text" class="text-input ui-field" data-texgen-label="hex" maxlength="7" spellcheck="false" autocomplete="off" value="#FDAF4B" />
+            </div>
+            <div id="texgenSwatches" class="texgen-swatches" role="group" aria-labelledby="texgenPaletteTitle"></div>
+          </section>
+        </aside>
+        <div id="texgenSplitter" class="texgen-splitter" role="separator" aria-orientation="vertical" tabindex="0" data-texgen-label="sidebar"></div>
+        <section id="texgenStage" class="texgen-stage" data-texgen-label="canvas" data-skin-view="2d">
+          <div id="texgenCanvasPane" class="texgen-canvas-pane">
+            <div class="texgen-board texgen-checker" id="texgenBoard">
+            <canvas id="texgenCanvas" width="16" height="16" tabindex="0" class="ui-focus" data-texgen-label="canvas"></canvas>
+            <div class="texgen-grid" id="texgenGrid" aria-hidden="true" hidden></div>
+            <canvas class="texgen-hover" id="texgenHover" aria-hidden="true" hidden></canvas>
+            <div class="texgen-selection" id="texgenSelection" hidden>
+              <svg id="texgenSelectionOutline" aria-hidden="true"><path/><path/></svg>
+              <div id="texgenSelectionHandles">
+                <button type="button" class="ui-focus" data-corner="tl" data-texgen-label="resizeTopLeft"></button>
+                <button type="button" class="ui-focus" data-corner="tr" data-texgen-label="resizeTopRight"></button>
+                <button type="button" class="ui-focus" data-corner="bl" data-texgen-label="resizeBottomLeft"></button>
+                <button type="button" class="ui-focus" data-corner="br" data-texgen-label="resizeBottomRight"></button>
+                <button type="button" class="texgen-rotate-zone" data-rotate="tl" data-texgen-label="rotateSelection"></button>
+                <button type="button" class="texgen-rotate-zone" data-rotate="tr" data-texgen-label="rotateSelection"></button>
+                <button type="button" class="texgen-rotate-zone" data-rotate="bl" data-texgen-label="rotateSelection"></button>
+                <button type="button" class="texgen-rotate-zone" data-rotate="br" data-texgen-label="rotateSelection"></button>
+                <button type="button" class="texgen-rotate-top ui-focus" data-rotate="top" data-texgen-label="rotateSelection"></button>
+              </div>
+            </div>
+            <div class="texgen-cursor" id="texgenCursor" aria-hidden="true" hidden></div>
+          </div>
+          </div>
+          <div id="texgenSkin3dStage" class="texgen-skin3d" hidden>
+            <div class="texgen-skin3d__main">
+              <output id="texgenSkin3dExportStatus" class="texgen-skin3d__export-status" role="status"></output>
+              <div id="texgenSkin3dViewport" class="texgen-skin3d__viewport">
+                <canvas id="texgenSkin3dCanvas" class="texgen-skin3d__canvas" tabindex="0"></canvas>
+                <canvas id="texgenSkin3dOverlay" class="texgen-skin3d__overlay" aria-hidden="true"></canvas>
+                <div id="texgenSkin3dEmpty" class="texgen-skin3d__empty" hidden>
+                  <p id="texgenSkin3dEmptyText"></p>
+                  <div class="texgen-skin3d__empty-actions">
+                    <button type="button" id="texgenSkin3dBack2d" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-skin3d-text="back2d">Back to 2D UV</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <aside id="texgenSkin3dPanel" class="texgen-skin3d__panel">
+              <div class="texgen-skin3d__section">
+                <div id="texgenSkin3dTools" class="texgen-skin3d__seg" role="group" data-skin3d-label="toolsGroup">
+                  <button type="button" class="ui-press ui-press--on-dark ui-focus" data-skin3d-tool="orbit" data-skin3d-text="toolOrbit" aria-pressed="true">Orbit</button>
+                  <button type="button" class="ui-press ui-press--on-dark ui-focus" data-skin3d-tool="move" data-skin3d-text="toolMove" aria-pressed="false">Move</button>
+                  <button type="button" class="ui-press ui-press--on-dark ui-focus" data-skin3d-tool="rotate" data-skin3d-text="toolRotate" aria-pressed="false">Rotate</button>
+                </div>
+                <div class="texgen-skin3d__options">
+                  <button type="button" id="texgenSkin3dOuter" class="texgen-skin3d__pill ui-press ui-press--on-dark ui-focus" data-skin3d-text="outerLayer" aria-pressed="true">Outer layer</button>
+                  <button type="button" id="texgenSkin3dSlim" class="texgen-skin3d__pill ui-press ui-press--on-dark ui-focus" data-skin3d-text="slimArms" aria-pressed="false">Slim arms</button>
+                </div>
+                <button type="button" id="texgenSkin3dExport" class="texgen-skin3d__pill ui-press ui-press--on-dark ui-focus" data-skin3d-text="exportModel" hidden></button>
+              </div>
+              <div class="texgen-skin3d__section">
+                <div class="texgen-skin3d__sec-head">
+                  <span data-skin3d-text="posesLabel">Poses</span>
+                <button type="button" id="texgenSkin3dResetAll" class="texgen-skin3d__link ui-focus" data-skin3d-text="resetAll">Reset pose</button>
+                </div>
+                <div id="texgenSkin3dPoses" class="texgen-skin3d__poses">
+                  <button type="button" class="ui-focus" data-skin3d-pose="idle" data-skin3d-text="poseIdle">Idle</button>
+                  <button type="button" class="ui-focus" data-skin3d-pose="walk" data-skin3d-text="poseWalk">Walk</button>
+                  <button type="button" class="ui-focus" data-skin3d-pose="wave" data-skin3d-text="poseWave">Wave</button>
+                  <button type="button" class="ui-focus" data-skin3d-pose="sit" data-skin3d-text="poseSit">Sit</button>
+                </div>
+              </div>
+              <div class="texgen-skin3d__section">
+                <div class="texgen-skin3d__sec-head">
+                  <span data-skin3d-text="limbsTitle">Limbs</span>
+                  <button type="button" id="texgenSkin3dShowAll" class="texgen-skin3d__link ui-focus" data-skin3d-text="showAll" hidden>Show all</button>
+                </div>
+                <div id="texgenSkin3dLimbList" class="texgen-skin3d__limbs"></div>
+              </div>
+              <div id="texgenSkin3dTransform" hidden class="texgen-skin3d__section">
+                <div class="texgen-skin3d__sec-head">
+                  <span id="texgenSkin3dActiveName"></span>
+                  <button type="button" id="texgenSkin3dClear" class="texgen-skin3d__link ui-focus" data-skin3d-label="clearSelection">×</button>
+                  <button type="button" id="texgenSkin3dResetPart" class="texgen-skin3d__link ui-focus" data-skin3d-text="resetPart">Reset limb</button>
+                </div>
+                <div id="texgenSkin3dAxes" class="texgen-skin3d__seg">
+                  <button type="button" data-axis-mode="rotate" data-skin3d-text="rotationLabel"></button>
+                  <button type="button" data-axis-mode="move" data-skin3d-text="positionLabel"></button>
+                </div>
+                <div id="texgenSkin3dRotation" class="texgen-skin3d__sliders">
+                  <div class="texgen-skin3d__axis-row">
+                    <button type="button" id="texgenSkin3dRotXZero" class="texgen-skin3d__axis is-x" title="0°">X</button>
+                    <input type="range" id="texgenSkin3dRotX" min="-180" max="180" step="1" value="0" />
+                    <span id="texgenSkin3dRotXVal" class="texgen-skin3d__val">0°</span>
+                  </div>
+                  <div class="texgen-skin3d__axis-row">
+                    <button type="button" id="texgenSkin3dRotYZero" class="texgen-skin3d__axis is-y" title="0°">Y</button>
+                    <input type="range" id="texgenSkin3dRotY" min="-180" max="180" step="1" value="0" />
+                    <span id="texgenSkin3dRotYVal" class="texgen-skin3d__val">0°</span>
+                  </div>
+                  <div class="texgen-skin3d__axis-row">
+                    <button type="button" id="texgenSkin3dRotZZero" class="texgen-skin3d__axis is-z" title="0°">Z</button>
+                    <input type="range" id="texgenSkin3dRotZ" min="-180" max="180" step="1" value="0" />
+                    <span id="texgenSkin3dRotZVal" class="texgen-skin3d__val">0°</span>
+                  </div>
+                </div>
+                <div id="texgenSkin3dPosition" class="texgen-skin3d__sliders" hidden>
+                  <div class="texgen-skin3d__axis-row">
+                    <button type="button" id="texgenSkin3dPosXZero" class="texgen-skin3d__axis is-x" title="0">X</button>
+                    <input type="range" id="texgenSkin3dPosX" min="-16" max="16" step="0.5" value="0" />
+                    <span id="texgenSkin3dPosXVal" class="texgen-skin3d__val">0</span>
+                  </div>
+                  <div class="texgen-skin3d__axis-row">
+                    <button type="button" id="texgenSkin3dPosYZero" class="texgen-skin3d__axis is-y" title="0">Y</button>
+                    <input type="range" id="texgenSkin3dPosY" min="-16" max="16" step="0.5" value="0" />
+                    <span id="texgenSkin3dPosYVal" class="texgen-skin3d__val">0</span>
+                  </div>
+                  <div class="texgen-skin3d__axis-row">
+                    <button type="button" id="texgenSkin3dPosZZero" class="texgen-skin3d__axis is-z" title="0">Z</button>
+                    <input type="range" id="texgenSkin3dPosZ" min="-16" max="16" step="0.5" value="0" />
+                    <span id="texgenSkin3dPosZVal" class="texgen-skin3d__val">0</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+        <div id="texgenAiSplitter" class="texgen-splitter texgen-splitter--right" role="separator" aria-orientation="vertical" tabindex="0" data-ai-label="resizePanel"></div>
+        <aside class="texgen-inspector texgen-ai" id="texgenAiPanel" aria-labelledby="texgenAiTitle">
+          <header class="texgen-ai-head">
+            <div class="texgen-ai-head-info">
+              <div class="texgen-ai-head-top">
+                <h2 id="texgenAiTitle" data-ai="title">Texture AI</h2>
+                <button type="button" id="texgenAiModelPill" class="texgen-ai-model-pill ui-press ui-press--on-dark ui-focus" data-ai-title="settings">
+                  <span class="texgen-ai-dot" aria-hidden="true"></span>
+                  <span id="texgenAiModelPillText" data-ai="noModelShort"></span>
+                </button>
+              </div>
+            </div>
+            <div class="texgen-ai-head-actions">
+              <button type="button" id="texgenAiClear" class="texgen-ai-icon-btn ui-press ui-press--on-dark ui-focus" data-ai-title="newChat" data-ai-label="newChat">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button type="button" id="texgenAiSettings" class="texgen-ai-icon-btn ui-press ui-press--on-dark ui-focus" data-ai-title="settings" data-ai-label="settings">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+              </button>
+              <button type="button" id="texgenAiClose" class="texgen-ai-icon-btn texgen-ai-close ui-press ui-press--on-dark ui-focus" data-ai-title="done" data-ai-label="done">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"/></svg>
+              </button>
+            </div>
+          </header>
+          <div id="texgenAiSetupBanner" class="texgen-ai-banner" hidden>
+            <span id="texgenAiBannerText" class="texgen-ai-banner__text"></span>
+            <button type="button" id="texgenAiBannerBtn" class="btn btn--sm btn--primary ui-press ui-focus" data-ai="configure"></button>
+          </div>
+          <div id="texgenAiLog" class="texgen-ai-log" role="log" tabindex="0" aria-labelledby="texgenAiTitle"></div>
+          <form id="texgenAiForm" class="texgen-ai-form" autocomplete="off">
+            <div class="texgen-ai-composer">
+              <div id="texgenAiAttachments" class="texgen-ai-attachments"></div>
+              <div id="texgenAiExtendSkinRow" class="texgen-skin-options" hidden>
+                <label data-ai-title="extendHint"><input type="checkbox" id="texgenAiExtendSkin"><span data-ai="extendSkin"></span></label>
+                <label data-ai-title="styleHint"><input type="checkbox" id="texgenAiSkinStyle"><span data-ai="skinStyle"></span></label>
+              </div>
+              <div id="texgenAiReferences" class="texgen-ai-attachments"></div>
+              <div id="texgenAiBuildContext" class="texgen-ai-context-row" hidden></div>
+              <div id="texgenAiGuiControls" class="texgen-ai-gui-layout" hidden>
+                <button id="texgenAiGuiPreview" type="button" class="texgen-ai-gui-preview ui-press ui-press--on-dark ui-focus" data-ai-label="guiPreview" data-ai-title="guiPreview"><canvas aria-hidden="true"></canvas></button>
+                <div class="field texgen-ai-gui-picker-field">
+                  <span data-ai="guiLayout"></span>
+                  <button id="texgenAiGuiLayout" type="button" class="select-input texgen-ai-gui-picker-btn ui-press ui-press--on-dark ui-focus" aria-haspopup="dialog" aria-expanded="false" data-ai-label="guiLayout">
+                    <span id="texgenAiGuiLayoutName" class="texgen-ai-gui-picker-btn__name"></span>
+                    <span id="texgenAiGuiLayoutSize" class="texgen-ai-gui-picker-btn__meta"></span>
+                    <svg class="texgen-ai-gui-picker-btn__chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                </div>
+                <button id="texgenAiGuiOpen" type="button" class="btn btn--secondary btn--sm ui-press ui-press--on-dark ui-focus" data-ai="guiOpen" data-ai-title="guiOpenHint" hidden></button>
+              </div>
+              <div class="texgen-ai-prompt-row">
+                <textarea id="texgenAiPrompt" class="texgen-ai-input ui-focus" rows="2" maxlength="4000" autocomplete="off" data-ai-label="prompt"></textarea>
+                <button type="button" class="texgen-ai-tool ui-press ui-press--on-dark ui-focus" id="voiceMic" hidden aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg>
+                </button>
+              </div>
+              <span id="voiceLive" role="status" hidden></span>
+              <input id="texgenAiFile" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden />
+              <div class="texgen-ai-toolbar">
+                <div class="texgen-ai-tool-group">
+                  <button id="texgenAiAttach" type="button" class="texgen-ai-tool ui-press ui-press--on-dark ui-focus" data-ai-title="attachHint" data-ai-label="attach">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                  </button>
+                  <button id="schemCityOpen" type="button" class="schem-only texgen-ai-tool ui-press ui-press--on-dark ui-focus">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>
+                  </button>
+                  <button id="texgenAiSketch" type="button" class="texgen-ai-tool ui-press ui-press--on-dark ui-focus" data-ai-title="sketchHint" data-ai-label="sketch">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="1"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                    <span id="texgenAiSketchText" class="texgen-ai-tool__label" hidden></span>
+                  </button>
+                  <button id="texgenAiFind" type="button" class="texgen-ai-tool ui-press ui-press--on-dark ui-focus" data-ai-title="referencesHint" data-ai-label="references">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                  </button>
+                  <span class="texgen-ai-tool-sep" aria-hidden="true"></span>
+                  <button id="texgenAiSkinSettings" type="button" class="texgen-ai-tool ui-press ui-press--on-dark ui-focus" aria-haspopup="dialog" aria-controls="texgenAiSkinDialog" data-ai-label="skinSettings" data-ai-title="skinSettings" hidden>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3h8v4M4 7h16v7h-4M8 14H4V7m4 0v14h8V7m-8 7h8m-4 0v7"/></svg>
+                  </button>
+                  <button id="texgenAiBBSettings" type="button" class="texgen-ai-tool is-labeled ui-press ui-press--on-dark ui-focus" aria-haspopup="dialog" aria-controls="texgenAiBBDialog" aria-expanded="false" hidden>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+                    <span class="texgen-ai-tool__label" data-bb="modelSettings"></span>
+                  </button>
+                  <select id="texgenAiKind" class="select-input texgen-ai-select ui-field" data-ai-label="textureType">
+                    <option value="item" data-ai="item"></option><option value="block" data-ai="block"></option><option value="gui">GUI</option><option value="skin" data-ai="skin"></option>
+                  </select>
+                  <select id="texgenAiCount" class="select-input texgen-ai-select ui-field" data-ai-label="variants">
+                    <option value="1" data-ai="var1"></option><option value="2" data-ai="var2"></option><option value="3" data-ai="var3"></option><option value="4" data-ai="var4"></option><option value="0" data-ai="chatMode"></option>
+                  </select>
+                </div>
+                <div class="texgen-ai-submit-group">
+                  <button id="texgenAiSend" type="submit" hidden></button>
+                  <button id="texgenAiGenerate" type="submit" class="btn btn--sm btn--primary texgen-ai-send-btn ui-press ui-focus" data-ai-label="send" data-ai-title="send">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                  </button>
+                  <button id="texgenAiCancel" type="button" class="btn btn--sm btn--danger texgen-ai-send-btn ui-press ui-focus" data-ai-label="stop" data-ai-title="stop" hidden>
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <output id="texgenAiStatus" class="texgen-ai-status" role="status"></output>
+          </form>
+        </aside>
+      </div>
+      <dialog id="texgenAiBBDialog" class="bc-dialog texgen-skin-settings ui-pop-in" aria-labelledby="texgenAiBBDialogTitle">
+        <header class="dialog-head">
+          <h2 id="texgenAiBBDialogTitle" class="dialog-title" data-bb="generationSettings"></h2>
+          <button type="button" class="dialog-close ui-focus" data-ai-close="texgenAiBBDialog" data-ai-label="close">×</button>
+        </header>
+        <div class="dialog-body">
+          <label class="texgen-cfg-toggle">
+            <button type="button" class="ui-switch ui-focus" id="bbAutoDisplay" role="switch" aria-checked="false" aria-labelledby="bbAutoDisplayTitle" aria-describedby="bbAutoDisplayHint" autofocus></button>
+            <span class="texgen-cfg-toggle__text"><strong id="bbAutoDisplayTitle" data-bb="autoDisplay"></strong><small id="bbAutoDisplayHint" data-bb="autoDisplayHint"></small></span>
+          </label>
+          <label class="texgen-cfg-toggle">
+            <button type="button" class="ui-switch ui-focus" id="bbBare" role="switch" aria-checked="false" aria-labelledby="bbBareTitle" aria-describedby="bbBareHint"></button>
+            <span class="texgen-cfg-toggle__text"><strong id="bbBareTitle" data-bb="bare"></strong><small id="bbBareHint" data-bb="bareHint"></small></span>
+          </label>
+          <button id="bbFillDisplay" type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-bb="fillDisplay" hidden></button>
+        </div>
+      </dialog>
+      <dialog id="texgenAiSkinDialog" class="bc-dialog texgen-skin-settings ui-pop-in" aria-labelledby="texgenAiSkinDialogTitle">
+        <header class="dialog-head">
+          <h2 id="texgenAiSkinDialogTitle" class="dialog-title" data-ai="skinSettings"></h2>
+          <button type="button" class="dialog-close ui-focus" data-ai-close="texgenAiSkinDialog" data-ai-label="close">×</button>
+        </header>
+        <div class="dialog-body">
+          <div class="field" id="texgenAiSkinWidth"><span id="texgenArmLabel" data-ai="skinModel"></span>
+            <fieldset id="texgenAiSkinModel" aria-labelledby="texgenArmLabel">
+              <label><input type="radio" name="armWidth" value="classic" checked><span data-ai="skinClassic"></span></label>
+              <label><input type="radio" name="armWidth" value="slim"><span data-ai="skinSlim"></span></label>
+            </fieldset>
+          </div>
+          <p class="texgen-skin-settings__note" data-ai="skinSizeNote"></p>
+          <label class="field"><span data-ai="skinFinish"></span>
+            <select id="texgenAiSkinFinish" class="select-input ui-field">
+              <option value="shaded" data-ai="skinShaded"></option><option value="base" data-ai="skinBase"></option>
+            </select>
+          </label>
+          <div class="texgen-skin-settings__actions">
+            <button id="texgenAiSkinBlank" type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-ai="skinBlankBtn" data-ai-title="skinBlankHint"></button>
+            <button id="texgenAiSkinShadeBtn" type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-ai="skinShadeBtn" data-ai-title="skinShadeHint"></button>
+          </div>
+          <output id="texgenAiSkinStatus" class="texgen-ai-status" role="status"></output>
+        </div>
+      </dialog>
+      <dialog id="texgenAiConfig" class="bc-dialog texgen-ai-config-dialog ui-pop-in" aria-labelledby="texgenAiConfigTitle">
+        <form id="texgenAiConfigForm" autocomplete="off">
+          <header class="dialog-head">
+            <h2 id="texgenAiConfigTitle" class="dialog-title" data-ai="settingsTitle"></h2>
+            <button type="button" class="dialog-close ui-focus" data-ai-close="texgenAiConfig" data-ai-label="close">×</button>
+          </header>
+          <div class="dialog-body texgen-ai-config">
+            <section class="texgen-cfg-section">
+              <div class="texgen-cfg-section__head">
+                <h3 class="texgen-cfg-title" data-ai="connectionSection"></h3>
+              </div>
+              <div class="texgen-cfg-providers" role="group" data-ai-label="provider">
+                <button type="button" class="texgen-cfg-provider ui-press ui-press--on-dark ui-focus" data-ai-provider-btn="google" aria-pressed="false">Google AI Studio</button>
+                <button type="button" class="texgen-cfg-provider ui-press ui-press--on-dark ui-focus" data-ai-provider-btn="openrouter" aria-pressed="true">OpenRouter</button>
+                <button type="button" class="texgen-cfg-provider ui-press ui-press--on-dark ui-focus" data-ai-provider-btn="ollama" aria-pressed="false" data-ai="localProvider"></button>
+                <button type="button" class="texgen-cfg-provider ui-press ui-press--on-dark ui-focus" data-ai-provider-btn="custom" aria-pressed="false" data-ai="custom"></button>
+                <button type="button" class="texgen-cfg-provider ui-press ui-press--on-dark ui-focus" data-ai-provider-btn="mcp" aria-pressed="false">MCP</button>
+              </div>
+              <div id="connectPanel" hidden>
+                <div class="texgen-cfg-label-row">
+                  <label class="texgen-cfg-toggle">
+                    <input type="checkbox" id="connectReceive" role="switch">
+                    <span class="texgen-cfg-toggle__text"><strong data-connect="receive"></strong><small data-connect="receiveHint"></small></span>
+                  </label>
+                  <button type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" id="connectInbox" data-connect="inbox"></button>
+                </div>
+                <output id="connectError" role="alert" hidden></output>
+                <label class="field" for="connectClient">
+                  <span data-connect="chat"></span>
+                  <select id="connectClient" class="select-input ui-field">
+                    <option value="" data-connect="keep"></option>
+                    <option value="codex">Codex</option>
+                    <option value="antigravity">Antigravity</option>
+                    <option value="claude">Claude Code</option>
+                    <option value="opencode">OpenCode</option>
+                  </select>
+                </label>
+                <output id="connectStatus" role="status"></output>
+              </div>
+              <select id="texgenAiProvider" hidden>
+                <option value="mcp">MCP</option>
+                <option value="google">Google AI Studio</option><option value="openrouter">OpenRouter</option><option value="ollama" data-ai="localProvider"></option><option value="custom" data-ai="custom"></option>
+              </select>
+              <div class="field" id="texgenAiByokRow" hidden>
+                <span data-ai="byokProfile"></span>
+                <div class="texgen-cfg-inline">
+                  <select id="texgenAiByokSelect" class="select-input ui-field"></select>
+                  <button id="texgenAiByokDelete" type="button" class="btn btn--sm btn--danger ui-press ui-focus" data-ai="remove" hidden></button>
+                </div>
+              </div>
+              <label class="field" id="texgenAiEndpointRow"><span data-ai="endpoint"></span><input id="texgenAiEndpoint" class="text-input ui-field" type="text" inputmode="url" autocomplete="one-time-code" spellcheck="false" autocapitalize="off" data-no-autofill readonly /></label>
+              <div class="field" id="texgenAiKeyRow">
+                <div class="texgen-cfg-label-row">
+                  <span data-ai="key"></span>
+                  <output id="texgenAiKeyStatus" class="texgen-cfg-badge" role="status"></output>
+                </div>
+                <div class="texgen-cfg-inline">
+                  <div class="texgen-cfg-secret">
+                    <input id="texgenAiKey" class="text-input ui-field" type="password" autocomplete="off" />
+                    <button id="texgenAiKeyReveal" type="button" class="texgen-cfg-reveal ui-focus" data-ai-label="toggleKey" aria-pressed="false">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </button>
+                  </div>
+                  <div class="texgen-ai-actions" id="texgenAiKeyActions">
+                    <button id="texgenAiVerifyKey" type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" data-ai="verifyKey"></button>
+                    <button id="texgenAiForgetBtn" type="button" class="btn btn--sm btn--danger ui-press ui-focus" data-ai="forgetShort" hidden></button>
+                  </div>
+                </div>
+              </div>
+              <label id="texgenAiForgetRow" hidden><input id="texgenAiForget" type="checkbox" /></label>
+            </section>
+
+            <section id="connectServer" class="texgen-cfg-section" hidden>
+              <div class="texgen-cfg-section__head">
+                <h3 class="texgen-cfg-title" data-connect="external"></h3>
+                <button type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" id="connectCopy" data-connect="copyConfig"></button>
+              </div>
+              <label class="field"><span data-connect="externalHint"></span>
+                <textarea class="text-input ui-field" id="connectJson" readonly rows="11" spellcheck="false"></textarea>
+              </label>
+            </section>
+            <section class="texgen-cfg-section">
+              <div class="texgen-cfg-section__head">
+                <h3 class="texgen-cfg-title" data-ai="modelSection"></h3>
+                <div class="texgen-ai-actions">
+                  <button id="texgenAiLoadModels" type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" data-ai="loadModels"></button>
+                  <button id="texgenAiTest" type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" data-ai="test"></button>
+                </div>
+              </div>
+              <div class="field">
+                <div class="texgen-cfg-label-row">
+                  <span data-ai="model"></span>
+                  <output id="texgenAiModelActiveMeta" class="texgen-cfg-count"></output>
+                </div>
+                <input id="texgenAiModel" class="text-input ui-field" maxlength="240" autocomplete="one-time-code" spellcheck="false" data-no-autofill readonly required /><datalist id="texgenAiModels"></datalist>
+              </div>
+              <div id="texgenAiModelPicker" class="texgen-cfg-picker">
+                <div class="texgen-cfg-picker-bar">
+                  <input id="texgenAiModelSearch" class="text-input ui-field" type="search" autocomplete="off" data-ai-label="searchModels" data-ai-placeholder="searchModels" />
+                  <select id="texgenAiModelSort" class="select-input texgen-cfg-sort ui-field" data-ai-label="modelSort" data-ai-title="modelSort">
+                    <option value="best" data-ai="sortBest"></option>
+                    <option value="recent" data-ai="sortRecent"></option>
+                    <option value="cheap" data-ai="sortCheap"></option>
+                    <option value="name" data-ai="sortName"></option>
+                  </select>
+                </div>
+                <div class="texgen-cfg-picker-subbar">
+                  <div id="texgenAiModelFilter" class="texgen-cfg-filters texgen-cfg-filters--wrap" role="group" data-ai-label="modelFilter">
+                    <button type="button" class="texgen-cfg-filter-btn ui-focus" data-ai-model-filter="all" aria-pressed="true" data-ai="modelsAll"></button>
+                    <button type="button" class="texgen-cfg-filter-btn ui-focus" data-ai-model-filter="capable" aria-pressed="false" data-ai="modelsCapable"></button>
+                    <button type="button" class="texgen-cfg-filter-btn ui-focus" data-ai-model-filter="free" aria-pressed="false" data-ai="modelsFree"></button>
+                    <button type="button" class="texgen-cfg-filter-btn ui-focus" data-ai-model-filter="fav" aria-pressed="false" data-ai="modelsFav"></button>
+                  </div>
+                  <output id="texgenAiModelCount" class="texgen-cfg-count"></output>
+                </div>
+                <div id="texgenAiModelList" class="texgen-cfg-model-list" role="listbox"></div>
+              </div>
+            </section>
+
+            <section class="texgen-cfg-section">
+              <div class="texgen-cfg-section__head">
+                <h3 class="texgen-cfg-title" data-ai="optionsSection"></h3>
+              </div>
+              <div class="texgen-cfg-toggles">
+                <label class="texgen-cfg-toggle"><input id="texgenAiVision" type="checkbox" /><span class="texgen-cfg-toggle__text"><strong data-ai="vision"></strong><small data-ai="visionDesc"></small></span></label>
+                <label class="texgen-cfg-toggle"><input id="texgenAiSchema" type="checkbox" checked /><span class="texgen-cfg-toggle__text"><strong data-ai="schema"></strong><small data-ai="schemaDesc"></small></span></label>
+                <label class="texgen-cfg-toggle"><input id="texgenAiWeb" type="checkbox" /><span class="texgen-cfg-toggle__text"><strong data-ai="web"></strong><small data-ai="webDesc"></small></span></label>
+              </div>
+              <div class="texgen-cfg-folder">
+                <div class="texgen-cfg-folder__row">
+                  <span class="texgen-cfg-folder__label" data-ai="folder"></span>
+                  <div class="texgen-ai-actions">
+                    <button id="texgenAiFolder" type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" data-ai="chooseFolder"></button>
+                    <button id="texgenAiClearFolder" type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" data-ai="remove"></button>
+                  </div>
+                </div>
+                <output id="texgenAiFolderPath" class="texgen-cfg-path"></output>
+              </div>
+            </section>
+          </div>
+          <footer class="dialog-foot">
+            <output id="texgenAiConfigStatus" class="texgen-cfg-status" role="status"></output>
+            <div class="dialog-foot__right">
+              <button type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-ai-close="texgenAiConfig" data-ai="cancel"></button>
+              <button type="submit" class="btn btn--primary ui-press ui-focus" data-ai="save"></button>
+            </div>
+          </footer>
+        </form>
+      </dialog>
+      <dialog id="texgenAiAttachmentEditor" class="bc-dialog ui-pop-in" aria-labelledby="texgenAiAttachmentTitle">
+        <header class="dialog-head"><h2 id="texgenAiAttachmentTitle" class="dialog-title" data-ai="editAttachment"></h2></header>
+        <div class="dialog-body texgen-ai-config">
+          <div class="texgen-ai-actions">
+            <label class="field"><select id="texgenAiEditTool" class="select-input ui-field" data-ai-label="editTool">
+              <option value="crop" data-ai="crop"></option><option value="brush" data-ai="brush"></option><option value="erase" data-ai="eraser"></option>
+            </select></label>
+            <input id="texgenAiEditColor" type="color" value="#f57c4c" data-ai-label="color" />
+            <input id="texgenAiEditSize" type="number" min="1" max="40" value="4" class="text-input ui-field" data-ai-label="brushSize" />
+            <button id="texgenAiEditUndo" type="button" class="btn btn--sm btn--secondary ui-press ui-focus" data-ai="undo"></button>
+          </div>
+          <div class="texgen-ai-edit-stage"><canvas id="texgenAiEditCanvas" class="texgen-checker"></canvas></div>
+        </div>
+        <footer class="dialog-foot"><div class="dialog-foot__right">
+          <button type="button" class="btn btn--secondary ui-press ui-focus" data-ai-close="texgenAiAttachmentEditor" data-ai="cancel"></button>
+          <button id="texgenAiEditSave" type="button" class="btn btn--primary ui-press ui-focus" data-ai="save"></button>
+        </div></footer>
+      </dialog>
+      <dialog id="texgenAiPreview" class="bc-dialog ui-pop-in" aria-labelledby="texgenAiPreviewTitle">
+        <header class="dialog-head"><h2 id="texgenAiPreviewTitle" class="dialog-title"></h2></header>
+        <div class="dialog-body"><canvas id="texgenAiPreviewCanvas" class="texgen-checker"></canvas></div>
+        <footer class="dialog-foot"><div class="dialog-foot__right">
+          <button type="button" class="btn btn--secondary ui-press ui-focus" data-ai-close="texgenAiPreview" data-ai="close"></button>
+        </div></footer>
+      </dialog>
+      <dialog id="texgenAiApplyDialog" class="bc-dialog ui-pop-in" aria-labelledby="texgenAiApplyText">
+        <header class="dialog-head"><h2 id="texgenAiApplyText" class="dialog-title"></h2></header>
+        <footer class="dialog-foot"><div class="dialog-foot__right">
+          <button type="button" class="btn btn--secondary ui-press ui-focus" data-ai-close="texgenAiApplyDialog" data-ai="cancel" autofocus></button>
+          <button id="texgenAiApplyConfirm" type="button" class="btn btn--primary ui-press ui-focus" data-ai="apply"></button>
+        </div></footer>
+      </dialog>
+      <dialog id="texgenAiRefsDialog" class="bc-dialog texgen-refs-dialog ui-pop-in" aria-labelledby="texgenAiRefsTitle">
+        <header class="dialog-head">
+          <div class="texgen-refs-head-title">
+            <h2 id="texgenAiRefsTitle" class="dialog-title" data-ai="refsCatalogTitle"></h2>
+            <output id="texgenAiRefsBadge" class="texgen-cfg-badge"></output>
+          </div>
+          <button type="button" class="dialog-close ui-focus" data-ai-close="texgenAiRefsDialog" data-ai-label="close">×</button>
+        </header>
+        <div class="dialog-body texgen-refs-body">
+          <section id="texgenAiRefsSuggestedWrap" class="texgen-refs-suggested-wrap">
+            <div class="texgen-cfg-section__head">
+              <h3 class="texgen-cfg-title" data-ai="refsSuggestedTitle"></h3>
+              <output id="texgenAiRefsPromptHint" class="texgen-cfg-count"></output>
+            </div>
+            <div id="texgenAiRefsSuggested" class="texgen-refs-suggested"></div>
+            <p id="texgenAiRefsSuggestedEmpty" class="texgen-refs-empty" data-ai="refsSuggestedEmpty" hidden></p>
+          </section>
+          <section class="texgen-refs-catalog-wrap">
+            <div class="texgen-refs-controls">
+              <div class="texgen-cfg-filters texgen-cfg-filters--wrap" role="group" data-ai-label="refsSource">
+                <button type="button" class="texgen-cfg-filter-btn ui-focus" data-ai-ref-tab="item" aria-pressed="true" data-ai="itemsTab"></button>
+                <button type="button" class="texgen-cfg-filter-btn ui-focus" data-ai-ref-tab="block" aria-pressed="false" data-ai="blocksTab"></button>
+                <button type="button" class="texgen-cfg-filter-btn ui-focus" data-ai-ref-tab="gui" aria-pressed="false" data-ai="guiRefsTab"></button>
+                <button type="button" class="texgen-cfg-filter-btn ui-focus" data-ai-ref-tab="skin" aria-pressed="false" data-ai="skinRefsTab"></button>
+                <button type="button" class="texgen-cfg-filter-btn ui-focus" data-ai-ref-tab="folder" aria-pressed="false" data-ai="folderTab"></button>
+              </div>
+              <input id="texgenAiRefsSearch" class="text-input ui-field" type="search" autocomplete="off" data-ai-label="searchRefs" data-ai-placeholder="searchRefs" />
+              <output id="texgenAiRefsCatalogCount" class="texgen-cfg-count"></output>
+            </div>
+            <div id="texgenAiRefsGrid" class="scene-block-list texgen-refs-grid" role="group" aria-labelledby="texgenAiRefsTitle"></div>
+            <p id="texgenAiRefsEmpty" class="scene-block-note" hidden></p>
+          </section>
+        </div>
+        <footer class="dialog-foot">
+          <output id="texgenAiRefsStatus" class="texgen-cfg-status" role="status"></output>
+          <div class="dialog-foot__right">
+            <button id="texgenAiRefsClear" type="button" class="btn btn--secondary ui-press ui-focus" data-ai="clearSelection"></button>
+            <button type="button" class="btn btn--primary ui-press ui-focus" data-ai-close="texgenAiRefsDialog" data-ai="done"></button>
+          </div>
+        </footer>
+      </dialog>
+      <dialog id="texgenAiGuiDialog" class="bc-dialog texgen-gui-dialog ui-pop-in" aria-labelledby="texgenAiGuiDialogTitle">
+        <header class="dialog-head">
+          <div class="texgen-refs-head-title">
+            <h2 id="texgenAiGuiDialogTitle" class="dialog-title" data-ai="guiLayout"></h2>
+            <output id="texgenAiGuiCount" class="texgen-cfg-count"></output>
+          </div>
+          <button type="button" class="dialog-close ui-focus" data-ai-close="texgenAiGuiDialog" data-ai-label="close">×</button>
+        </header>
+        <div class="dialog-body texgen-gui-body">
+          <div class="texgen-refs-controls">
+            <div id="texgenAiGuiCats" class="texgen-cfg-filters texgen-cfg-filters--wrap" role="group" data-ai-label="guiLayout"></div>
+            <input id="texgenAiGuiSearch" class="text-input ui-field" type="search" autocomplete="off" data-ai-label="searchLayouts" data-ai-placeholder="searchLayouts" />
+          </div>
+          <div id="texgenAiGuiGrid" class="texgen-gui-grid" role="listbox" aria-labelledby="texgenAiGuiDialogTitle"></div>
+          <p id="texgenAiGuiEmpty" class="scene-block-note" hidden></p>
+        </div>
+      </dialog>
+      <footer class="texgen-footer">
+        <span class="bb-only" id="bbStats"></span>
+
+        <span class="bb-only" id="bbStatus" role="status"></span>
+        <span class="schem-only" id="schemStats"></span>
+        <span class="schem-only" id="schemHoverCell" hidden></span>
+        <span class="schem-only" id="schemStatus" role="status"></span>
+        <span class="schem-only" id="schemHint"></span>
+        <button type="button" id="schemHelpBtn" class="scene-tool texgen-icon schem-only ui-press ui-press--on-dark ui-focus" popovertarget="schemHelpPopover" data-sb-label="controlsHelp">?</button>
+        <span id="texgenDimensions">16 × 16 px</span>
+        <span id="texgenPosition"></span>
+        <span id="texgenStatus" role="status"></span>
+        <span id="texgenSkin3dHint" class="texgen-bar-3d-only"></span>
+        <span id="texgenZoomValue"></span>
+      </footer>
+      <div id="schemHelpPopover" class="slot-menu schem-help-popover" popover></div>
+      <dialog id="schemRangeDialog" class="bc-dialog ui-pop-in" aria-labelledby="schemRangeTitle">
+        <form id="schemRangeForm">
+          <header class="dialog-head"><h2 class="dialog-title" id="schemRangeTitle" data-sb="bounds"></h2></header>
+          <div class="dialog-body">
+            <div id="schemCorners"></div>
+            <p class="drop-zone__hint" data-sb="rangeHelp"></p>
+          </div>
+          <footer class="dialog-foot"><div class="dialog-foot__right">
+            <button type="button" id="schemRangeCancel" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-sb="cancel"></button>
+            <button type="submit" class="btn btn--primary ui-press ui-focus" data-sb="selectArea"></button>
+          </div></footer>
+        </form>
+      </dialog>
+      <dialog id="schemCity" class="bc-dialog ui-pop-in" aria-labelledby="schemCityTitle">
+        <form id="schemCityForm">
+          <header class="dialog-head">
+            <div class="dialog-title-wrap"><span class="slot-index-badge slot-index-badge--crimson">03</span><h2 class="dialog-title" id="schemCityTitle"></h2></div>
+            <button type="button" class="btn btn--secondary btn--icon-sq ui-focus" id="schemCityClose">×</button>
+          </header>
+          <div class="dialog-body">
+            <div class="city-columns">
+              <div><canvas id="schemCityMap" width="384" height="384"></canvas>
+                <div id="schemCityBrushes"></div></div>
+              <div class="city-fields" id="schemCityFields"></div>
+            </div>
+            <div id="schemCityStatus" role="status"></div>
+          </div>
+          <footer class="dialog-actions">
+            <button type="button" class="btn btn--secondary ui-focus" id="schemCityImport"></button>
+            <input id="schemCityFile" type="file" hidden accept=".json">
+            <button type="button" class="btn btn--secondary ui-focus" id="schemCityChat"></button>
+            <button type="submit" class="btn btn--primary ui-focus" id="schemCityBuild"></button>
+          </footer>
+        </form>
+      </dialog>
+      <dialog id="schemDialog" class="bc-dialog schem-export-dialog ui-pop-in" aria-labelledby="schemExportTitle">
+        <form id="schemForm">
+          <header class="dialog-head">
+            <div class="dialog-title-wrap">
+              <span class="slot-index-badge slot-index-badge--crimson" aria-hidden="true">03</span>
+              <h2 class="dialog-title" id="schemExportTitle" data-sb="exportTitle"></h2>
+            </div>
+            <button type="button" id="schemDialogClose" class="btn btn--secondary btn--icon-sq ui-press ui-press--on-dark ui-focus" data-sb-label="cancel">
+              <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+                <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+              </svg>
+            </button>
+          </header>
+          <div class="dialog-body">
+            <div id="schemExportSummary" class="scene-export-summary"></div>
+            <div class="schem-export-grid">
+              <label class="field"><span data-sb="target"></span>
+                <select id="schemTarget" class="select-input ui-field">
+                  <option value="modern">1.20.1 – 1.21.x / 26.1 – 26.3</option>
+                  <option value="legacy">1.12.2</option>
+                </select>
+              </label>
+              <label class="field"><span data-sb="format"></span>
+                <select id="schemFormat" class="select-input ui-field" aria-describedby="schemUsage schemWarning">
+                  <option value="litematic">Litematica (.litematic)</option>
+                  <option value="schem3">WorldEdit · Sponge v3 (.schem)</option>
+                  <option value="schem">WorldEdit · Sponge v2 (.schem)</option>
+                  <option value="nbt" data-sb="structure"></option>
+                  <option value="schematic">Schematica / MCEdit (.schematic)</option>
+                </select>
+              </label>
+            </div>
+            <div id="schemFormatPills" class="scene-segmented" role="group" data-sb-label="format">
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-sb-format-btn="litematic" aria-pressed="true">.litematic</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-sb-format-btn="schem3" aria-pressed="false">WE v3</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-sb-format-btn="schem" aria-pressed="false">WE v2</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-sb-format-btn="nbt" aria-pressed="false">.nbt</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-sb-format-btn="schematic" aria-pressed="false">.schematic</button>
+            </div>
+            <div class="schem-usage-card">
+              <p id="schemUsage" aria-live="polite"></p>
+            </div>
+            <div id="schemWarningBox" class="scene-inline-alert">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4m0 4h.01"/></svg>
+              <p id="schemWarning" role="status"></p>
+            </div>
+          </div>
+          <footer class="dialog-foot"><div class="dialog-foot__right">
+            <button type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" id="schemCancel" data-sb="cancel"></button>
+            <button type="submit" class="btn btn--primary ui-press ui-focus" data-sb="save"></button>
+          </div></footer>
+        </form>
+      </dialog>
+      <dialog id="texgenResizeDialog" class="bc-dialog ui-pop-in" aria-labelledby="texgenResizeTitle">
+        <form id="texgenResizeForm" novalidate>
+          <header class="dialog-head"><h2 id="texgenResizeTitle" class="dialog-title" data-texgen-text="resize">Canvas size</h2></header>
+          <div class="dialog-body texgen-size-fields">
+            <label class="field"><span data-texgen-text="width">Width, px</span><input id="texgenWidth" class="text-input ui-field" type="number" min="16" max="512" step="1" required /></label>
+            <label class="field"><span data-texgen-text="height">Height, px</span><input id="texgenHeight" class="text-input ui-field" type="number" min="16" max="512" step="1" required /></label>
+          </div>
+          <footer class="dialog-foot"><div class="dialog-foot__right">
+            <button type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-texgen-close="texgenResizeDialog" data-texgen-text="cancel">Cancel</button>
+            <button type="submit" class="btn btn--primary ui-press ui-focus" data-texgen-text="apply">Apply</button>
+          </div></footer>
+        </form>
+      </dialog>
+      <dialog id="texgenAdjustDialog" class="bc-dialog ui-pop-in" aria-labelledby="texgenAdjustTitle">
+        <form id="texgenAdjustForm" novalidate>
+          <header class="dialog-head"><h2 id="texgenAdjustTitle" class="dialog-title" data-texgen-text="adjustTitle">Color adjustments</h2></header>
+          <div class="dialog-body texgen-adjust-body">
+            <div class="texgen-adjust-preview"><canvas id="texgenAdjustPreview" class="texgen-checker" data-texgen-label="preview"></canvas></div>
+            <div class="texgen-adjust-controls">
+              <div class="scene-range texgen-range">
+                <label for="texgenSaturation" data-texgen-text="saturation">Saturation</label>
+                <span class="scene-range-box"><input id="texgenSaturationValue" class="scene-range-num ui-focus" type="number" min="-100" max="100" value="0" data-texgen-label="saturation" /> %</span>
+                <input id="texgenSaturation" class="ui-focus" type="range" min="-100" max="100" value="0" />
+              </div>
+              <div class="scene-range texgen-range">
+                <label for="texgenBrightness" data-texgen-text="brightness">Brightness</label>
+                <span class="scene-range-box"><input id="texgenBrightnessValue" class="scene-range-num ui-focus" type="number" min="-100" max="100" value="0" data-texgen-label="brightness" /> %</span>
+                <input id="texgenBrightness" class="ui-focus" type="range" min="-100" max="100" value="0" />
+              </div>
+              <div class="scene-range texgen-range">
+                <label for="texgenContrast" data-texgen-text="contrast">Contrast</label>
+                <span class="scene-range-box"><input id="texgenContrastValue" class="scene-range-num ui-focus" type="number" min="-100" max="100" value="0" data-texgen-label="contrast" /> %</span>
+                <input id="texgenContrast" class="ui-focus" type="range" min="-100" max="100" value="0" />
+              </div>
+              <label class="texgen-invert"><input id="texgenInvert" class="ui-focus" type="checkbox" /><span data-texgen-text="invert">Invert colors</span></label>
+            </div>
+          </div>
+          <footer class="dialog-foot"><div class="dialog-foot__right">
+            <button type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-texgen-close="texgenAdjustDialog" data-texgen-text="cancel">Cancel</button>
+            <button type="submit" class="btn btn--primary ui-press ui-focus" data-texgen-text="apply">Apply</button>
+          </div></footer>
+        </form>
+      </dialog>
+      <dialog id="texgenItemsDialog" class="bc-dialog ui-pop-in" aria-labelledby="texgenItemsTitle">
+        <header class="dialog-head"><h2 id="texgenItemsTitle" class="dialog-title" data-texgen-text="items">Items</h2><output id="texgenItemCount" class="scene-block-note"></output></header>
+        <div class="dialog-body">
+          <input id="texgenItemSearch" class="text-input ui-field" type="search" data-texgen-placeholder="itemSearch" autocomplete="off" />
+          <div id="texgenItemList" class="scene-block-list" role="group" aria-labelledby="texgenItemsTitle"></div>
+          <p id="texgenItemStatus" class="scene-block-note" role="status" hidden></p>
+        </div>
+        <footer class="dialog-foot">
+          <label id="texgenItemVariantRow" class="texgen-item-variant" hidden><span data-texgen-text="variant">Variant</span><select id="texgenItemVariant" class="select-input ui-field"></select></label>
+          <div class="dialog-foot__right">
+            <button type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-texgen-close="texgenItemsDialog" data-texgen-text="cancel">Cancel</button>
+            <button type="button" id="texgenItemApply" class="btn btn--primary ui-press ui-focus" data-texgen-text="openTexture" disabled>Save</button>
+          </div>
+        </footer>
+      </dialog>
+    </main>
+
+    <main id="sceneLibrary" class="scene-library" aria-labelledby="sceneLibraryHeading" hidden>
+      <header class="scene-library__head">
+        <h2 id="sceneLibraryHeading" tabindex="-1" data-scene-text="sceneLibrary">Scenes</h2>
+        <div class="scene-library__controls">
+          <div class="search-wrap">
+            <input id="sceneLibrarySearch" type="search" class="search-input ui-field" data-scene-placeholder="searchScenes" data-scene-label="searchScenes" placeholder="Search…" autocomplete="off" />
+            <button id="sceneLibrarySearchClear" type="button" class="search-clear ui-press ui-press--on-dark ui-focus" data-scene-label="clearSearch" hidden>
+              <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><line x1="2.5" y1="2.5" x2="9.5" y2="9.5" /><line x1="9.5" y1="2.5" x2="2.5" y2="9.5" /></svg>
+            </button>
+          </div>
+          <select id="sceneLibrarySort" class="select-input ui-field" data-scene-label="sortLabel">
+            <option value="recent" data-scene-text="sortRecent">Recent</option>
+            <option value="name" data-scene-text="sortName">Name A–Z</option>
+          </select>
+          <button id="sceneNew" type="button" class="btn btn--primary ui-press ui-focus" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span data-scene-text="newScene">New scene</span>
+          </button>
+        </div>
+      </header>
+      <p id="sceneLibraryStatus" class="scene-library__status" role="status" hidden></p>
+      <button id="sceneLibraryRetry" type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-scene-text="retryScenes" hidden>Try again</button>
+      <ul id="sceneLibraryGrid" class="scene-library__grid"></ul>
+      <div id="sceneCardMenu" class="slot-menu" popover>
+        <button id="sceneMenuRename" type="button" class="slot-menu__item ui-focus" data-scene-text="sceneRenameAction"></button>
+        <button id="sceneMenuDelete" type="button" class="slot-menu__item slot-menu__item--danger ui-focus" data-scene-text="sceneDeleteAction"></button>
+      </div>
+      <dialog id="sceneDeleteDialog" class="bc-dialog ui-pop-in" aria-labelledby="sceneDeleteTitle">
+        <form id="sceneDeleteForm">
+          <header class="dialog-head"><h2 id="sceneDeleteTitle" class="dialog-title" data-scene-text="sceneDeleteTitle"></h2></header>
+          <div class="dialog-body"><span id="sceneDeleteName"></span></div>
+          <footer class="dialog-foot"><div class="dialog-foot__right">
+            <button type="button" id="sceneDeleteCancel" class="btn btn--secondary ui-press ui-focus" data-scene-text="cancelExport" autofocus></button>
+            <button type="submit" id="sceneDeleteConfirm" class="btn btn--danger ui-press ui-focus" data-scene-text="sceneDeleteAction"></button>
+          </div></footer>
+        </form>
+      </dialog>
+    </main>
+
+    <template id="sceneCardTemplate">
+      <li class="scene-card">
+        <button type="button" class="scene-card__open ui-press ui-press--on-dark ui-focus">
+          <span class="scene-card__preview"><img alt="" hidden /></span>
+          <span class="scene-card__name"></span>
+        </button>
+        <div class="scene-card__actions">
+          <button type="button" class="btn btn--secondary btn--icon-sq scene-card__rename ui-press ui-press--on-dark ui-focus">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m14 6 4 4M4 20l4-.8L20 7.3 16.7 4 4.8 16z"/></svg>
+          </button>
+          <button type="button" class="btn btn--secondary btn--icon-sq scene-card__menu ui-press ui-press--on-dark ui-focus" aria-haspopup="menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="7" y="2" width="2" height="2"/><rect x="7" y="7" width="2" height="2"/><rect x="7" y="12" width="2" height="2"/></svg>
+          </button>
+        </div>
+      </li>
+    </template>
+
+    <main id="sceneEditor" class="scene-editor" aria-labelledby="sceneHeading" hidden>
+      <section class="scene-stage" data-scene-label="canvas">
+        <header class="scene-band">
+          <div class="scene-band-left">
+            <div class="scene-tools scene-view-switch" role="group" data-scene-label="viewMode">
+              <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-scene-view="3d" aria-pressed="true">
+                <span data-scene-text="view3d">3D View</span><kbd aria-hidden="true" data-hotkey-kbd="viewToggle">V</kbd>
+              </button>
+              <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-scene-view="camera" aria-pressed="false">
+                <span data-scene-text="viewCamera">Camera</span><kbd aria-hidden="true">0</kbd>
+              </button>
+            </div>
+          </div>
+          <div class="scene-tools" role="group" data-scene-label="tools">
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-scene-tool="rotation" aria-keyshortcuts="E" aria-pressed="true">
+              <span data-scene-text="rotateTool">Rotate</span><kbd aria-hidden="true" data-hotkey-kbd="rotateTool">E</kbd>
+            </button>
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-scene-tool="position" aria-keyshortcuts="W">
+              <span data-scene-text="moveTool">Move</span><kbd aria-hidden="true" data-hotkey-kbd="moveTool">W</kbd>
+            </button>
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-scene-tool="scale" aria-keyshortcuts="R">
+              <span data-scene-text="scaleTool">Scale</span><kbd aria-hidden="true" data-hotkey-kbd="scaleTool">R</kbd>
+            </button>
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-scene-tool="frame" aria-keyshortcuts="Q">
+              <span data-scene-text="frame">Orbit</span><kbd aria-hidden="true" data-hotkey-kbd="frameTool">Q</kbd>
+            </button>
+          </div>
+          <div class="scene-band-right">
+            <button id="sceneAnimToggle" type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" aria-pressed="false" aria-controls="sceneAnimator" data-scene-title="animToggleTitle" title="Toggle animation timeline panel">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><path d="M12 3 15 7l-3 4-3-4 3-4Z"/><path d="M18 13l2.5 4L18 21l-2.5-4L18 13Z"/></svg>
+              <span data-scene-text="animator">Animator</span>
+            </button>
+            <button id="sceneFlyCam" type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" aria-pressed="false" data-scene-title="flyCamTitle" title="Camera flight controls (WASD)">
+              <span data-scene-text="flyCam">Controls</span><kbd aria-hidden="true" data-hotkey-kbd="flyToggle">C</kbd>
+            </button>
+            <button id="sceneMatchCam" type="button" class="scene-tool scene-tool--accent ui-press ui-press--on-dark ui-focus" data-scene-text="matchCam" data-scene-title="matchCamTitle" title="Match 3D view to Export Camera">To Cam</button>
+            <span class="texgen-bar__sep" aria-hidden="true"></span>
+            <div class="scene-history" role="group" data-scene-label="history">
+              <button id="sceneUndo" type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-scene-label="undo" aria-keyshortcuts="Control+Z" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M9 5l-5 5 5 5m-5-5h10a5 5 0 0 1 0 10h-2"/></svg>
+              </button>
+              <button id="sceneRedo" type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-scene-label="redo" aria-keyshortcuts="Control+Shift+Z Control+Y" disabled>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="m15 5 5 5-5 5m5-5H10a5 5 0 0 0 0 10h2"/></svg>
+              </button>
+            </div>
+            <span class="texgen-bar__sep" aria-hidden="true"></span>
+            <button id="sceneInspectorToggle" type="button" class="scene-tool scene-inspector-toggle ui-press ui-press--on-dark ui-focus" aria-controls="sceneInspector" aria-expanded="true" data-scene-label="inspectorToggle" data-scene-title="inspectorToggleTitle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1"/><path d="M15 4v16"/></svg>
+            </button>
+          </div>
+        </header>
+        <div class="scene-board">
+          <div class="scene-frame">
+            <canvas id="sceneCanvas" class="scene-canvas ui-focus" width="1600" height="900" tabindex="0"
+              data-scene-label="canvas" aria-describedby="sceneMoveHint"></canvas>
+            <canvas id="sceneGuides" class="scene-guides" width="1600" height="900" aria-hidden="true"></canvas>
+            <div id="scenePip" class="scene-pip">
+              <div id="scenePipHead" class="scene-pip-head">
+                <span data-scene-text="exportCamLabel">Export Cam</span>
+                <div class="scene-pip-actions">
+                  <button id="scenePipReset" type="button" class="scene-pip-btn ui-focus" data-scene-label="resetPip" data-scene-title="resetPip" hidden>
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5"/></svg>
+                  </button>
+                  <button id="scenePipToggle" type="button" class="scene-pip-btn ui-focus" data-scene-label="togglePip" aria-expanded="true">−</button>
+                </div>
+              </div>
+              <button id="scenePipOpen" type="button" class="scene-pip-body ui-focus" data-scene-label="openCameraView">
+                <canvas id="scenePipCanvas" width="320" height="180"></canvas>
+              </button>
+              <div class="scene-pip-resize" data-pip-resize="n" aria-hidden="true"></div>
+              <div class="scene-pip-resize" data-pip-resize="s" aria-hidden="true"></div>
+              <div class="scene-pip-resize" data-pip-resize="w" aria-hidden="true"></div>
+              <div class="scene-pip-resize" data-pip-resize="e" aria-hidden="true"></div>
+              <div class="scene-pip-resize" data-pip-resize="nw" aria-hidden="true"></div>
+              <div class="scene-pip-resize" data-pip-resize="ne" aria-hidden="true"></div>
+              <div class="scene-pip-resize" data-pip-resize="sw" aria-hidden="true"></div>
+              <div class="scene-pip-resize" data-pip-resize="se" aria-hidden="true"></div>
+            </div>
+            <p id="sceneRenderError" class="scene-render-error" data-scene-text="renderError" hidden></p>
+          </div>
+        </div>
+        <section id="sceneAnimator" class="scene-animator" tabindex="-1" data-scene-label="animTimeline" aria-label="Animation timeline" hidden>
+          <div id="sceneAnimSplitter" class="scene-anim-splitter" role="separator" aria-orientation="horizontal" tabindex="-1" data-scene-label="animResize"></div>
+          <div class="scene-anim-bar">
+            <div class="scene-anim-group">
+              <div class="scene-anim-transport" role="group" data-scene-label="animTimeline">
+                <button id="sceneAnimStart" type="button" class="scene-tool scene-anim-btn ui-press ui-press--on-dark ui-focus" data-scene-label="animStart" data-scene-title="animStart">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 5v14M18 5 9 12l9 7V5Z"/></svg>
+                </button>
+                <button id="sceneAnimPrev" type="button" class="scene-tool scene-anim-btn ui-press ui-press--on-dark ui-focus" data-scene-label="animPrevFrame" data-scene-title="animPrevFrame">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg>
+                </button>
+                <button id="sceneAnimPlay" type="button" class="scene-tool scene-anim-btn scene-anim-play ui-press ui-press--on-dark ui-focus" aria-pressed="false" data-scene-label="animPlay" data-scene-title="animPlay" aria-keyshortcuts="Space">
+                  <svg class="anim-icon-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></svg>
+                  <svg class="anim-icon-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/></svg>
+                </button>
+                <button id="sceneAnimNext" type="button" class="scene-tool scene-anim-btn ui-press ui-press--on-dark ui-focus" data-scene-label="animNextFrame" data-scene-title="animNextFrame">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+              </div>
+              <label class="scene-anim-numbox" data-scene-title="animFrameLabel">
+                <input id="sceneAnimFrame" class="scene-range-num ui-focus" type="number" min="0" max="3600" step="1" value="0" data-scene-label="animFrameLabel" autocomplete="off" />
+                <span data-scene-text="animFramesShort">f</span>
+              </label>
+              <span id="sceneAnimTime" class="scene-anim-time">00:00.00</span>
+              <button id="sceneAnimLoop" type="button" class="scene-tool scene-anim-btn ui-press ui-press--on-dark ui-focus" aria-pressed="true" data-scene-label="animLoop" data-scene-title="animLoop">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+              </button>
+              <select id="sceneAnimFps" class="select-input scene-anim-select ui-field" data-scene-label="animFps" data-scene-title="animFps">
+                <option value="24">24 fps</option>
+                <option value="30" selected>30 fps</option>
+                <option value="60">60 fps</option>
+              </select>
+              <label class="scene-anim-numbox" data-scene-title="animDuration">
+                <span>/</span>
+                <input id="sceneAnimDuration" class="scene-range-num ui-focus" type="number" min="10" max="3600" step="10" value="150" data-scene-label="animDuration" autocomplete="off" />
+              </label>
+            </div>
+            <div class="scene-anim-group">
+              <button id="sceneAnimAutoKey" type="button" class="scene-tool scene-anim-autokey ui-press ui-press--on-dark ui-focus" aria-pressed="false" data-scene-title="animAutoKeyTitle">
+                <span class="scene-anim-dot" aria-hidden="true"></span>
+                <span data-scene-text="animAutoKey">Auto</span>
+              </button>
+              <button id="sceneAnimAddKey" type="button" class="scene-tool scene-anim-keybtn ui-press ui-press--on-dark ui-focus" data-scene-title="animAddKeyTitle" aria-keyshortcuts="K">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 14.5 8 8 14.5 1.5 8 8 1.5Z"/></svg>
+                <span data-scene-text="animAddKey">Key</span>
+              </button>
+              <button id="sceneAnimDelKey" type="button" class="scene-tool scene-anim-btn scene-tool--danger ui-press ui-press--on-dark ui-focus" disabled data-scene-label="animDelKey" data-scene-title="animDelKey">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+              </button>
+              <button id="sceneAnimCopyKey" type="button" class="scene-tool scene-anim-btn ui-press ui-press--on-dark ui-focus" disabled data-scene-label="animCopyKey" data-scene-title="animCopyKey">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="9" y="9" width="12" height="12"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
+              </button>
+              <button id="sceneAnimPasteKey" type="button" class="scene-tool scene-anim-btn ui-press ui-press--on-dark ui-focus" disabled data-scene-label="animPasteKey" data-scene-title="animPasteKey">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="8" y="3" width="8" height="4"/><path d="M8 5H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/></svg>
+              </button>
+              <button id="sceneAnimEaseBtn" type="button" class="scene-tool scene-anim-ease-btn ui-press ui-press--on-dark ui-focus" popovertarget="sceneAnimEaseMenu" disabled data-scene-title="animEaseTitle">
+                <svg class="scene-anim-curve-icon" width="22" height="14" viewBox="0 0 28 18" fill="none" aria-hidden="true"><path id="sceneAnimEaseCurve" d="M2 15 L26 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                <span id="sceneAnimEaseLabel" data-scene-text="animEase">Transition</span>
+              </button>
+              <button id="sceneAnimKeyedOnly" type="button" class="scene-tool scene-anim-btn ui-press ui-press--on-dark ui-focus" aria-pressed="false" data-scene-title="animKeyedOnlyTitle">
+                <span data-scene-text="animKeyedOnly">Keyed</span>
+              </button>
+              <div class="scene-anim-zoom">
+                <button id="sceneAnimZoomOut" type="button" class="scene-tool scene-anim-btn ui-press ui-press--on-dark ui-focus" data-scene-label="animZoomOut" data-scene-title="animZoomOut">−</button>
+                <button id="sceneAnimZoomIn" type="button" class="scene-tool scene-anim-btn ui-press ui-press--on-dark ui-focus" data-scene-label="animZoomIn" data-scene-title="animZoomIn">+</button>
+              </div>
+              <button id="sceneAnimClose" type="button" class="scene-tool scene-anim-btn ui-press ui-press--on-dark ui-focus" data-scene-label="animClose" data-scene-title="animClose">×</button>
+            </div>
+          </div>
+          <div id="sceneAnimScroller" class="scene-anim-scroller">
+            <div class="scene-anim-ruler-row">
+              <div class="scene-anim-corner">
+                <span data-scene-text="animTracks">Tracks</span>
+                <input id="sceneAnimSearch" type="search" class="scene-anim-search ui-focus" autocomplete="off" spellcheck="false" data-scene-label="animSearchTracks" data-scene-placeholder="animSearchTracks" placeholder="Search…" />
+              </div>
+              <div id="sceneAnimRulerWrap" class="scene-anim-ruler-wrap">
+                <canvas id="sceneAnimRuler" height="26"></canvas>
+              </div>
+            </div>
+            <div id="sceneAnimTracksWrap" class="scene-anim-tracks-wrap">
+              <div id="sceneAnimRows" class="scene-anim-rows"></div>
+              <div id="sceneAnimMarquee" class="scene-anim-marquee" hidden></div>
+              <div id="sceneAnimPlayhead" class="scene-anim-playhead" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div id="sceneAnimEaseMenu" class="scene-anim-ease-menu" popover></div>
+          <div id="sceneAnimKeyMenu" class="slot-menu" popover>
+            <button type="button" class="slot-menu__item ui-focus" data-anim-key-cmd="copy"></button>
+            <button type="button" class="slot-menu__item ui-focus" data-anim-key-cmd="paste"></button>
+            <button type="button" class="slot-menu__item ui-focus" data-anim-key-cmd="duplicate"></button>
+            <button type="button" class="slot-menu__item ui-focus" data-anim-key-cmd="jump"></button>
+            <div class="slot-menu__divider"></div>
+            <button type="button" class="slot-menu__item ui-focus" data-anim-key-cmd="ease"></button>
+            <div class="slot-menu__divider"></div>
+            <button type="button" class="slot-menu__item slot-menu__item--danger ui-focus" data-anim-key-cmd="delete"></button>
+          </div>
+        </section>
+        <footer class="scene-band scene-band--foot">
+          <p id="sceneMoveHint">Drag gizmo to edit. Right-drag: orbit, Shift+Right: pan, Wheel: zoom.</p>
+          <p id="sceneStatus" role="status" aria-live="polite"></p>
+          <p id="sceneAutosave" class="scene-autosave" aria-live="off"></p>
+        </footer>
+      </section>
+
+      <aside id="sceneInspector" class="scene-inspector" data-scene-label="inspectorTools">
+        <div id="sceneSplitter" class="scene-splitter" role="separator" aria-orientation="vertical" tabindex="-1"></div>
+        <header class="scene-band">
+          <div class="scene-tools scene-inspector-tabs" role="group" data-scene-label="inspectorTools">
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" aria-pressed="false" aria-controls="sceneSettingsPanel" data-scene-text="scenePanel">Scene</button>
+            <button id="sceneCharacterPanelButton" type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" aria-pressed="true" aria-controls="sceneCharacterPanel" data-scene-text="inspector">Character</button>
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" aria-pressed="false" aria-controls="sceneMobsPanel" data-scene-text="mobsPanel">Mobs</button>
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" aria-pressed="false" aria-controls="sceneItemsPanel" data-scene-text="itemsPanel">Items</button>
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" aria-pressed="false" aria-controls="sceneModelsPanel" data-scene-text="modelsPanel">3D models</button>
+            <button id="sceneBlocksPanelButton" type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" aria-pressed="false" aria-controls="sceneBlocksPanel" data-scene-text="blocksPanel">Blocks</button>
+          </div>
+        </header>
+        <div class="scene-inspector-scroll">
+          <div id="sceneItemsPanel" hidden>
+            <section class="scene-section" aria-labelledby="sceneItemTitle">
+              <div class="scene-section-heading">
+                <h3 id="sceneItemTitle" data-scene-text="itemCatalog">Add an item</h3>
+                <output id="sceneItemCount" class="scene-block-note"></output>
+              </div>
+              <input id="sceneItemSearch" class="text-input ui-field" type="search" autocomplete="off" data-scene-label="searchItems" data-scene-placeholder="searchItems" placeholder="Find an item" />
+              <div id="sceneItemList" class="scene-block-list" role="group" aria-labelledby="sceneItemTitle"></div>
+              <p id="sceneItemStatus" class="scene-block-note" role="status" hidden></p>
+              <section class="scene-section" aria-labelledby="sceneCustomItemTitle">
+                <div class="scene-section-heading">
+                  <h3 id="sceneCustomItemTitle" data-scene-text="customTextureList">Custom textures</h3>
+                </div>
+                <input id="sceneCustomItemFile" type="file" accept=".png,.jpg,.jpeg,.webp" hidden />
+                <button id="sceneCustomItemUpload" type="button" class="scene-drop scene-drop--compact ui-press ui-focus" data-scene-text="uploadTexture">Upload texture</button>
+                <p id="sceneCustomItemStatus" class="scene-block-note" role="status" hidden></p>
+                <div id="sceneCustomItemList" class="scene-block-list" role="group" aria-labelledby="sceneCustomItemTitle"></div>
+              </section>
+              <button id="sceneItemRetry" type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-scene-text="retryBlocks" hidden>Retry</button>
+            </section>
+          </div>
+          <div id="sceneModelsPanel" hidden>
+            <section class="scene-section">
+              <input id="sceneModelFiles" type="file" accept=".bbmodel,.obj,.mtl,.gltf,.glb,.bin,image/png,image/jpeg,image/webp" multiple hidden />
+              <button id="sceneModelDrop" type="button" class="scene-drop scene-drop--compact ui-press ui-press--on-dark ui-focus" data-scene-file="model" aria-describedby="sceneModelHint">
+                <span class="scene-drop-copy">
+                  <span id="sceneModelAction" class="scene-drop-action" data-scene-text="chooseModel">Import model</span>
+                  <span id="sceneModelHint" class="scene-drop-hint" data-scene-text="modelHint">BBMODEL, OBJ, GLTF, GLB</span>
+                </span>
+              </button>
+              <p id="sceneModelError" class="scene-file-error" role="status"></p>
+            </section>
+          </div>
+          <div id="sceneMobsPanel" hidden>
+            <section id="sceneMobObjects" class="scene-section" aria-labelledby="sceneMobObjectsTitle" hidden>
+              <div class="scene-section-heading">
+                <h3 id="sceneMobObjectsTitle" data-scene-text="mobsInScene">Mobs in scene</h3>
+                <div class="scene-block-selected-actions">
+                  <button id="sceneMobHide" type="button" class="scene-eye-btn ui-press ui-press--on-dark ui-focus" aria-pressed="false" title="Hide">
+                    <svg class="eye-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="eye-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                  </button>
+                  <button id="sceneMobDelete" type="button" class="scene-text-button ui-press ui-press--on-dark ui-focus" data-scene-text="remove">Remove</button>
+                </div>
+              </div>
+              <select id="sceneMobSelect" class="select-input ui-field" aria-labelledby="sceneMobObjectsTitle"></select>
+              <div id="sceneMobTransform" class="scene-transform-fields" hidden>
+                <div id="sceneMobRoundingRow" class="scene-range">
+                  <label for="sceneMobRounding" data-scene-text="rounding">Corner rounding</label>
+                  <output id="sceneMobRoundingValue" aria-hidden="true">0%</output>
+                  <input id="sceneMobRounding" class="ui-focus" type="range" min="0" max="100" step="1" value="0" />
+                </div>
+                <div class="scene-model">
+                  <label for="sceneMobPart" data-scene-text="mobPart">Part</label>
+                  <select id="sceneMobPart" class="select-input ui-field"></select>
+                </div>
+                <div id="sceneItemVariantRow" class="scene-model" hidden>
+                  <label for="sceneItemVariant" data-scene-text="itemVariant">Variant</label>
+                  <select id="sceneItemVariant" class="select-input ui-field"></select>
+                </div>
+                <div id="sceneMobTextureRow" class="scene-model">
+                  <span class="scene-block-setting-label" data-scene-text="mobTexture">Texture</span>
+                  <div id="sceneMobTexture" class="scene-tex-picker"></div>
+                </div>
+                <div id="sceneMobCustomTexRow" class="scene-mob-tex-row">
+                  <input id="sceneMobCustomTexInput" type="file" accept=".png" hidden />
+                  <button id="sceneMobCustomTexBtn" type="button" class="scene-text-button ui-press ui-press--on-dark ui-focus" data-scene-text="chooseMobPng">Custom PNG…</button>
+                  <button id="sceneMobCustomTexClear" type="button" class="scene-text-button scene-tool--danger ui-press ui-press--on-dark ui-focus" data-scene-text="remove" hidden>Remove</button>
+                </div>
+                <div class="scene-transform-fields" data-transform-fields></div>
+                <button id="sceneMobReset" type="button" class="scene-text-button ui-press ui-press--on-dark ui-focus" data-scene-text="resetCam">Reset</button>
+              </div>
+            </section>
+            <section class="scene-section" aria-labelledby="sceneMobCatalogTitle">
+              <div class="scene-section-heading">
+                <h3 id="sceneMobCatalogTitle" data-scene-text="mobCatalog">Add a mob</h3>
+                <output id="sceneMobCount" class="scene-block-note"></output>
+              </div>
+              <input id="sceneMobSearch" class="text-input ui-field" type="search" autocomplete="off" data-scene-label="searchMobs" data-scene-placeholder="searchMobs" placeholder="Find a mob" />
+              <div id="sceneMobCats" class="scene-block-cats" role="group" data-scene-label="mobsPanel">
+                <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-mob-cat="all" aria-pressed="true" data-scene-text="catAll">All</button>
+                <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-mob-cat="passive" aria-pressed="false" data-scene-text="mobCatPassive">Passive</button>
+                <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-mob-cat="neutral" aria-pressed="false" data-scene-text="mobCatNeutral">Neutral</button>
+                <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-mob-cat="hostile" aria-pressed="false" data-scene-text="mobCatHostile">Hostile</button>
+                <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-mob-cat="boss" aria-pressed="false" data-scene-text="mobCatBoss">Bosses</button>
+                <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-mob-cat="baby" aria-pressed="false" data-scene-text="mobCatBaby">Baby</button>
+                <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-mob-cat="object" aria-pressed="false" data-scene-text="mobCatObject">Objects</button>
+              </div>
+              <div id="sceneMobList" class="scene-block-list" role="group" aria-labelledby="sceneMobCatalogTitle"></div>
+              <p id="sceneMobEmpty" class="scene-block-note" hidden></p>
+            </section>
+          </div>
+          <div id="sceneSettingsPanel" hidden>
+            <section class="scene-section" aria-labelledby="sceneCameraTitle">
+              <div class="scene-section-heading">
+                <h3 id="sceneCameraTitle" data-scene-text="exportCameraShort">Camera</h3>
+                <button id="sceneResetCam" class="scene-text-button ui-press ui-press--on-dark ui-focus" type="button" data-scene-text="resetCam">Reset</button>
+              </div>
+              <div class="scene-pose scene-pose--inline">
+                <div class="scene-range"><label for="sceneTurn" data-scene-text="turn">Turn</label><label class="scene-range-box"><input id="sceneTurnNum" class="scene-range-num ui-focus" type="number" step="1" data-scene-cam-num="yaw" data-scene-label="turn" /><span>°</span></label><input id="sceneTurn" class="ui-focus" type="range" min="-180" max="180" data-scene-cam="yaw" /></div>
+                <div class="scene-range"><label for="scenePitch" data-scene-text="pitch">Tilt</label><label class="scene-range-box"><input id="scenePitchNum" class="scene-range-num ui-focus" type="number" min="-90" max="90" step="1" data-scene-cam-num="pitch" data-scene-label="pitch" /><span>°</span></label><input id="scenePitch" class="ui-focus" type="range" min="-90" max="90" data-scene-cam="pitch" /></div>
+                <div class="scene-range"><label for="sceneDist" data-scene-text="distance">Distance</label><label class="scene-range-box"><input id="sceneDistNum" class="scene-range-num ui-focus" type="number" min="1" max="180" step="1" data-scene-cam-num="distance" data-scene-label="distance" /></label><input id="sceneDist" class="ui-focus" type="range" min="1" max="180" data-scene-cam="distance" /></div>
+                <div class="scene-range"><label for="sceneFov" data-scene-text="fov">FOV</label><label class="scene-range-box"><input id="sceneFovNum" class="scene-range-num ui-focus" type="number" min="5" max="150" step="1" data-scene-cam-num="fov" data-scene-label="fov" /><span>°</span></label><input id="sceneFov" class="ui-focus" type="range" min="5" max="150" data-scene-cam="fov" /></div>
+              </div>
+              <div class="scene-model">
+                <label for="sceneProj" data-scene-text="projection">Projection</label>
+                <select id="sceneProj" class="select-input ui-field">
+                  <option value="persp" data-scene-text="perspective">Perspective</option>
+                  <option value="ortho" data-scene-text="orthographic">Orthographic</option>
+                </select>
+              </div>
+            </section>
+            <section class="scene-section" aria-labelledby="sceneBackgroundTitle">
+              <div class="scene-section-heading">
+                <h3 id="sceneBackgroundTitle" data-scene-text="background">Background</h3>
+                <button class="scene-text-button ui-press ui-press--on-dark ui-focus" type="button" data-scene-clear="background" data-scene-text="remove" data-scene-label="removeBackground" hidden>Remove</button>
+              </div>
+              <div class="scene-upload">
+                <input id="sceneBackgroundInput" type="file" accept=".png,.jpg,.jpeg,.webp" hidden />
+                <button type="button" class="scene-drop scene-drop--compact ui-press ui-press--on-dark ui-focus" data-scene-file="background" aria-describedby="sceneBackgroundHint">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 4 3 4-5 5 4"/></svg>
+                  <span class="scene-drop-copy">
+                    <span class="scene-drop-action" data-scene-text="chooseBackground">Choose image</span>
+                    <span id="sceneBackgroundHint" class="scene-drop-hint" data-scene-text="backgroundHint">Drop PNG, JPG or WebP</span>
+                  </span>
+                </button>
+                <p class="scene-file-error" data-scene-error="background" role="status"></p>
+              </div>
+            </section>
+            <section id="sceneResourcePacksSection" class="scene-section" aria-labelledby="sceneResourcePacksTitle">
+              <div class="scene-section-heading">
+                <h3 id="sceneResourcePacksTitle" data-scene-text="resourcePacks">Resource packs</h3>
+                <div class="scene-block-selected-actions">
+                  <button id="scenePackAddZip" type="button" class="scene-text-button ui-press ui-press--on-dark ui-focus" data-scene-text="addPackZip">+ .zip</button>
+                  <button id="scenePackAddDir" type="button" class="scene-text-button ui-press ui-press--on-dark ui-focus" data-scene-text="addPackFolder">+ Folder</button>
+                </div>
+              </div>
+              <div id="scenePackModeSwitch" class="scene-tools scene-tools--2" role="group" data-scene-label="textureSource">
+                <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-pack-mode="vanilla" aria-pressed="true" data-scene-text="sourceMinecraft">Minecraft</button>
+                <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-pack-mode="pack" aria-pressed="false" data-scene-text="sourcePacks">Resource packs</button>
+              </div>
+              <div class="scene-upload">
+                <input id="scenePackInput" type="file" accept=".zip" multiple hidden />
+                <button id="scenePackDrop" type="button" class="scene-drop scene-drop--compact ui-press ui-press--on-dark ui-focus" data-scene-file="pack" aria-describedby="scenePackHint">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+                  <span class="scene-drop-copy">
+                    <span class="scene-drop-action" data-scene-text="choosePacks">Add resource packs</span>
+                    <span id="scenePackHint" class="scene-drop-hint" data-scene-text="packHint">Drop one or more .zip packs</span>
+                  </span>
+                </button>
+                <p id="scenePackError" class="scene-file-error" role="status"></p>
+              </div>
+              <div id="scenePackList" class="scene-pack-list" hidden></div>
+              <p id="scenePackEmpty" class="scene-block-note" data-scene-text="packsEmpty">No resource packs added yet.</p>
+            </section>
+          </div>
+          <div id="sceneBlocksPanel" hidden>
+            <section class="scene-section">
+              <div class="scene-section-heading">
+                <p id="sceneBlocksStatus" class="scene-block-note" role="status"></p>
+                <button id="sceneBlocksClear" type="button" class="scene-text-button scene-tool--danger ui-press ui-press--on-dark ui-focus" data-scene-text="clearBlocks" disabled>Clear</button>
+              </div>
+              <button id="sceneBlocksRetry" type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-scene-text="retryBlocks" hidden>Retry</button>
+              <div id="sceneBlocksActions" class="scene-block-actions" hidden>
+                <div class="scene-block-toolbar">
+                  <div class="scene-tools scene-tools--3" role="group" data-scene-label="blocksPanel">
+                    <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-tool="place" aria-pressed="true" data-scene-text="placeBlock">Place</button>
+                    <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-tool="remove" aria-pressed="false" data-scene-text="removeBlock">Remove</button>
+                    <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-tool="select" aria-pressed="false" data-scene-text="selectBlock">Select</button>
+                  </div>
+                </div>
+
+                <div class="scene-block-settings">
+                  <div id="sceneBlocksPlaceSettings" class="scene-block-place-settings">
+                    <div class="scene-block-setting-row">
+                      <span class="scene-block-setting-label" data-scene-text="blockLayer">Placement</span>
+                      <div class="scene-tools scene-tools--compact" role="group" data-scene-label="blockLayer">
+                        <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-layer="on" aria-pressed="true" data-scene-text="layerOnFloor">On floor</button>
+                        <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-layer="in" aria-pressed="false" data-scene-text="layerInFloor">In floor</button>
+                      </div>
+                    </div>
+                    <div class="scene-block-setting-row">
+                      <span class="scene-block-setting-label" data-scene-text="blockRotate">Rotation</span>
+                      <div class="scene-rot-controls">
+                        <div class="scene-tools scene-tools--compact" role="group" data-scene-label="blockRotate">
+                          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-rot="0" aria-pressed="true">0°</button>
+                          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-rot="90" aria-pressed="false">90°</button>
+                          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-rot="180" aria-pressed="false">180°</button>
+                          <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-rot="270" aria-pressed="false">270°</button>
+                        </div>
+                        <label class="scene-range-box scene-rot-box"><input id="sceneBlockRotInput" class="scene-range-num ui-focus" type="number" min="-360" max="360" step="1" value="0" data-scene-label="blockRotate" /><span>°</span></label>
+                      </div>
+                    </div>
+                    <div class="scene-block-setting-row">
+                      <span class="scene-block-setting-label" data-scene-text="blockHalf">Half</span>
+                      <div class="scene-tools scene-tools--compact" role="group" data-scene-label="blockHalf">
+                        <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-half="bottom" aria-pressed="true" data-scene-text="halfBottom">Bottom</button>
+                        <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-half="top" aria-pressed="false" data-scene-text="halfTop">Top</button>
+                      </div>
+                    </div>
+                    <div class="scene-range">
+                      <label for="sceneBlockArea" data-scene-text="buildArea">Build area</label>
+                      <output id="sceneBlockAreaValue" aria-hidden="true">24 × 24</output>
+                      <input id="sceneBlockArea" class="ui-focus" type="range" min="4" max="32" step="2" value="12" />
+                    </div>
+                  </div>
+                  <label class="scene-check">
+                    <input id="sceneGhostChar" type="checkbox" checked />
+                    <span data-scene-text="ghostCharacter">Transparent character</span>
+                  </label>
+                </div>
+
+                <div id="sceneBlocksPalette" class="scene-block-actions">
+                  <input id="sceneBlocksSearch" type="search" class="search-input ui-field" data-scene-label="searchBlocks" data-scene-placeholder="searchBlocks" />
+                  <div id="sceneBlocksCats" class="scene-block-cats" role="group" data-scene-label="blocksPanel">
+                    <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-cat="all" aria-pressed="true" data-scene-text="catAll">All</button>
+                    <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-cat="full" aria-pressed="false" data-scene-text="catFull">Blocks</button>
+                    <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-cat="slab" aria-pressed="false" data-scene-text="catSlab">Slabs</button>
+                    <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-cat="stairs" aria-pressed="false" data-scene-text="catStairs">Stairs</button>
+                    <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-cat="fence" aria-pressed="false" data-scene-text="catFence">Fences</button>
+                    <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-cat="door" aria-pressed="false" data-scene-text="catDoor">Doors</button>
+                    <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-block-cat="decor" aria-pressed="false" data-scene-text="catDecor">Decor</button>
+                  </div>
+                  <div id="sceneBlocksList" class="scene-block-list" role="group" data-scene-label="blocksPanel"></div>
+                  <p id="sceneBlocksEmpty" class="scene-block-note" data-scene-text="noBlocksFound" hidden>No matching blocks</p>
+                  <section class="scene-section" aria-labelledby="sceneCustomBlockTitle">
+                    <div class="scene-section-heading">
+                      <h3 id="sceneCustomBlockTitle" data-scene-text="customTextureList">Custom textures</h3>
+                    </div>
+                    <input id="sceneCustomBlockFile" type="file" accept=".png,.jpg,.jpeg,.webp" hidden />
+                    <button id="sceneCustomBlockUpload" type="button" class="scene-drop scene-drop--compact ui-press ui-focus" data-scene-text="uploadTexture">Upload texture</button>
+                    <p id="sceneCustomBlockStatus" class="scene-block-note" role="status" hidden></p>
+                    <div id="sceneCustomBlockList" class="scene-block-list" role="group" aria-labelledby="sceneCustomBlockTitle"></div>
+                  </section>
+                  <div class="scene-block-footer">
+                    <output id="sceneBlockCount" class="scene-block-note"></output>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section id="sceneBlocksCoords" class="scene-section" hidden>
+              <form id="sceneBlocksForm" class="scene-block-actions" novalidate>
+                <span class="scene-block-setting-label" data-scene-text="blockCoordinates">Block coordinates</span>
+                <div class="scene-vector-fields">
+                  <label class="scene-axis" data-axis="X"><span>X</span><input id="sceneBlockX" class="ui-focus" type="number" step="1" value="-1" /></label>
+                  <label class="scene-axis" data-axis="Y"><span>Y</span><input id="sceneBlockY" class="ui-focus" type="number" step="1" value="0" /></label>
+                  <label class="scene-axis" data-axis="Z"><span>Z</span><input id="sceneBlockZ" class="ui-focus" type="number" step="1" value="0" /></label>
+                </div>
+                <div id="sceneBlocksFormError" class="scene-inline-alert" role="alert" hidden>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.9 1.8 18.1A2 2 0 0 0 3.5 21h17a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+                  <span id="sceneBlocksFormErrorText"></span>
+                </div>
+                <button id="sceneBlockAt" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" type="submit" data-scene-text="placeBlock">Place</button>
+              </form>
+              <p id="sceneBlockSelectEmpty" class="scene-block-note" data-scene-text="selectHintEmpty" hidden>Click a placed block in the scene or enter its coordinates.</p>
+              <div id="sceneBlockTransform" class="scene-block-transform-body" hidden>
+                <div class="scene-section-heading">
+                  <div class="scene-block-selected-id">
+                    <canvas id="sceneBlockSelectedSwatch" class="scene-block-icon" width="32" height="32" aria-hidden="true"></canvas>
+                    <h3 id="sceneBlockTransformTitle" data-scene-text="selectedBlock">Selected block</h3>
+                  </div>
+                  <div class="scene-block-selected-actions">
+                    <button id="sceneBlockHide" type="button" class="scene-eye-btn ui-press ui-press--on-dark ui-focus" aria-pressed="false" title="Hide">
+                      <svg class="eye-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                      <svg class="eye-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                    </button>
+                    <button id="sceneBlockDeleteSelected" class="scene-text-button scene-tool--danger ui-press ui-press--on-dark ui-focus" type="button" data-scene-text="removeBlock">Remove</button>
+                    <button id="sceneBlockResetTransform" class="scene-text-button ui-press ui-press--on-dark ui-focus" type="button" data-scene-text="blockResetTransform" disabled>Reset</button>
+                  </div>
+                </div>
+                <div class="scene-block-settings scene-block-settings--compact">
+                  <div class="scene-block-setting-row">
+                    <span class="scene-block-setting-label" data-scene-text="blockRotate">Rotation</span>
+                    <div class="scene-rot-controls">
+                      <div class="scene-tools scene-tools--compact" role="group" data-scene-label="blockRotate">
+                        <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-selected-rot="0" aria-pressed="true">0°</button>
+                        <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-selected-rot="90" aria-pressed="false">90°</button>
+                        <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-selected-rot="180" aria-pressed="false">180°</button>
+                        <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-selected-rot="270" aria-pressed="false">270°</button>
+                      </div>
+                      <label class="scene-range-box scene-rot-box"><input id="sceneSelectedRotInput" class="scene-range-num ui-focus" type="number" min="-360" max="360" step="1" value="0" data-scene-label="blockRotate" /><span>°</span></label>
+                    </div>
+                  </div>
+                  <div class="scene-block-setting-row">
+                    <span class="scene-block-setting-label" data-scene-text="blockHalf">Half</span>
+                    <div class="scene-tools scene-tools--compact" role="group" data-scene-label="blockHalf">
+                      <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-selected-half="bottom" aria-pressed="true" data-scene-text="halfBottom">Bottom</button>
+                      <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-selected-half="top" aria-pressed="false" data-scene-text="halfTop">Top</button>
+                    </div>
+                  </div>
+                  <div class="scene-block-setting-row">
+                    <span class="scene-block-setting-label" data-scene-text="blockTexture">Texture</span>
+                    <div id="sceneBlockTexture" class="scene-tex-picker"></div>
+                  </div>
+                </div>
+                <div class="scene-transform-fields" data-transform-fields></div>
+              </div>
+            </section>
+          </div>
+          <div id="sceneCharacterPanel">
+          <div id="sceneCharObjects" class="scene-char-bar">
+            <select id="sceneCharSelect" class="select-input ui-field" data-scene-label="charSelect"></select>
+            <button id="sceneCharAdd" type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-scene-text="addCharacter">Add</button>
+          </div>
+          <p id="sceneCharEmpty" class="scene-block-note" data-scene-text="charEmptyHint" hidden></p>
+          <section id="sceneCharPartsSection" class="scene-section scene-section--character" aria-labelledby="scenePartsTitle">
+            <div class="scene-section-heading">
+              <h3 id="scenePartsTitle" data-scene-text="parts">Body parts</h3>
+              <div class="scene-block-selected-actions">
+                <button id="sceneCharHide" type="button" class="scene-eye-btn ui-press ui-press--on-dark ui-focus" aria-pressed="false" title="Hide">
+                  <svg class="eye-open" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  <svg class="eye-closed" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>
+                </button>
+                <button id="sceneCharDelete" type="button" class="scene-text-button scene-tool--danger ui-press ui-press--on-dark ui-focus" data-scene-text="remove">Remove</button>
+                <button id="sceneReset" class="scene-text-button ui-press ui-press--on-dark ui-focus" type="button" data-scene-text="reset">Reset pose</button>
+              </div>
+            </div>
+            <div class="scene-figure-wrap">
+              <button id="sceneWholeChar" type="button" class="scene-tool scene-whole-btn ui-press ui-press--on-dark ui-focus" aria-pressed="true" data-scene-text="wholeCharacter">Whole character</button>
+              <div id="sceneFigure" class="scene-figure" role="group" aria-labelledby="scenePartsTitle">
+                <button type="button" class="scene-part-node scene-part-node--head ui-focus" data-scene-part="head">
+                  <canvas width="8" height="8" aria-hidden="true"></canvas>
+                </button>
+                <button type="button" class="scene-part-node scene-part-node--rarm ui-focus" data-scene-part="rightArm">
+                  <canvas width="4" height="12" aria-hidden="true"></canvas>
+                </button>
+                <button type="button" class="scene-part-node scene-part-node--body ui-focus" data-scene-part="body">
+                  <canvas width="8" height="12" aria-hidden="true"></canvas>
+                </button>
+                <button type="button" class="scene-part-node scene-part-node--larm ui-focus" data-scene-part="leftArm">
+                  <canvas width="4" height="12" aria-hidden="true"></canvas>
+                </button>
+                <button type="button" class="scene-part-node scene-part-node--rleg ui-focus" data-scene-part="rightLeg">
+                  <canvas width="4" height="12" aria-hidden="true"></canvas>
+                </button>
+                <button type="button" class="scene-part-node scene-part-node--lleg ui-focus" data-scene-part="leftLeg">
+                  <canvas width="4" height="12" aria-hidden="true"></canvas>
+                </button>
+              </div>
+              <div class="scene-figure-meta">
+                <span class="scene-figure-side" data-scene-text="sideRight" aria-hidden="true">R</span>
+                <span id="sceneFigureLabel" class="scene-figure-label">Head</span>
+                <span class="scene-figure-side" data-scene-text="sideLeft" aria-hidden="true">L</span>
+              </div>
+            </div>
+          </section>
+          <div id="sceneCharSubtabs" class="scene-tools scene-tools--3 scene-char-subtabs" role="group" data-scene-label="inspector">
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-char-tab="transform" aria-pressed="true" data-scene-text="charTabTransform">Pose</button>
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-char-tab="skin" aria-pressed="false" data-scene-text="charTabSkin">Skin</button>
+            <button type="button" class="scene-tool ui-press ui-press--on-dark ui-focus" data-char-tab="poses" aria-pressed="false" data-scene-text="charTabPoses">Presets</button>
+          </div>
+          <section id="sceneCharSkinSection" class="scene-section scene-section--skin">
+            <div class="scene-skin-bar">
+              <div class="scene-skin-drop-row">
+                <input id="sceneSkinInput" type="file" accept=".png" hidden />
+                <button type="button" class="scene-drop scene-drop--compact ui-press ui-press--on-dark ui-focus" data-scene-file="skin" aria-describedby="sceneSkinHint">
+                  <canvas class="scene-skin-preview" id="sceneSkinPreview" width="32" height="32" aria-hidden="true"></canvas>
+                  <span class="scene-drop-copy">
+                    <span class="scene-drop-action" data-scene-text="chooseSkin">Choose skin</span>
+                    <span id="sceneSkinHint" class="scene-drop-hint" data-scene-text="skinHint">Drop PNG · 64×64 or 64×32</span>
+                  </span>
+                </button>
+                <button class="scene-text-button scene-skin-clear ui-press ui-press--on-dark ui-focus" type="button" data-scene-clear="skin" data-scene-label="defaultSkin" title="Use default skin" hidden>×</button>
+              </div>
+              <p class="scene-file-error" data-scene-error="skin" role="status"></p>
+              <div class="scene-character-opts">
+                <select id="sceneModel" class="select-input ui-field" data-scene-label="model">
+                  <option value="classic" data-scene-text="classic">Classic</option>
+                  <option value="slim" data-scene-text="slim">Slim</option>
+                </select>
+                <label class="scene-check-inline"><input id="sceneAllOuter" class="ui-focus" type="checkbox" /><span data-scene-text="allOuter">All outer</span></label>
+              </div>
+            </div>
+          </section>
+
+          <section id="sceneTransform" class="scene-section scene-section--transform" aria-labelledby="sceneTransformTitle">
+            <div class="scene-section-heading">
+              <h3 id="sceneTransformTitle"></h3>
+              <button id="sceneResetPart" class="scene-text-button ui-press ui-press--on-dark ui-focus" type="button" data-scene-text="resetPart">Reset part</button>
+            </div>
+            <div class="scene-transform-fields" data-transform-fields></div>
+            <div class="scene-range">
+              <label for="sceneCharRounding" data-scene-text="rounding">Corner rounding</label>
+              <output id="sceneCharRoundingValue" aria-hidden="true">0%</output>
+              <input id="sceneCharRounding" class="ui-focus" type="range" min="0" max="100" step="1" value="0" />
+            </div>
+            <fieldset class="scene-layers">
+              <label><input id="sceneBaseLayer" class="ui-focus" type="checkbox" /><span data-scene-text="baseLayer">Base</span></label>
+              <label><input id="sceneOuterLayer" class="ui-focus" type="checkbox" /><span data-scene-text="outerLayer">Outer layer</span></label>
+            </fieldset>
+          </section>
+
+          <section id="scenePosesSection" class="scene-section" aria-labelledby="scenePosesTitle">
+            <div class="scene-section-heading">
+              <h3 id="scenePosesTitle" data-scene-text="posesTab">Poses</h3>
+            </div>
+            <form id="scenePoseSaveForm" class="scene-pose-save">
+              <input id="scenePoseName" class="text-input ui-field" type="text" maxlength="32" autocomplete="off" data-scene-placeholder="poseNamePlaceholder" placeholder="Custom pose name…" />
+              <button id="scenePoseSaveBtn" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" type="submit" data-scene-text="savePose">Save</button>
+            </form>
+            <div class="scene-pose-group">
+              <span class="scene-pose-group-label" data-scene-text="builtinPoses">Built-in</span>
+              <div id="sceneBuiltinPoses" class="scene-pose-grid"></div>
+            </div>
+            <div class="scene-pose-group">
+              <span class="scene-pose-group-label" data-scene-text="customPoses">Custom</span>
+              <div id="sceneCustomPoses" class="scene-pose-custom-list"></div>
+              <p id="sceneCustomEmpty" class="scene-pose-empty" data-scene-text="noCustomPoses">No saved poses yet</p>
+            </div>
+          </section>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <template id="sceneTransformFields">
+    <fieldset class="scene-vector" data-scene-vector="rotation">
+      <legend data-scene-text="rotation">Rotation, °</legend>
+    </fieldset>
+    <fieldset class="scene-vector" data-scene-vector="position">
+      <legend data-scene-text="position">Position</legend>
+    </fieldset>
+    <fieldset class="scene-vector" data-scene-vector="scale">
+      <legend class="scene-legend-row">
+        <span data-scene-text="scale">Scale</span>
+        <button type="button" class="scene-lock-btn ui-focus" aria-pressed="false" data-scene-label="uniformScale">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </button>
+      </legend>
+    </fieldset>
+    <fieldset class="scene-vector" data-scene-vector="pivot">
+      <legend data-scene-text="pivotTool">Pivot</legend>
+    </fieldset>
+  </template>
+
+  <dialog id="sceneNameDialog" class="bc-dialog ui-pop-in" aria-labelledby="sceneNameTitle">
+    <form id="sceneNameForm" autocomplete="off">
+      <header class="dialog-head">
+        <h2 id="sceneNameTitle" class="dialog-title">New scene</h2>
+      </header>
+      <div class="dialog-body">
+        <label class="field-group">
+          <span class="field-label" data-scene-text="sceneName">Scene name</span>
+          <input id="sceneNameInput" class="text-input ui-field" type="text" maxlength="80" autocomplete="off" required autofocus />
+        </label>
+        <p id="sceneNameError" class="field-error" role="status" hidden></p>
+      </div>
+      <footer class="dialog-foot">
+        <div class="dialog-foot__right">
+          <button id="sceneNameCancel" type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-scene-text="cancelExport">Cancel</button>
+          <button id="sceneNameSubmit" type="submit" class="btn btn--primary ui-press ui-focus">Create</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="sceneExportDialog" class="bc-dialog bc-dialog--wide ui-pop-in" aria-labelledby="sceneExportTitle">
+    <form id="sceneExportForm">
+      <header class="dialog-head">
+        <div class="dialog-title-wrap">
+          <span class="slot-index-badge slot-index-badge--ember" aria-hidden="true">01</span>
+          <h2 id="sceneExportTitle" class="dialog-title" data-scene-text="exportSettings">Export settings</h2>
+        </div>
+        <button id="sceneExportClose" type="button" class="btn btn--secondary btn--icon-sq ui-press ui-press--on-dark ui-focus" data-scene-label="cancelExport">
+          <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+            <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+          </svg>
+        </button>
+      </header>
+      <div class="dialog-body scene-export-layout">
+        <div class="scene-export-preview-col">
+          <div id="sceneExportStage" class="scene-export-preview-stage">
+            <div id="sceneExportBackdropWrap" class="scene-export-backdrop-wrap">
+              <canvas id="sceneExportBackdrop" width="460" height="259"></canvas>
+              <div id="sceneExportCropBox" class="scene-export-crop-box">
+                <canvas id="sceneExportPreview" width="460" height="259"></canvas>
+                <div class="scene-export-thirds" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <div class="scene-export-crop-bar">
+            <label for="sceneExportZoom" data-scene-text="cropZoom">Zoom</label>
+            <input id="sceneExportZoom" class="ui-focus" type="range" min="100" max="500" step="5" value="100" />
+            <label class="scene-export-number">
+              <input id="sceneExportZoomInput" class="ui-focus" type="number" min="100" max="500" step="1" value="100" data-scene-label="cropZoom" />
+              <span>%</span>
+            </label>
+            <button id="sceneExportCropReset" type="button" class="scene-text-button ui-press ui-press--on-dark ui-focus" data-scene-text="resetCam">Reset</button>
+          </div>
+          <div id="sceneExportSummary" class="scene-export-summary">1600 × 900 · 16:9 · 1.4 MP · PNG · 2× SSAA</div>
+        </div>
+        <div class="scene-export-fields">
+          <div class="scene-export-field">
+            <label for="sceneExportName" data-scene-text="fileName">File name</label>
+            <div class="scene-export-name-group">
+              <input id="sceneExportName" class="text-input ui-field" type="text" value="burnstudio-scene" maxlength="80" spellcheck="false" autocomplete="off" />
+              <span id="sceneExportExt" class="scene-export-ext">.png</span>
+            </div>
+          </div>
+          <div class="scene-export-field">
+            <span class="scene-field-label" data-scene-text="format">Format</span>
+            <div id="sceneExportImageFormats" class="scene-segmented" role="group" data-scene-label="format">
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-export-format="png" aria-pressed="true">PNG</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-export-format="webp" aria-pressed="false">WebP</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-export-format="jpeg" aria-pressed="false">JPEG</button>
+            </div>
+            <div id="sceneExportVideoFormats" class="scene-segmented" role="group" data-scene-label="videoFormat" hidden>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-export-video-format="mp4" aria-pressed="true">MP4</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-export-video-format="mov" aria-pressed="false">MOV</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-export-video-format="gif" aria-pressed="false">GIF</button>
+            </div>
+          </div>
+          <div id="sceneExportVideoRange" class="scene-export-field scene-export-video-range" hidden>
+            <div class="scene-export-range-head">
+              <span class="scene-field-label" data-scene-text="videoRange">Range</span>
+              <div class="scene-segmented scene-segmented--compact" role="group" data-scene-label="videoRange">
+                <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-video-unit="frames" aria-pressed="true" data-scene-text="videoUnitFrames">Frames</button>
+                <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-video-unit="seconds" aria-pressed="false" data-scene-text="videoUnitSeconds">Seconds</button>
+              </div>
+            </div>
+            <div class="scene-export-range-inputs">
+              <label class="scene-export-field"><span data-scene-text="videoStart">Start</span><input id="sceneExportStart" class="text-input ui-field" type="number" min="0" step="1" value="0" /></label>
+              <label class="scene-export-field"><span data-scene-text="videoEnd">End</span><input id="sceneExportEnd" class="text-input ui-field" type="number" min="0" step="1" value="150" /></label>
+            </div>
+            <span id="sceneExportVideoSpan" class="scene-export-note"></span>
+          </div>
+          <div class="scene-export-field">
+            <label for="sceneExportPreset" data-scene-text="resolution">Resolution</label>
+            <select id="sceneExportPreset" class="select-input ui-field">
+              <option value="1280x720" data-scene-text="resHd">1280 × 720 · HD (16:9)</option>
+              <option value="1600x900" data-scene-text="resHdp" selected>1600 × 900 · HD+ (16:9)</option>
+              <option value="1920x1080" data-scene-text="resFhd">1920 × 1080 · Full HD (16:9)</option>
+              <option value="2560x1440" data-scene-text="resQhd">2560 × 1440 · 2K QHD (16:9)</option>
+              <option value="3840x2160" data-scene-text="resUhd">3840 × 2160 · 4K UHD (16:9)</option>
+              <option value="1080x1080" data-scene-text="resSquare">1080 × 1080 · Square (1:1)</option>
+              <option value="1080x1920" data-scene-text="resPortrait">1080 × 1920 · Portrait (9:16)</option>
+              <option value="custom" data-scene-text="customResolution">Custom…</option>
+            </select>
+          </div>
+          <div id="sceneExportSize" class="scene-export-size" hidden>
+            <div class="scene-export-field">
+              <label for="sceneExportWidth" data-scene-text="imageWidth">Width, px</label>
+              <input id="sceneExportWidth" class="text-input ui-field" type="number" min="1" max="4096" step="1" value="1600" disabled required />
+            </div>
+            <button id="sceneExportSwap" type="button" class="btn btn--secondary btn--icon-sq scene-export-swap ui-press ui-press--on-dark ui-focus" data-scene-label="swapSize" title="Swap width and height">⇄</button>
+            <div class="scene-export-field">
+              <label for="sceneExportHeight" data-scene-text="imageHeight">Height, px</label>
+              <input id="sceneExportHeight" class="text-input ui-field" type="number" min="1" max="4096" step="1" value="900" disabled required />
+            </div>
+          </div>
+          <span id="sceneExportFramingNote" class="scene-export-note" data-scene-text="framingNote" hidden></span>
+          <div id="sceneExportQualityField" class="scene-export-field" hidden>
+            <div class="scene-range scene-export-range"><label for="sceneExportQuality" data-scene-text="imageQuality">Quality</label><output id="sceneExportQualityValue" aria-hidden="true">90%</output><input id="sceneExportQuality" class="ui-focus" type="range" min="1" max="100" value="90" /></div>
+          </div>
+          <div class="scene-export-field">
+            <span class="scene-field-label" data-scene-text="smoothExport">Anti-aliasing (SSAA)</span>
+            <div class="scene-segmented" role="group" data-scene-label="smoothExport">
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-export-ssaa="1" aria-pressed="false" data-scene-text="ssaaOff">Off</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-export-ssaa="2" aria-pressed="true">2×</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-export-ssaa="4" aria-pressed="false">4×</button>
+              <button type="button" class="scene-seg-btn ui-press ui-press--on-dark ui-focus" data-export-ssaa="8" aria-pressed="false">8×</button>
+            </div>
+          </div>
+          <div class="scene-export-field">
+            <div class="scene-range scene-export-range">
+              <label for="sceneExportSharpness" data-scene-text="imageSharpness">Sharpness</label>
+              <span class="scene-export-number">
+                <input id="sceneExportSharpnessInput" class="ui-focus" type="number" min="0" max="100" step="1" value="0" data-scene-label="imageSharpness" />
+                <span aria-hidden="true">%</span>
+              </span>
+              <input id="sceneExportSharpness" class="ui-focus" type="range" min="0" max="100" value="0" />
+            </div>
+          </div>
+          <div class="scene-export-field">
+            <label class="scene-export-alpha"><input id="sceneExportAlpha" class="ui-focus" type="checkbox" /><span data-scene-text="transparentBackground">Transparent background</span></label>
+            <span id="sceneExportAlphaHint" class="scene-export-note" data-scene-text="jpegBackground" hidden>Transparency is available in PNG and WebP.</span>
+            <div id="sceneExportVideoProgress" class="scene-export-progress" hidden>
+              <div class="scene-export-progress__track"><div id="sceneExportProgressFill" class="scene-export-progress__fill"></div></div>
+              <span id="sceneExportProgressText" class="scene-export-note"></span>
+            </div>
+            <span id="sceneExportError" class="scene-export-error" role="status"></span>
+          </div>
+        </div>
+      </div>
+      <footer class="dialog-foot">
+        <button id="sceneExportBlender" type="button" class="btn btn--secondary ui-press ui-focus" data-scene-title="blenderHint" data-scene-label="blenderHint">Blender (.glb)</button>
+        <div class="dialog-foot__right">
+          <button id="sceneExportCancel" type="button" class="btn btn--secondary ui-press ui-press--on-dark ui-focus" data-scene-text="cancelExport">Cancel</button>
+          <button id="sceneExportSave" type="submit" class="btn btn--primary ui-press ui-focus" data-scene-text="saveImage">Save image</button>
+        </div>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="firstLanguage" class="bc-dialog ui-pop-in" aria-labelledby="firstLanguageTitle">
+    <div class="dialog-head">
+      <h2 class="dialog-title" id="firstLanguageTitle">Язык интерфейса / Interface language</h2>
+    </div>
+    <div class="dialog-body">
+      <button type="button" lang="ru" class="btn ui-focus ui-press">Русский</button>
+      <button type="button" lang="en" class="btn ui-focus ui-press">English</button>
+      <div role="alert" hidden></div>
+    </div>
+  </dialog>
+
+  <!-- Settings Modal -->
+  <dialog id="settingsDialog" class="bc-dialog ui-pop-in" aria-labelledby="settingsDialogTitle">
+    <div class="dialog-head">
+      <div class="dialog-title-wrap">
+        <h2 id="settingsDialogTitle" class="dialog-title">Settings</h2>
+      </div>
+      <button id="btnCloseSettingsTop" type="button" class="btn btn--secondary btn--icon-sq ui-press ui-press--on-dark ui-focus" aria-label="Close">
+        <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <line x1="2.5" y1="2.5" x2="9.5" y2="9.5" />
+          <line x1="9.5" y1="2.5" x2="2.5" y2="9.5" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="dialog-body">
+      <div class="settings-grid">
+        <div>
+          <label id="settingLanguageLabel" for="selectLanguage" class="settings-key">Interface language</label>
+          <div id="settingLanguageHint" class="drop-zone__hint" style="margin-top:4px;"></div>
+        </div>
+        <div class="settings-value">
+          <select id="selectLanguage" class="select-input ui-field">
+            <option value="en">English</option>
+            <option value="ru">Русский</option>
+          </select>
+        </div>
+
+        <div>
+          <label id="settingFontLabel" for="selectFont" class="settings-key">Interface font</label>
+          <div id="settingFontHint" class="drop-zone__hint" style="margin-top:4px;"></div>
+        </div>
+        <div class="settings-value">
+          <select id="selectFont" class="select-input ui-field">
+            <option value="outfit">Outfit</option>
+            <option value="bahnschrift">Bahnschrift</option>
+            <option value="segoe">Segoe UI</option>
+            <option value="mono">Consolas (Mono)</option>
+          </select>
+        </div>
+        <span class="settings-key" data-connect="connectionLabel">AI / API connection</span>
+        <div class="settings-value"><button type="button" id="connectSettings" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus" data-connect="setup"></button></div>
+        <label for="voiceOn" id="voiceTitle" class="settings-key">TinyASR</label>
+        <div class="settings-value"><input type="checkbox" id="voiceOn"></div>
+        <div id="voiceBox" class="settings-path">
+          <div id="voiceHelp"></div>
+          <div id="voiceChoices"></div>
+          <select id="voiceAdd" class="select-input ui-field"></select>
+          <label><input id="voiceAuto" type="checkbox"> <span id="voiceAutoLabel"></span></label>
+          <label for="voiceActive" id="voiceActiveLabel"></label>
+          <select id="voiceActive" class="select-input ui-field"></select>
+          <div id="voiceWarning"></div>
+          <div role="status" id="voiceStatus"></div>
+          <button type="button" id="voiceRetry" class="btn btn--secondary btn--sm ui-focus" hidden></button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section__head">
+          <h3 id="settingAppsTitle" class="settings-section__title">Applications</h3>
+        </div>
+        <div class="settings-app-card">
+          <button id="settingSceneAppToggle" type="button" class="settings-app-card__head ui-focus" aria-expanded="false" aria-controls="settingSceneAppBody">
+            <span class="settings-app-badge">01</span>
+            <strong id="settingSceneAppTitle">Scene Creator</strong>
+            <svg class="settings-app-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="settingSceneAppBody" class="settings-app-card__body" hidden>
+            <div class="settings-subblock">
+              <div class="settings-subblock__head">
+                <span id="settingBaseCamLabel" class="settings-key">Default Export Camera</span>
+                <div id="settingBaseCamHint" class="drop-zone__hint"></div>
+              </div>
+              <div class="settings-cam-grid">
+                <label class="settings-num-field"><span id="settingCamYawLbl">Turn</span><input id="settingCamYaw" class="text-input ui-field" type="number" min="-180" max="180" step="1" /></label>
+                <label class="settings-num-field"><span id="settingCamPitchLbl">Tilt</span><input id="settingCamPitch" class="text-input ui-field" type="number" min="-90" max="90" step="1" /></label>
+                <label class="settings-num-field"><span id="settingCamDistLbl">Dist</span><input id="settingCamDist" class="text-input ui-field" type="number" min="1" max="180" step="1" /></label>
+                <label class="settings-num-field"><span id="settingCamFovLbl">FOV</span><input id="settingCamFov" class="text-input ui-field" type="number" min="5" max="150" step="1" /></label>
+                <label class="settings-num-field"><span id="settingCamProjLbl">Projection</span>
+                  <select id="settingCamProj" class="select-input ui-field">
+                    <option id="settingCamProjPersp" value="persp">Perspective</option>
+                    <option id="settingCamProjOrtho" value="ortho">Orthographic</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <div class="settings-grid settings-grid--compact">
+              <div class="settings-key" id="settingViewportLabel">3D view</div>
+              <div class="settings-value settings-view-fields">
+                <label class="settings-inline-field"><span id="settingViewportFovLbl">FOV</span><input id="settingViewportFov" class="text-input ui-field" type="number" min="5" max="150" step="1" /></label>
+                <select id="settingViewportProj" class="select-input ui-field">
+                  <option id="settingViewportProjPersp" value="persp">Perspective</option>
+                  <option id="settingViewportProjOrtho" value="ortho">Orthographic</option>
+                </select>
+              </div>
+
+              <div>
+                <label id="settingMatchCamLensLabel" for="settingMatchCamLens" class="settings-key">Copy FOV &amp; projection on "To Cam"</label>
+                <div id="settingMatchCamLensHint" class="drop-zone__hint" style="margin-top:4px;"></div>
+              </div>
+              <div class="settings-value">
+                <input id="settingMatchCamLens" type="checkbox" class="ui-focus" />
+              </div>
+
+              <div>
+                <label id="settingHeavyModelsLabel" for="settingHeavyModels" class="settings-key">Allow heavy models</label>
+                <div id="settingHeavyModelsHint" class="drop-zone__hint"></div>
+              </div>
+              <div class="settings-value">
+                <input id="settingHeavyModels" type="checkbox" class="ui-focus" role="switch" aria-describedby="settingHeavyModelsHint" />
+              </div>
+              <div>
+                <label id="settingDefaultModelLabel" for="settingDefaultModel" class="settings-key">Default character model</label>
+              </div>
+              <div class="settings-value">
+                <select id="settingDefaultModel" class="select-input ui-field">
+                  <option id="settingModelClassic" value="classic">Classic</option>
+                  <option id="settingModelSlim" value="slim">Slim</option>
+                </select>
+              </div>
+
+              <div>
+                <span id="settingDefaultSkinLabel" class="settings-key">Default character skin</span>
+                <div id="settingDefaultSkinName" class="drop-zone__hint" style="margin-top:4px;">Built-in</div>
+              </div>
+              <div class="settings-value">
+                <canvas id="settingDefaultSkinPreview" class="settings-skin-preview" width="24" height="24" aria-hidden="true"></canvas>
+                <input id="settingDefaultSkinInput" type="file" accept=".png" hidden />
+                <button id="settingDefaultSkinBtn" type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus">Choose PNG</button>
+                <button id="settingDefaultSkinReset" type="button" class="scene-text-button ui-press ui-press--on-dark ui-focus" hidden>Reset</button>
+              </div>
+            </div>
+            <span id="settingDefaultSkinError" class="field-error" role="status" hidden></span>
+            <div class="settings-app-card__foot">
+              <button id="settingResetSceneDefaults" type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus">Reset settings</button>
+            </div>
+            <div id="settingHotkeysSection" class="settings-hotkeys-section">
+              <div class="settings-hotkeys-head">
+                <div>
+                  <div id="settingHotkeysTitle" class="settings-key">Hotkeys</div>
+                  <div id="settingHotkeysHint" class="drop-zone__hint" style="margin-top:4px;">Click a binding and press a key. Esc cancels.</div>
+                </div>
+                <button id="settingResetHotkeys" type="button" class="btn btn--sm btn--secondary ui-press ui-press--on-dark ui-focus">Reset controls</button>
+              </div>
+              <div id="settingHotkeysGrid" class="settings-hotkeys-groups"></div>
+            </div>
+          </div>
+        </div>
+        <div class="settings-app-card">
+          <button id="settingSchemToggle" type="button" class="settings-app-card__head ui-focus" aria-expanded="false" aria-controls="settingSchemBody">
+            <span class="settings-app-badge">03</span><strong>SchemBuild</strong>
+            <svg class="settings-app-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="settingSchemBody" class="settings-app-card__body" hidden>
+            <div class="settings-grid settings-grid--compact">
+              <div><label for="settingSchemHotbar" class="settings-key" data-sb="hotbar"></label>
+                <div class="drop-zone__hint" data-sb="hotbarHint"></div></div>
+              <div class="settings-value"><input type="checkbox" class="ui-focus" id="settingSchemHotbar" role="switch" checked /></div>
+              <div><label for="settingSchemLod" class="settings-key" data-sb="lod"></label>
+                <div class="drop-zone__hint" data-sb="lodHint"></div></div>
+              <div class="settings-value"><input type="checkbox" class="ui-focus" id="settingSchemLod" role="switch" checked /></div>
+              <div><label for="settingSchemDistance" class="settings-key" data-sb="distance"></label>
+                <div class="drop-zone__hint" data-sb="distanceHint"></div></div>
+              <div class="settings-value">
+                <input type="range" class="ui-focus" min="72" max="500" step="1" value="160" id="settingSchemDistance" />
+                <output id="settingSchemDistanceValue" for="settingSchemDistance">160</output>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="settings-app-card">
+          <button id="settingBBToggle" type="button" class="settings-app-card__head ui-focus" aria-expanded="false" aria-controls="settingBBBody">
+            <span class="settings-app-badge">04</span><strong>BBenchGen</strong>
+            <svg class="settings-app-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div id="settingBBBody" class="settings-app-card__body" hidden>
+            <div class="settings-grid settings-grid--compact">
+              <div><label for="bbLarge" class="settings-key" data-bb="large"></label>
+                <div class="drop-zone__hint" data-bb="largeHint"></div></div>
+              <div class="settings-value"><input type="checkbox" class="ui-focus" id="bbLarge" role="switch" /></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-row">
+        <img class="brand-logo" src="assets/brand/BurnStudioLogo.png" alt="" width="24" height="24" />
+        <span id="settingsAboutText" class="about-row__text">BurnStudio v1.0.0 BETA</span>
+      </div>
+    </div>
+
+    <div class="dialog-foot">
+      <div class="dialog-foot__right">
+        <button id="btnCloseSettings" type="button" class="btn btn--primary ui-press ui-focus">CLOSE</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="appInputMenu" class="slot-menu" popover>
+    <button type="button" class="slot-menu__item ui-focus" data-app-input-cmd="cut">Cut</button>
+    <button type="button" class="slot-menu__item ui-focus" data-app-input-cmd="copy">Copy</button>
+    <button type="button" class="slot-menu__item ui-focus" data-app-input-cmd="paste">Paste</button>
+    <div class="slot-menu__divider"></div>
+    <button type="button" class="slot-menu__item ui-focus" data-app-input-cmd="selectAll">Select all</button>
+  </div>
+
+  <script src="scripts/interaction-kit.js"></script>
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/scene-blocks.js"></script>
+  <script src="scripts/scene-mobs-data.js"></script>
+  <script src="scripts/scene-mobs.js"></script>
+  <script src="scripts/scene-renderer.js"></script>
+  <script src="scripts/scene-glb.js"></script>
+  <script src="scripts/scene-tools.js"></script>
+  <script src="scripts/scene-preferences.js"></script>
+  <script src="scripts/scene-navigation.js"></script>
+  <script src="scripts/scene-import.js"></script>
+  <script src="scripts/scene-catalog.js"></script>
+  <script src="scripts/scene-animator.js"></script>
+  <script src="scripts/scene-ai.js"></script>
+  <script src="scripts/scene.js"></script>
+  <script src="scripts/scene-library.js"></script>
+  <script src="scripts/texgen-pixels.js"></script>
+  <script src="scripts/texgen-skin-rig.js"></script>
+  <script src="scripts/texgen.js"></script>
+  <script src="scripts/texgen-skin3d.js"></script>
+  <script src="scripts/texgen-ai-recipe.js"></script>
+  <script src="scripts/texgen-ai-inputs.js"></script>
+  <script src="scripts/texgen-gui-elements.js"></script>
+  <script src="scripts/texgen-gui-layout.js"></script>
+  <script src="scripts/texgen-ai-gui.js"></script>
+  <script src="scripts/texgen-ai-skin.js"></script>
+  <dialog id="connectConsent" class="bc-dialog ui-pop-in" aria-labelledby="connectQuestion">
+    <form method="dialog">
+      <div class="dialog-body" id="connectQuestion"></div>
+      <footer class="dialog-foot"><div class="dialog-foot__right">
+        <button class="btn btn--secondary ui-press ui-focus" value="deny" data-connect="deny" autofocus></button>
+        <button class="btn btn--primary ui-press ui-focus" value="allow" data-connect="allow"></button>
+      </div></footer>
+    </form>
+  </dialog>
+  <dialog id="connectDialog" class="bc-dialog texgen-ai-config-dialog ui-pop-in" aria-labelledby="connectTitle">
+    <header class="dialog-head"><h2 id="connectTitle" class="dialog-title" data-connect="inbox"></h2>
+      <button type="button" class="dialog-close ui-focus" data-ai-close="connectDialog" data-ai-label="close">×</button></header>
+    <div class="dialog-body texgen-ai-config" id="connectList"></div>
+    <footer class="dialog-foot"><output id="connectMessage" role="status"></output><div class="dialog-foot__right">
+      <button type="button" class="btn btn--secondary ui-press ui-focus" data-ai-close="connectDialog" data-ai="close"></button>
+    </div></footer>
+  </dialog>
+  <script src="scripts/burnstudio-connect.js"></script>
+  <script src="scripts/voice.js"></script>
+  <script src="scripts/texgen-ai.js"></script>
+  <script src="scripts/texgen-projects.js"></script>
+  <script src="scripts/schembuild-data.js"></script>
+  <script src="scripts/schembuild-palette.js"></script>
+  <script src="scripts/schembuild-plan.js"></script>
+  <script src="scripts/schembuild-region.js"></script>
+  <script src="scripts/schembuild-export.js"></script>
+  <script src="scripts/schembuild-city-materials.js"></script>
+  <script src="scripts/schembuild-city-fluids.js"></script>
+  <script src="scripts/schembuild-city-plan-v2.js"></script>
+  <script src="scripts/schembuild-city-v2.js"></script>
+  <script src="scripts/schembuild-city.js"></script>
+  <script src="scripts/schembuild-view.js"></script>
+  <script src="scripts/schembuild.js"></script>
+  <script src="scripts/bbenchgen-geometry.js"></script>
+  <script src="scripts/bbenchgen-motion.js"></script>
+  <script src="scripts/bbenchgen-display.js"></script>
+  <script src="scripts/bbenchgen-display-view.js"></script>
+  <script src="scripts/bbenchgen-suv.js"></script>
+  <script src="scripts/bbenchgen-plan.js"></script>
+  <script src="scripts/bbenchgen-timeline.js"></script>
+  <script src="scripts/bbenchgen.js"></script>
+  <script src="scripts/bbenchgen-import.js"></script>
+  <script src="scripts/launcher-recent.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>

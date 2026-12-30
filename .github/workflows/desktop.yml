@@ -1,0 +1,63 @@
+name: Desktop
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libasound2-dev libssl-dev libxdo-dev xvfb
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+      - run: cargo build --manifest-path src-tauri/Cargo.toml --release --locked
+      - name: Package Windows
+        if: runner.os == 'Windows'
+        run: |
+          New-Item -ItemType Directory dist
+          Copy-Item src-tauri/target/release/burnstudio-launcher.exe dist/BurnStudio-Windows-x64.exe
+      - name: Package and smoke test Linux
+        if: runner.os == 'Linux'
+        run: |
+          bash .github/linux.sh
+          sudo apt-get install -y ./dist/*.deb
+          status=0
+          xvfb-run -a timeout 12s /usr/bin/burnstudio || status=$?
+          test "$status" = 124
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BurnStudio-${{ runner.os }}
+          path: dist/*
+          if-no-files-found: error
+  publish:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Publish binaries and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd dist && sha256sum *.exe *.deb > SHA256SUMS)
+          gh release create "$GITHUB_REF_NAME" dist/* --verify-tag --title "BurnStudio $GITHUB_REF_NAME" --notes-file "docs/releases/$GITHUB_REF_NAME.md"

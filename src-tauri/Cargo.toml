@@ -1,0 +1,50 @@
+[package]
+name = "burnstudio-launcher"
+version = "1.0.0"
+description = "BurnStudio modular utility launcher for Minecraft tools"
+authors = ["BurnStudio"]
+license = "GPL-3.0-only"
+edition = "2021"
+
+[lib]
+name = "burnstudio_launcher_lib"
+crate-type = ["rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tinyasr = { path = "vendor/tinyasr" }
+sha2 = "0.11"
+flate2 = "1"
+cpal = "0.15.3"
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+sha1 = "0.10"
+zip = { version = "4.6", default-features = false, features = ["deflate"] }
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json"] }
+tokio = { version = "1", features = ["rt", "net", "io-util", "time", "sync"] }
+uuid = { version = "1", features = ["v4"] }
+getrandom = "0.4"
+png = "0.18"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Globalization", "Win32_Security_Credentials", "Win32_Security_Authorization", "Win32_System_Threading", "Win32_Storage_FileSystem"] }
+windows-core = "0.62.2"
+webview2-com = "0.39.1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 8
+lto = "thin"
+opt-level = "s"
+strip = true
+
+[profile.fast]
+inherits = "release"
+codegen-units = 16
+lto = false
+opt-level = 1
