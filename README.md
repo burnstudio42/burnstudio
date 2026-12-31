@@ -1,42 +1,43 @@
 <div align="center">
+  <p><strong>English</strong> · <a href="README.ru.md">Русский</a></p>
   <img src="ui/assets/brand/BurnStudioLogo512.png" width="86" alt="">
   <h1>BurnStudio</h1>
-  <p>Редактор сцен, текстур, построек и 3D-моделей для Minecraft Java Edition</p>
+  <p>Create scenes, textures, builds, and 3D models for Minecraft Java Edition</p>
   <p>
-    <a href="https://github.com/burnstudio42/burnstudio/releases"><img alt="Скачать BurnStudio" src="https://img.shields.io/badge/Релизы-BurnStudio-e95121?style=for-the-badge"></a>
+    <a href="https://github.com/burnstudio42/burnstudio/releases"><img alt="Download BurnStudio" src="https://img.shields.io/badge/Releases-BurnStudio-e95121?style=for-the-badge"></a>
     <a href="https://github.com/burnstudio42/burnstudio/actions/workflows/desktop.yml"><img alt="GitHub Actions" src="https://github.com/burnstudio42/burnstudio/actions/workflows/desktop.yml/badge.svg?branch=main"></a>
     <a href="LICENSE"><img alt="GPL v3" src="https://img.shields.io/badge/license-GPLv3-30323b"></a>
   </p>
-  <p><a href="#install">Установка</a> · <a href="#editors">Редакторы</a> · <a href="docs/gallery.md">Галерея</a> · <a href="https://github.com/burnstudio42/burnstudio/releases">История версий</a> · <a href="docs/build.md">Сборка</a></p>
+  <p><a href="#install">Install</a> · <a href="#editors">Editors</a> · <a href="docs/gallery.md">Gallery</a> · <a href="https://github.com/burnstudio42/burnstudio/releases">Release history</a> · <a href="docs/build.md">Build</a></p>
 </div>
 
-![Японский город Момидзи с пагодой, каналами и осенним парком](docs/images/Momiji-Overview.png)
+![Momiji, a Japanese city with a pagoda, canals, and an autumn park](docs/images/Momiji-Overview.png)
 
-*Момидзи · Вид сверху на город из SchemBuild. [Посмотреть другие проекты](docs/gallery.md)*
+*Momiji · An aerial view of a city built in SchemBuild. [Explore the gallery](docs/gallery.md)*
 
-В BurnStudio можно нарисовать скин, собрать реквизит из кубов и поставить персонажа перед камерой. Для больших проектов есть редактор построек с планом города. Инструменты рисования, моделирования и анимации работают локально. Для генерации по описанию и фотографиям подключите ИИ в настройках.
+Paint a skin, build a prop from cubes, and pose your character in front of the camera. For larger projects, plan a whole city in SchemBuild. Drawing, modeling, and animation work locally. To generate assets from text or photos, connect an AI provider in Settings.
 
 <a id="install"></a>
-## Установка
+## Installation
 
-Готовые сборки появляются после успешного выпуска. Откройте [Releases](https://github.com/burnstudio42/burnstudio/releases) и выберите файл под свою систему в разделе **Assets**.
+Open [Releases](https://github.com/burnstudio42/burnstudio/releases) and download **one file** from the **Assets** section for your system.
 
-| Система | Установка | Без установки |
+| System | Installer | Portable |
 | --- | --- | --- |
 | Windows 10 / 11 x64 | `BurnStudio-Windows-x64-Setup.exe` | `BurnStudio-Windows-x64.exe` |
-| macOS · Apple Silicon и Intel | `BurnStudio-macOS-Universal.dmg` | `BurnStudio-macOS-Universal-portable.zip` |
+| macOS · Apple Silicon and Intel | `BurnStudio-macOS-Universal.dmg` | `BurnStudio-macOS-Universal-portable.zip` |
 | Linux x86-64 · Ubuntu 22.04 / 24.04 | `BurnStudio-Linux-amd64.deb` | `BurnStudio-Linux-amd64-portable.tar.gz` |
 
-- **Windows** · Запустите установщик или отдельный EXE. Для интерфейса нужен [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
-- **macOS** · Откройте DMG и перетащите BurnStudio в «Программы» или распакуйте ZIP и откройте приложение. Оба файла подходят для обоих типов Mac. Сборка без Apple Developer ID и нотариализации может быть заблокирована Gatekeeper.
-- **Linux** · Выполните `sudo apt install ./BurnStudio-Linux-amd64.deb` или распакуйте архив и запустите `./burnstudio`. Для архива нужны [системные библиотеки](docs/build.md#linux).
+- **Windows** · Run the installer or open the standalone EXE. BurnStudio requires [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+- **macOS** · Open the DMG and drag BurnStudio into Applications, or unzip the archive and open the app. Both downloads run on Apple Silicon and Intel. Gatekeeper may block the app because it lacks Apple Developer ID signing and notarization.
+- **Linux** · Run `sudo apt install ./BurnStudio-Linux-amd64.deb` or extract the archive and run `./burnstudio`. The portable version requires [system libraries](docs/build.md#linux).
 
-Варианты без установки сохраняют настройки и кэш в профиле пользователя. При переносе приложения на другой компьютер настройки и ключи API остаются на исходном устройстве.
+Portable builds store settings and cached files in your user profile. Copying the app to another computer leaves your settings and API keys on the original device.
 
-При первом запуске выберите русский или английский язык. Для блоков и предметов пригодится установленный клиент Minecraft Java Edition. Для записи видео установите FFmpeg и добавьте его в PATH.
+Choose English or Russian on first launch. A local installation of Minecraft Java Edition is useful for working with blocks and items. To export video, install FFmpeg and add it to your PATH.
 
 <a id="editors"></a>
-## Четыре редактора
+## Four editors
 
 <table>
 <tr>
@@ -44,18 +45,18 @@
 
 ### Scene Creator
 
-[![Персонаж и шкала времени](docs/images/harbor.png)](docs/images/harbor.png)
+[![Character and animation timeline](docs/images/harbor.png)](docs/images/harbor.png)
 
-Настройте позу, расставьте мобов, предметы и блоки. Задайте движение ключевыми кадрами. Сохраните кадр, видео или перенесите сцену в Blender.
+Pose characters, place mobs, props, and blocks, then animate them with keyframes. Export a still image or video, or take the scene into Blender.
 
 </td>
 <td width="50%" valign="top">
 
 ### TexGen
 
-[![Скин космонавта, ожерелье, лунный блок и меню «Ювелирка» в TexGen](docs/images/texgen-jewelry.png)](docs/images/texgen-jewelry.png)
+[![Astronaut skin, necklace, moon block, and jewelry shop menu in TexGen](docs/images/texgen-jewelry.png)](docs/images/texgen-jewelry.png)
 
-Рисуйте текстуры предметов, блоки, скины и меню. Проверьте узор на соседних блоках или поверните персонажа в 3D перед экспортом PNG.
+Draw item textures, blocks, skins, and menus. Preview a repeating texture across adjacent blocks or rotate a character in 3D before exporting a PNG.
 
 </td>
 </tr>
@@ -64,41 +65,41 @@
 
 ### SchemBuild
 
-[![Магазин «Ювелирка» в SchemBuild · 48 × 19 × 61 блок](docs/images/schembuild-jewelry.png)](docs/images/schembuild-jewelry.png)
+[![Jewelry shop in SchemBuild, 48 × 19 × 61 blocks](docs/images/schembuild-jewelry.png)](docs/images/schembuild-jewelry.png)
 
-Ставьте блоки вручную или начните с плана местности. Проложите дороги, разместите здания и перенесите постройку в мир с помощью файла `.schem`.
+Place blocks by hand or start with a site plan. Lay out roads, position buildings, and bring your build into a Minecraft world with a `.schem` file.
 
 </td>
 <td width="50%" valign="top">
 
 ### BBenchGen
 
-[![Камера из кубов](docs/images/camera.png)](docs/images/camera.png)
+[![Camera model built from cubes](docs/images/camera.png)](docs/images/camera.png)
 
-Создайте модель по описанию или импортируйте `.bbmodel`. Отредактируйте атлас, настройте положение предмета в руках и добавьте анимацию для Blockbench.
+Generate a model from a description or import a `.bbmodel` file. Edit the texture atlas, adjust how the item sits in a character’s hands, and animate it for Blockbench.
 
 </td>
 </tr>
 </table>
 
-## Обновления
+## Updates
 
-При запуске BurnStudio проверяет релизы на GitHub. Чтобы проверить их вручную, нажмите **Проверить обновления** рядом с номером версии в настройках. Включите **Предлагать тестовые версии**, если хотите получать alpha, beta и rc.
+BurnStudio checks GitHub for updates at launch. To check manually, use the button next to the version number in Settings. Enable pre-release updates to include alpha, beta, and release candidate builds.
 
-## Первый проект
+## Your first project
 
-1. Откройте **BBenchGen**, создайте проект и выберите пример камеры.
-2. Во вкладке **Текстура** поменяйте цвет корпуса. Вернитесь в **Модель**, чтобы проверить результат со всех сторон.
-3. Откройте **Анимацию**, добавьте пример вращения и запустите воспроизведение. Сохраните модель в формате `.bbmodel`.
+1. Open **BBenchGen**, create a project, and select the camera example.
+2. Change the camera body color in **Texture**. Return to **Model** and rotate the camera to inspect it from all sides.
+3. Open **Animation**, add the sample rotation, and press Play. Save the model as a `.bbmodel` file.
 
-## ИИ и диктовка
+## AI and dictation
 
-В **Настройки → Подключение ИИ / API → Настройки ИИ** выберите провайдера и модель. Можно настроить собственную точку подключения. Для работы по фотографии нужна модель с поддержкой изображений. При отправке запроса провайдер получает текст и прикреплённые материалы. Расходы зависят от его тарифа.
+In Settings, open the AI/API connection settings and choose a provider and model. You can also specify a custom endpoint. For photo references, choose a model that accepts images. Your provider receives the prompt and attachments you submit and may charge you according to your plan.
 
-На Windows доступен [BurnStudio MCP](https://github.com/gareldd/burnstudio-mcp) для работы с внешними клиентами. На macOS ключи API хранятся в Связке ключей, на Linux для этого нужна служба Secret Service. Диктовка TinyASR загружает языковые файлы при включении и распознаёт речь на компьютере.
+On Windows, [BurnStudio MCP](https://github.com/gareldd/burnstudio-mcp) connects the editors to external clients. macOS stores API keys in Keychain. Linux requires a Secret Service provider. TinyASR downloads language files when you enable dictation and transcribes speech locally.
 
-## Разработка и лицензии
+## Development and licensing
 
-[Как собрать программу и выпустить обновление](docs/build.md) · [Сообщить об ошибке](https://github.com/burnstudio42/burnstudio/issues/new) · [Сторонние компоненты](THIRD_PARTY.md)
+[Build and release guide (Russian)](docs/build.md) · [Report a bug](https://github.com/burnstudio42/burnstudio/issues/new) · [Third-party components](THIRD_PARTY.md)
 
-Код BurnStudio распространяется по [GNU GPL v3](LICENSE). Minecraft и товарные знаки принадлежат их правообладателям. BurnStudio — независимый проект, не связанный с Mojang Studios и Microsoft.
+BurnStudio is licensed under the [GNU GPL v3](LICENSE). Minecraft and its trademarks belong to their respective owners. BurnStudio is an independent project with no affiliation to Mojang Studios or Microsoft.
