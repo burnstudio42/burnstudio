@@ -2074,6 +2074,19 @@
     </div>
   </dialog>
 
+  <dialog id="updateDialog" class="bc-dialog ui-pop-in" aria-labelledby="updateTitle">
+    <div class="dialog-head"><h2 class="dialog-title" id="updateTitle"></h2></div>
+    <div class="dialog-body">
+      <strong id="updateVersion"></strong>
+      <span id="updateError" role="alert" hidden></span>
+    </div>
+    <div class="dialog-foot" style="flex-wrap:wrap">
+      <button id="updateSkip" class="btn btn--sm btn--secondary ui-press ui-focus"></button>
+      <button id="updateLater" class="btn btn--sm btn--secondary ui-press ui-focus" autofocus></button>
+      <button id="updateOpen" class="btn btn--sm btn--primary ui-press ui-focus"></button>
+    </div>
+  </dialog>
+
   <!-- Settings Modal -->
   <dialog id="settingsDialog" class="bc-dialog ui-pop-in" aria-labelledby="settingsDialogTitle">
     <div class="dialog-head">
@@ -2261,8 +2274,11 @@
 
       <div class="about-row">
         <img class="brand-logo" src="assets/brand/BurnStudioLogo.png" alt="" width="24" height="24" />
-        <span id="settingsAboutText" class="about-row__text">BurnStudio v1.0.0 BETA</span>
+        <span id="settingsAboutText" class="about-row__text">BurnStudio</span>
+        <button id="updateCheck" class="btn btn--sm btn--secondary ui-press ui-focus"></button>
       </div>
+      <label class="about-row__text"><input type="checkbox" id="updatePreview"> <span id="updatePreviewLabel"></span></label>
+      <div id="updateStatus" class="about-row__text" role="status" hidden></div>
     </div>
 
     <div class="dialog-foot">
@@ -2349,6 +2365,8 @@
   <script src="scripts/bbenchgen.js"></script>
   <script src="scripts/bbenchgen-import.js"></script>
   <script src="scripts/launcher-recent.js"></script>
+  <script src="scripts/release.js"></script>
+  <script src="scripts/updates.js"></script>
   <script src="scripts/app.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-version=$(python3 -c 'import json;print(json.load(open("src-tauri/tauri.conf.json"))["version"])')
+version=$(python3 .github/version.py --deb)
 root=$(mktemp -d)
 mkdir -p "$root/DEBIAN" "$root/usr/share/applications" dist
 install -Dm755 src-tauri/target/release/burnstudio-launcher "$root/usr/bin/burnstudio"

@@ -1157,6 +1157,7 @@ body.is-desktop .window-controls-cell {
 }
 
 .about-row {
+  flex-wrap: wrap;
   margin-top: var(--space-4);
   padding-top: var(--space-4);
   border-top: 1px solid var(--color-border-hairline);
@@ -1164,6 +1165,9 @@ body.is-desktop .window-controls-cell {
   align-items: center;
   gap: var(--space-3);
 }
+
+#updateCheck { margin-left: auto; }
+#updateStatus { margin-top: var(--space-2); }
 
 .about-row__text {
   font-size: var(--type-label);

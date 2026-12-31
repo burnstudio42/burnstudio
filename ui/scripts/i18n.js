@@ -63,10 +63,8 @@ window.BurnStudioI18n = {
     settingHeavyModelsHint: 'Removes import limits for model size and complexity. Large models can slow the editor.',
     settingSkinBuiltin: 'Built-in',
     settingChoosePng: 'Choose PNG',
-    aboutText: 'BurnStudio v1.0.0 BETA',
     btnDone: 'CLOSE',
 
-    footerReady: 'BURNSTUDIO v1.0.0'
   },
   ru: {
     suitePill: 'ЛАУНЧЕР',
@@ -130,10 +128,8 @@ window.BurnStudioI18n = {
     settingHeavyModelsHint: 'Снимает лимиты на размер и сложность модели. Тяжёлые модели могут замедлить редактор.',
     settingSkinBuiltin: 'Встроенный',
     settingChoosePng: 'Выбрать PNG',
-    aboutText: 'BurnStudio v1.0.0 BETA',
     btnDone: 'ЗАКРЫТЬ',
 
-    footerReady: 'BURNSTUDIO v1.0.0'
   }
 };
 

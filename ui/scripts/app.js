@@ -169,7 +169,7 @@
   }
 
   function applyDefaultStatus() {
-    setStatus(t('footerReady'));
+    setStatus('BURNSTUDIO v' + window.BurnStudioRelease.version);
   }
 
   async function backendGetState() {
@@ -544,7 +544,7 @@
     $('settingHeavyModelsHint').textContent = t('settingHeavyModelsHint');
     $('settingDefaultSkinBtn').textContent = t('settingChoosePng');
     $('settingDefaultSkinReset').textContent = t('settingResetDefaults');
-    $('settingsAboutText').textContent = t('aboutText');
+    window.BurnStudioUpdates.localize();
     $('btnCloseSettings').textContent = t('btnDone');
   }
 
@@ -1022,6 +1022,7 @@
     } catch (_) {
       applyBackendState(defaultPreviewState(), false);
     }
+    window.BurnStudioUpdates.start();
   }
 
   document.addEventListener('DOMContentLoaded', boot);

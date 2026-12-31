@@ -13,6 +13,7 @@ mod scene_mobs;
 mod scene_packs;
 mod scene_video;
 mod texgen_ai;
+mod updates;
 mod voice;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -834,6 +835,8 @@ pub fn run() {
             reset_all_slots,
             save_settings,
             launch_slot,
+            updates::check_releases,
+            updates::open_release,
             open_modules_dir,
             reveal_executable,
             save_scene_image,
