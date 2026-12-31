@@ -272,7 +272,7 @@
     ui = api;
     locale();
     $('Settings').onclick = ui.openSettings;
-    if (window.__TAURI_INTERNALS__ && navigator.platform.startsWith('Linux')) {
+    if (window.__TAURI_INTERNALS__ && !navigator.platform.startsWith('Win')) {
       document.querySelector('[data-ai-provider-btn="mcp"]').hidden = true;
       document.querySelector('#texgenAiProvider option[value="mcp"]').disabled = true;
       return;

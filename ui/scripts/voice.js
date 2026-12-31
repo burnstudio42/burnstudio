@@ -138,7 +138,7 @@
         clearInterval(s.timer);
         recording=null;
         if(!msg.error) return paint();
-        paint(msg.error==='mic'?t('Проверьте микрофон и доступ в Windows','Check microphone and Windows permissions'):
+        paint(msg.error==='mic'?t('Проверьте микрофон и разрешения системы','Check microphone and system permissions'):
           msg.error==='busy'?t('Повторите через секунду','Try again in a second'):t('Проверьте модели в настройках','Check models in settings'));
       } else if(msg.text) insert(s,msg.text);
       else if(!s.stopping) paint(t('Слушаю','Listening')+(msg.lang && cfg.active==='auto'?' · '+name(msg.lang):'…'));

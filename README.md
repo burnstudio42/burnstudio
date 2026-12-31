@@ -21,10 +21,17 @@
 
 Готовые сборки появляются после успешного выпуска. Откройте [Releases](https://github.com/burnstudio42/burnstudio/releases) и выберите файл под свою систему в разделе **Assets**.
 
-| Система | Файл | Как запустить |
+| Система | Установка | Без установки |
 | --- | --- | --- |
-| Windows 10 / 11 x64 | `BurnStudio-Windows-x64.exe` | Запустите файл. Для интерфейса нужен [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/). |
-| Linux x86-64 · Ubuntu 22.04 / 24.04 | `BurnStudio-Linux-amd64.deb` | В каталоге загрузки выполните `sudo apt install ./BurnStudio-Linux-amd64.deb`, затем запустите `burnstudio`. |
+| Windows 10 / 11 x64 | `BurnStudio-Windows-x64-Setup.exe` | `BurnStudio-Windows-x64.exe` |
+| macOS · Apple Silicon и Intel | `BurnStudio-macOS-Universal.dmg` | `BurnStudio-macOS-Universal-portable.zip` |
+| Linux x86-64 · Ubuntu 22.04 / 24.04 | `BurnStudio-Linux-amd64.deb` | `BurnStudio-Linux-amd64-portable.tar.gz` |
+
+- **Windows** · Запустите установщик или отдельный EXE. Для интерфейса нужен [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/).
+- **macOS** · Откройте DMG и перетащите BurnStudio в «Программы» или распакуйте ZIP и откройте приложение. Оба файла подходят для обоих типов Mac. Сборка без Apple Developer ID и нотариализации может быть заблокирована Gatekeeper.
+- **Linux** · Выполните `sudo apt install ./BurnStudio-Linux-amd64.deb` или распакуйте архив и запустите `./burnstudio`. Для архива нужны [системные библиотеки](docs/build.md#linux).
+
+Варианты без установки сохраняют настройки и кэш в профиле пользователя. При переносе приложения на другой компьютер настройки и ключи API остаются на исходном устройстве.
 
 При первом запуске выберите русский или английский язык. Для блоков и предметов пригодится установленный клиент Minecraft Java Edition. Для записи видео установите FFmpeg и добавьте его в PATH.
 
@@ -88,7 +95,7 @@
 
 В **Настройки → Подключение ИИ / API → Настройки ИИ** выберите провайдера и модель. Можно настроить собственную точку подключения. Для работы по фотографии нужна модель с поддержкой изображений. При отправке запроса провайдер получает текст и прикреплённые материалы. Расходы зависят от его тарифа.
 
-На Windows доступен [BurnStudio MCP](https://github.com/gareldd/burnstudio-mcp) для работы с внешними клиентами. На Linux доступны подключения через API, для сохранения ключей нужна служба Secret Service. Диктовка TinyASR загружает языковые файлы при включении и распознаёт речь на компьютере.
+На Windows доступен [BurnStudio MCP](https://github.com/gareldd/burnstudio-mcp) для работы с внешними клиентами. На macOS ключи API хранятся в Связке ключей, на Linux для этого нужна служба Secret Service. Диктовка TinyASR загружает языковые файлы при включении и распознаёт речь на компьютере.
 
 ## Разработка и лицензии
 

@@ -10,7 +10,7 @@ cmp "$mount/BurnStudio.app/Contents/MacOS/BurnStudio" extracted/BurnStudio.app/C
 codesign --verify --strict --all-architectures "$mount/BurnStudio.app"
 bin=extracted/BurnStudio.app/Contents/MacOS/BurnStudio
 codesign --verify --strict --all-architectures extracted/BurnStudio.app
-lipo -verify_arch arm64 x86_64 "$bin"
+lipo "$bin" -verify_arch arm64 x86_64
 arch -"$(uname -m)" "$bin" &
 pid=$!
 sleep 10

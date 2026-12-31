@@ -5,7 +5,7 @@ bin="$app/Contents/MacOS/BurnStudio"
 mkdir -p "$app/Contents/"{MacOS,Resources} dist BurnStudio.iconset
 lipo -create slices/arm64 slices/x86_64 -output "$bin"
 chmod +x "$bin"
-lipo -verify_arch arm64 x86_64 "$bin"
+lipo "$bin" -verify_arch arm64 x86_64
 for size in 16 32 128 256 512; do
   for scale in 1 2; do
     suffix=""
@@ -23,7 +23,7 @@ info = dict(CFBundleExecutable="BurnStudio", CFBundleName="BurnStudio",
     CFBundleIconFile="BurnStudio.icns", CFBundleIdentifier=config["identifier"],
     CFBundlePackageType="APPL", CFBundleInfoDictionaryVersion="6.0",
     CFBundleShortVersionString=".".join(version.split("-")[0].split(".")[:3]),
-    CFBundleVersion=config["version"], NSHumanReadableCopyright="BurnStudio " + version,
+    CFBundleVersion=".".join(version.split("-")[0].split(".")[:3]), BurnStudioRelease=version,
     LSMinimumSystemVersion="12.0", NSHighResolutionCapable=True,
     NSMicrophoneUsageDescription="BurnStudio uses the microphone for local voice typing in chat.")
 Path("BurnStudio.app/Contents/Info.plist").write_bytes(plistlib.dumps(info))
