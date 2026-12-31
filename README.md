@@ -46,7 +46,7 @@
 
 ### TexGen
 
-[![Предпросмотр скина Argent](docs/images/argent.png)](docs/images/argent.png)
+[![Скин космонавта, ожерелье, лунный блок и меню «Ювелирка» в TexGen](docs/images/texgen-jewelry.png)](docs/images/texgen-jewelry.png)
 
 Рисуйте текстуры предметов, блоки, скины и меню. Проверьте узор на соседних блоках или поверните персонажа в 3D перед экспортом PNG.
 
@@ -57,7 +57,7 @@
 
 ### SchemBuild
 
-[![Дом с башней в SchemBuild](docs/images/woodland.png)](docs/images/woodland.png)
+[![Магазин «Ювелирка» в SchemBuild · 48 × 19 × 61 блок](docs/images/schembuild-jewelry.png)](docs/images/schembuild-jewelry.png)
 
 Ставьте блоки вручную или начните с плана местности. Проложите дороги, разместите здания и перенесите постройку в мир с помощью файла `.schem`.
 
