@@ -1,0 +1,25 @@
+name: Verify universal downloads on Apple Silicon
+on:
+  push:
+    branches: [verify/mac-arm64-336a3fc]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 336a3fccca13d3d07a454b6a7d41f12e5e00d8c7
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 52972788207
+          name: BurnStudio-macOS
+          path: dist
+      - run: |
+          test "$(uname -m)" = arm64
+          shasum -a 256 dist/*
+          bash .github/mac-test.sh
