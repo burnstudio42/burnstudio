@@ -225,7 +225,7 @@ pub(crate) fn local_clients(cache: &Path) -> Vec<(String, PathBuf)> {
     for (directory, installed) in [
         (Some(cache.join("clients")), false),
         (
-            std::env::var_os(if cfg!(windows) { "APPDATA" } else { "HOME" }).map(|path| PathBuf::from(path).join(".minecraft/versions")),
+            crate::minecraft_dir().map(|path| path.join("versions")),
             true,
         ),
     ] {

@@ -11,8 +11,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, ubuntu-22.04]
+        os: [windows-latest, ubuntu-22.04, macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "12.0"
     steps:
       - uses: actions/checkout@v4
       - name: Install Linux libraries
@@ -23,32 +25,90 @@ jobs:
       - name: Set desktop version from release tag
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
-        run: python .github/version.py "$GITHUB_REF_NAME"
+        run: python3 .github/version.py "$GITHUB_REF_NAME"
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: src-tauri
       - run: cargo build --manifest-path src-tauri/Cargo.toml --release --locked
+      - name: Save native Mac binary
+        if: runner.os == 'macOS'
+        run: cp src-tauri/target/release/burnstudio-launcher "$(uname -m)"
+      - uses: actions/upload-artifact@v4
+        if: runner.os == 'macOS'
+        with:
+          name: slice-${{ matrix.os }}
+          path: |
+            arm64
+            x86_64
+          if-no-files-found: error
+          retention-days: 1
       - name: Package Windows
         if: runner.os == 'Windows'
         run: |
           New-Item -ItemType Directory dist
+          $env:BURN_VERSION = (python .github/version.py --deb).Replace('~','-')
           Copy-Item src-tauri/target/release/burnstudio-launcher.exe dist/BurnStudio-Windows-x64.exe
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" .github/windows.iss
+          if ($LASTEXITCODE) { exit 1 }
+          $result = Start-Process dist/BurnStudio-Windows-x64-Setup.exe -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru
+          if ($result.ExitCode) { exit 1 }
+          $installed = "$env:LOCALAPPDATA\Programs\BurnStudio\BurnStudio.exe"
+          if ((Get-FileHash $installed).Hash -ne (Get-FileHash dist/BurnStudio-Windows-x64.exe).Hash) { exit 1 }
+          $app = Start-Process $installed -PassThru
+          if ($app.WaitForExit(10000)) { throw "Early exit" }
+          $app.Kill()
       - name: Package and smoke test Linux
         if: runner.os == 'Linux'
         run: |
           bash .github/linux.sh
           sudo apt-get install -y ./dist/*.deb
+          tar -xzf dist/*.tar.gz
+          cmp burnstudio /usr/bin/burnstudio
+          test -x burnstudio
           status=0
           xvfb-run -a timeout 12s /usr/bin/burnstudio || status=$?
           test "$status" = 124
       - uses: actions/upload-artifact@v4
+        if: runner.os != 'macOS'
         with:
           name: BurnStudio-${{ runner.os }}
           path: dist/*
           if-no-files-found: error
-  publish:
+  universal:
     needs: build
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - if: startsWith(github.ref, 'refs/tags/v')
+        run: python3 .github/version.py "$GITHUB_REF_NAME"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: slice-*
+          path: slices
+          merge-multiple: true
+      - run: bash .github/macos.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BurnStudio-macOS
+          path: dist/*
+          if-no-files-found: error
+  mac-test:
+    needs: universal
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: BurnStudio-macOS
+          path: dist
+      - run: bash .github/mac-test.sh
+  publish:
+    needs: mac-test
     if: startsWith(github.ref, 'refs/tags/v')
     runs-on: ubuntu-latest
     permissions:
@@ -58,12 +118,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: dist
+          pattern: BurnStudio-*
           merge-multiple: true
       - name: Publish binaries and checksums
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          (cd dist && sha256sum *.exe *.deb > SHA256SUMS)
+          (cd dist && sha256sum *.exe *.deb *.tar.gz *.dmg *.zip > SHA256SUMS)
           args=(--verify-tag --title "BurnStudio $GITHUB_REF_NAME")
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then args+=(--prerelease); fi
           notes="docs/releases/$GITHUB_REF_NAME.md"

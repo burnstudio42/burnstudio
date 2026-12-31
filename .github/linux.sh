@@ -25,3 +25,4 @@ Categories=Graphics;3DGraphics;
 Terminal=false
 EOF
 dpkg-deb --root-owner-group --build "$root" dist/BurnStudio-Linux-amd64.deb
+tar -C "$root/usr/bin" -czf dist/BurnStudio-Linux-amd64-portable.tar.gz burnstudio

@@ -92,7 +92,25 @@ fn credential(target: &str, change: Option<&str>) -> Result<Option<String>, Stri
     }
 }
 
-#[cfg(not(windows))]
+#[cfg(target_os = "macos")]
+fn credential(target: &str, change: Option<&str>) -> Result<Option<String>, String> {
+    use security_framework::passwords::{delete_generic_password, get_generic_password, set_generic_password};
+    const SERVICE: &str = "dev.burncraft.launcher.api";
+    const ITEM_NOT_FOUND: i32 = -25300;
+    let result = match change {
+        Some("") => delete_generic_password(SERVICE, target).map(|_| None),
+        Some(value) => set_generic_password(SERVICE, target, value.as_bytes()).map(|_| None),
+        None => get_generic_password(SERVICE, target).map(Some),
+    };
+    match result {
+        Ok(Some(bytes)) => String::from_utf8(bytes).map(Some).map_err(|_| "credential".into()),
+        Ok(None) => Ok(None),
+        Err(e) if e.code() == ITEM_NOT_FOUND && change.unwrap_or("").is_empty() => Ok(None),
+        Err(_) => Err("credential".into()),
+    }
+}
+
+#[cfg(not(any(windows, target_os = "macos")))]
 fn credential(target: &str, change: Option<&str>) -> Result<Option<String>, String> {
     use std::io::Write;
     use std::process::{Command, Stdio};

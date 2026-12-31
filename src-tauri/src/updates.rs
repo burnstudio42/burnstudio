@@ -50,7 +50,7 @@ pub fn open_release(tag: String) -> Result<(), String> {
         cmd
     };
     #[cfg(not(windows))]
-    let mut browser = std::process::Command::new("xdg-open");
+    let mut browser = std::process::Command::new(crate::DESKTOP_OPEN);
     let mut child = browser.arg(url).spawn().map_err(|_| "open")?;
     std::thread::spawn(move || {
         let _ = child.wait();

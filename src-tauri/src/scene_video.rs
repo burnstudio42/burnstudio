@@ -80,6 +80,12 @@ fn quality_to_crf(quality: u32) -> u32 {
 }
 
 pub fn find_ffmpeg() -> Option<PathBuf> {
+    #[cfg(target_os = "macos")]
+    for path in ["/opt/homebrew/bin/ffmpeg", "/usr/local/bin/ffmpeg"] {
+        if Path::new(path).is_file() {
+            return Some(PathBuf::from(path));
+        }
+    }
     let candidates_in_path = ["ffmpeg.exe", "ffmpeg"];
     if let Ok(path_var) = std::env::var("PATH") {
         for dir in std::env::split_paths(&path_var) {

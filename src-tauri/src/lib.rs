@@ -177,7 +177,26 @@ fn read_settings(base: &Path) -> LauncherSettings {
     }
 }
 
+fn minecraft_dir() -> Option<PathBuf> {
+    let home = std::env::var_os(if cfg!(windows) { "APPDATA" } else { "HOME" })?;
+    Some(PathBuf::from(home).join(if cfg!(target_os = "macos") {
+        "Library/Application Support/minecraft"
+    } else {
+        ".minecraft"
+    }))
+}
+
+#[cfg(not(windows))]
+const DESKTOP_OPEN: &str = if cfg!(target_os = "macos") { "/usr/bin/open" } else { "xdg-open" };
+
 fn system_language() -> &'static str {
+    #[cfg(target_os = "macos")]
+    if let Ok(out) = Command::new("/usr/bin/defaults").args(["read", "-g", "AppleLanguages"]).output() {
+        let languages = String::from_utf8_lossy(&out.stdout);
+        if languages.split(|c: char| !c.is_ascii_alphabetic()).find(|s| !s.is_empty()) == Some("ru") {
+            return "ru";
+        }
+    }
     #[cfg(target_os = "linux")]
     if let Some(locale) = ["LC_ALL", "LC_MESSAGES", "LANG"].iter()
         .filter_map(|key| std::env::var(key).ok()).find(|value| !value.is_empty())
@@ -546,7 +565,11 @@ fn launch_slot(
 fn open_modules_dir(app: AppHandle) -> Result<(), String> {
     let base = data_dir(&app)?;
     let modules = base.join("modules");
-    Command::new(if cfg!(windows) { "explorer.exe" } else { "xdg-open" })
+    #[cfg(windows)]
+    let opener = "explorer.exe";
+    #[cfg(not(windows))]
+    let opener = DESKTOP_OPEN;
+    Command::new(opener)
         .arg(&modules)
         .spawn()
         .map_err(|e| format!("Failed to open Explorer: {e}"))?;
@@ -560,7 +583,7 @@ fn reveal_executable(path: String) -> Result<(), String> {
         return Err("File no longer exists at that path.".to_string());
     }
     #[cfg(not(windows))]
-    Command::new("xdg-open")
+    Command::new(DESKTOP_OPEN)
         .arg(target.parent().unwrap_or(target))
         .spawn()
         .map_err(|e| e.to_string())?;

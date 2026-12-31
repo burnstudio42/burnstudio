@@ -620,8 +620,8 @@ pub async fn pick_resource_pack_folders(
 ) -> Result<ResourcePackState, String> {
     tauri::async_runtime::spawn_blocking(move || {
         let mut dialog = window.dialog().file().set_parent(&window);
-        if let Some(appdata) = std::env::var_os(if cfg!(windows) { "APPDATA" } else { "HOME" }) {
-            let mc_packs = PathBuf::from(appdata).join(".minecraft").join("resourcepacks");
+        if let Some(mc) = crate::minecraft_dir() {
+            let mc_packs = mc.join("resourcepacks");
             if mc_packs.is_dir() {
                 dialog = dialog.set_directory(mc_packs);
             }
