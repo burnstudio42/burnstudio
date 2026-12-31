@@ -3,11 +3,11 @@
   <h1>BurnStudio</h1>
   <p>Редактор сцен, текстур, построек и 3D-моделей для Minecraft Java Edition</p>
   <p>
-    <a href="https://github.com/gareldd/burnstudio/releases"><img alt="Скачать BurnStudio" src="https://img.shields.io/badge/Релизы-BurnStudio-e95121?style=for-the-badge"></a>
-    <a href="https://github.com/gareldd/burnstudio/actions/workflows/desktop.yml"><img alt="GitHub Actions" src="https://github.com/gareldd/burnstudio/actions/workflows/desktop.yml/badge.svg?branch=main"></a>
+    <a href="https://github.com/burnstudio42/burnstudio/releases"><img alt="Скачать BurnStudio" src="https://img.shields.io/badge/Релизы-BurnStudio-e95121?style=for-the-badge"></a>
+    <a href="https://github.com/burnstudio42/burnstudio/actions/workflows/desktop.yml"><img alt="GitHub Actions" src="https://github.com/burnstudio42/burnstudio/actions/workflows/desktop.yml/badge.svg?branch=main"></a>
     <a href="LICENSE"><img alt="GPL v3" src="https://img.shields.io/badge/license-GPLv3-30323b"></a>
   </p>
-  <p><a href="#install">Установка</a> · <a href="#editors">Редакторы</a> · <a href="docs/gallery.md">Галерея</a> · <a href="https://github.com/gareldd/burnstudio/releases">История версий</a> · <a href="docs/build.md">Сборка</a></p>
+  <p><a href="#install">Установка</a> · <a href="#editors">Редакторы</a> · <a href="docs/gallery.md">Галерея</a> · <a href="https://github.com/burnstudio42/burnstudio/releases">История версий</a> · <a href="docs/build.md">Сборка</a></p>
 </div>
 
 ![Японский город Момидзи с пагодой, каналами и осенним парком](docs/images/Momiji-Overview.png)
@@ -19,7 +19,7 @@
 <a id="install"></a>
 ## Установка
 
-Готовые сборки появляются после успешного выпуска. Откройте [Releases](https://github.com/gareldd/burnstudio/releases) и выберите файл под свою систему в разделе **Assets**.
+Готовые сборки появляются после успешного выпуска. Откройте [Releases](https://github.com/burnstudio42/burnstudio/releases) и выберите файл под свою систему в разделе **Assets**.
 
 | Система | Файл | Как запустить |
 | --- | --- | --- |
@@ -92,6 +92,6 @@
 
 ## Разработка и лицензии
 
-[Как собрать программу и выпустить обновление](docs/build.md) · [Сообщить об ошибке](https://github.com/gareldd/burnstudio/issues/new) · [Сторонние компоненты](THIRD_PARTY.md)
+[Как собрать программу и выпустить обновление](docs/build.md) · [Сообщить об ошибке](https://github.com/burnstudio42/burnstudio/issues/new) · [Сторонние компоненты](THIRD_PARTY.md)
 
 Код BurnStudio распространяется по [GNU GPL v3](LICENSE). Minecraft и товарные знаки принадлежат их правообладателям. BurnStudio — независимый проект, не связанный с Mojang Studios и Microsoft.

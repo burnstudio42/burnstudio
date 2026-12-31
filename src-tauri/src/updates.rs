@@ -17,7 +17,7 @@ pub async fn check_releases() -> Result<Vec<Release>, String> {
         .build()
         .map_err(|_| "network")?;
     let releases = client
-        .get("https://api.github.com/repos/gareldd/burnstudio/releases?per_page=100")
+        .get("https://api.github.com/repos/burnstudio42/burnstudio/releases?per_page=100")
         .send()
         .await
         .map_err(|_| "network")?
@@ -40,7 +40,7 @@ pub fn open_release(tag: String) -> Result<(), String> {
     {
         return Err("invalid tag".into());
     }
-    let url = format!("https://github.com/gareldd/burnstudio/releases/tag/{tag}");
+    let url = format!("https://github.com/burnstudio42/burnstudio/releases/tag/{tag}");
     #[cfg(windows)]
     let mut browser = {
         use std::os::windows::process::CommandExt;
