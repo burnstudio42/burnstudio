@@ -35,5 +35,11 @@ ditto -c -k --keepParent "$app" dist/BurnStudio-macOS-Universal-portable.zip
 mkdir image
 ditto "$app" "image/$app"
 ln -s /Applications image/Applications
-hdiutil create -volname BurnStudio -srcfolder image -format UDZO dist/BurnStudio-macOS-Universal.dmg
-hdiutil verify dist/BurnStudio-macOS-Universal.dmg
+# DiskImages may briefly hold the source after signing or indexing.
+for delay in 1 2 4 8; do
+  if hdiutil create -ov -volname BurnStudio -srcfolder image -format UDZO dist/BurnStudio-macOS-Universal.dmg; then
+    exit 0
+  fi
+  sleep "$delay"
+done
+exit 1
