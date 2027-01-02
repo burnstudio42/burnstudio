@@ -702,10 +702,21 @@
               </div>
               <div id="texgenAiReferences" class="texgen-ai-attachments"></div>
               <div id="texgenAiBuildContext" class="texgen-ai-context-row" hidden></div>
+              <div id="texgenAiOptions" hidden>
+                <div class="texgen-ai-option-row">
+                  <label for="texgenAiGuiQuality" data-ai="qualityLabel"></label>
+                  <select id="texgenAiGuiQuality" class="select-input ui-field texgen-ai-select">
+                  <option value="fast">Fast</option>
+                  <option value="quality">Quality</option>
+                </select>
+                  <button id="texgenAiSkinSettings" type="button" class="texgen-ai-tool is-labeled ui-press ui-press--on-dark ui-focus" aria-haspopup="dialog" aria-controls="texgenAiSkinDialog" data-ai-label="skinSettings" data-ai-title="skinSettings" hidden>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3h8v4M4 7h16v7h-4M8 14H4V7m4 0v14h8V7m-8 7h8m-4 0v7"/></svg>
+                    <span data-ai="skinSettings"></span>
+                  </button>
+                </div>
               <div id="texgenAiGuiControls" class="texgen-ai-gui-layout" hidden>
                 <button id="texgenAiGuiPreview" type="button" class="texgen-ai-gui-preview ui-press ui-press--on-dark ui-focus" data-ai-label="guiPreview" data-ai-title="guiPreview"><canvas aria-hidden="true"></canvas></button>
                 <div class="field texgen-ai-gui-picker-field">
-                  <span data-ai="guiLayout"></span>
                   <button id="texgenAiGuiLayout" type="button" class="select-input texgen-ai-gui-picker-btn ui-press ui-press--on-dark ui-focus" aria-haspopup="dialog" aria-expanded="false" data-ai-label="guiLayout">
                     <span id="texgenAiGuiLayoutName" class="texgen-ai-gui-picker-btn__name"></span>
                     <span id="texgenAiGuiLayoutSize" class="texgen-ai-gui-picker-btn__meta"></span>
@@ -713,6 +724,7 @@
                   </button>
                 </div>
                 <button id="texgenAiGuiOpen" type="button" class="btn btn--secondary btn--sm ui-press ui-press--on-dark ui-focus" data-ai="guiOpen" data-ai-title="guiOpenHint" hidden></button>
+              </div>
               </div>
               <div class="texgen-ai-prompt-row">
                 <textarea id="texgenAiPrompt" class="texgen-ai-input ui-focus" rows="2" maxlength="4000" autocomplete="off" data-ai-label="prompt"></textarea>
@@ -727,7 +739,7 @@
                   <button id="texgenAiAttach" type="button" class="texgen-ai-tool ui-press ui-press--on-dark ui-focus" data-ai-title="attachHint" data-ai-label="attach">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
                   </button>
-                  <button id="schemCityOpen" type="button" class="schem-only texgen-ai-tool ui-press ui-press--on-dark ui-focus">
+                  <button id="schemCityOpen" hidden type="button" class="schem-only texgen-ai-tool ui-press ui-press--on-dark ui-focus">
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg>
                   </button>
                   <button id="texgenAiSketch" type="button" class="texgen-ai-tool ui-press ui-press--on-dark ui-focus" data-ai-title="sketchHint" data-ai-label="sketch">
@@ -737,9 +749,8 @@
                   <button id="texgenAiFind" type="button" class="texgen-ai-tool ui-press ui-press--on-dark ui-focus" data-ai-title="referencesHint" data-ai-label="references">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                   </button>
-                  <span class="texgen-ai-tool-sep" aria-hidden="true"></span>
-                  <button id="texgenAiSkinSettings" type="button" class="texgen-ai-tool ui-press ui-press--on-dark ui-focus" aria-haspopup="dialog" aria-controls="texgenAiSkinDialog" data-ai-label="skinSettings" data-ai-title="skinSettings" hidden>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7V3h8v4M4 7h16v7h-4M8 14H4V7m4 0v14h8V7m-8 7h8m-4 0v7"/></svg>
+                  <button id="texgenAiOptionsToggle" type="button" class="texgen-ai-tool ui-press ui-press--on-dark ui-focus" aria-controls="texgenAiOptions" aria-expanded="false" data-ai-label="optionsLabel" data-ai-title="optionsLabel" hidden>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
                   </button>
                   <button id="texgenAiBBSettings" type="button" class="texgen-ai-tool is-labeled ui-press ui-press--on-dark ui-focus" aria-haspopup="dialog" aria-controls="texgenAiBBDialog" aria-expanded="false" hidden>
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h5m4 0h11M2 17h11m4 0h5"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>

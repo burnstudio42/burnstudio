@@ -51,7 +51,7 @@
       bbGeometry: 'Designing geometry…', bbPlanning: 'Designing geometry and texture…', bbChanged: 'The model changed during generation. Your edits were kept.', bbFailure:'Could not create the model',
       buildLoading: 'Wait for the block catalog.', buildPlanning: 'Planning the build…', buildRepair: 'Checking the plan…',
       buildFailure: 'Could not build this plan', buildChanged: 'The build changed during generation. Your edits were kept.',
-      title: 'Texture AI', skinTitle: 'Skin AI', guiTitle: 'GUI AI', chatToggle: 'AI Chat', settings: 'Settings', settingsTitle: 'AI settings',
+      qualityLabel: 'Mode', optionsLabel: 'Generation settings', title: 'Texture AI', skinTitle: 'Skin AI', guiTitle: 'GUI AI', chatToggle: 'AI Chat', settings: 'Settings', settingsTitle: 'AI settings',
       newChat: 'New chat', configure: 'Configure', setupRequired: 'Choose a chat provider and model in AI settings.',
       noModelShort: 'No model', prompt: 'Describe a texture or ask a question… (Enter to send)',
       resizePanel: 'Resize Texture AI panel',
@@ -79,7 +79,7 @@
       provider: 'Provider', localProvider: 'Local', custom: 'BYOK', endpoint: 'API base URL',
       byokProfile: 'Saved API connection', byokNew: '+ New connection', favoriteModel: 'Favorite model',
       connectionSection: 'Connection', modelSection: 'Model', optionsSection: 'Capabilities & References',
-      key: 'API key', keySaved: 'Key saved in the system keyring', keyMissingBadge: 'No key saved', keyReplace: 'Enter a new key to replace it',
+      key: 'API key', keySaved: 'Key saved in Windows', keyMissingBadge: 'No key saved', keyReplace: 'Enter a new key to replace it',
       toggleKey: 'Show or hide API key', verifyKey: 'Check key', keyVerified: 'OpenRouter accepted the key.', keyVerifiedGoogle: 'Google AI Studio accepted the key.',
       chooseModel: 'Choose model', forgetShort: 'Delete', model: 'Model ID',
       searchModels: 'Filter models by name or ID…', modelsAvailable: '{n} models', modelsFiltered: '{shown} of {total}', popularModels: 'Recommended',
@@ -136,7 +136,7 @@
       unsupported: 'Model rejected request parameters. Try disabling Schema or Vision in Settings.',
       response: 'Provider returned an invalid response.', responseSize: 'Provider response was too large.',
       truncated: 'Model ran out of response tokens before finishing. Retry or request fewer variants.',
-      refused: 'Model refused this request.', credential: 'Could not access the system keyring.',
+      refused: 'Model refused this request.', credential: 'Could not access Windows credential store.',
       service: 'Provider could not complete the request.',
       folderError: 'Choose a folder containing images/ and description.md.',
       fileSize: 'File is too large.', imageFile: 'Choose a PNG, JPEG or WebP image.',
@@ -155,7 +155,7 @@
       bbGeometry: 'Создаю геометрию…', bbPlanning: 'Создаю геометрию и текстуру…', bbChanged: 'Модель изменилась во время генерации. Ваши правки сохранены.', bbFailure:'Не удалось создать модель',
       buildLoading: 'Дождитесь загрузки блоков.', buildPlanning: 'Проектирую постройку…', buildRepair: 'Проверяю план…',
       buildFailure: 'Не удалось построить по этому плану', buildChanged: 'Постройка изменилась во время генерации. Ваши правки сохранены.',
-      title: 'ИИ для текстур', skinTitle: 'ИИ для скинов', guiTitle: 'ИИ для GUI', chatToggle: 'ИИ-чат', settings: 'Настройки', settingsTitle: 'Настройки ИИ',
+      qualityLabel: 'Режим', optionsLabel: 'Настройки генерации', title: 'ИИ для текстур', skinTitle: 'ИИ для скинов', guiTitle: 'ИИ для GUI', chatToggle: 'ИИ-чат', settings: 'Настройки', settingsTitle: 'Настройки ИИ',
       newChat: 'Новый чат', configure: 'Настроить', setupRequired: 'Выберите подключение и модель в настройках ИИ.',
       noModelShort: 'Нет модели', prompt: 'Опишите текстуру или задайте вопрос… (Enter — отправить)',
       resizePanel: 'Изменить ширину панели ИИ',
@@ -183,7 +183,7 @@
       provider: 'Провайдер', localProvider: 'Локально', custom: 'Свой API', endpoint: 'Адрес API',
       byokProfile: 'Сохранённое подключение', byokNew: '+ Новое подключение', favoriteModel: 'Добавить в избранное',
       connectionSection: 'Подключение', modelSection: 'Модель', optionsSection: 'Параметры и референсы',
-      key: 'Ключ API', keySaved: 'Ключ сохранён в системе', keyMissingBadge: 'Ключ не задан', keyReplace: 'Вставьте новый ключ для замены',
+      key: 'Ключ API', keySaved: 'Ключ сохранён в Windows', keyMissingBadge: 'Ключ не задан', keyReplace: 'Вставьте новый ключ для замены',
       toggleKey: 'Показать или скрыть ключ', verifyKey: 'Проверить ключ', keyVerified: 'OpenRouter принял ключ.', keyVerifiedGoogle: 'Google AI Studio принял ключ.',
       chooseModel: 'Выбрать модель', forgetShort: 'Удалить', model: 'ID модели',
       searchModels: 'Поиск модели по названию или ID…', modelsAvailable: '{n} моделей', modelsFiltered: '{shown} из {total}', popularModels: 'Рекомендуемые',
@@ -240,7 +240,7 @@
       unsupported: 'Модель отклонила параметры запроса. Попробуйте отключить JSON-схему или Vision.',
       response: 'Провайдер вернул некорректный ответ.', responseSize: 'Ответ провайдера слишком большой.',
       truncated: 'Модель исчерпала лимит токенов ответа. Повторите запрос или выберите меньше вариантов.',
-      refused: 'Модель отказалась выполнять запрос.', credential: 'Не удалось открыть системное хранилище ключей.',
+      refused: 'Модель отказалась выполнять запрос.', credential: 'Не удалось открыть хранилище ключей Windows.',
       service: 'Провайдер не смог выполнить запрос.',
       folderError: 'Выберите папку с images и description.md.',
       fileSize: 'Файл слишком большой.', imageFile: 'Выберите PNG, JPEG или WebP.',
@@ -1034,6 +1034,18 @@
     node.replaceChildren(chipEl);
   }
 
+  function setOptionsOpen(open) {
+    $('Options').hidden = !open;
+    $('OptionsToggle').setAttribute('aria-expanded', String(open));
+  }
+  $('OptionsToggle').addEventListener('click', () => setOptionsOpen($('Options').hidden));
+  $('Options').addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    event.stopPropagation();
+    setOptionsOpen(false);
+    $('OptionsToggle').focus();
+  });
+
   function syncGuiControls(thread) {
     const build = thread?.kind === 'build';
     $('Sketch').title = build ? window.SchemBuild.t('fromBuild') : t('sketchHint');
@@ -1056,6 +1068,18 @@
     const isSkin = thread?.kind === 'skin';
     $('Title').textContent = t(template ? 'guiTitle' : isSkin ? 'skinTitle' : 'title');
     $('GuiControls').hidden = !template;
+    const quality = $('GuiQuality');
+    const toggle = $('OptionsToggle');
+    toggle.hidden = !thread || isPlan(thread.kind);
+    if (toggle.hidden) setOptionsOpen(false);
+    const qualityKey = 'burnstudio.' + thread?.kind + '.quality';
+    const ru = document.documentElement.lang === 'ru';
+    quality.ariaLabel = ru ? 'Качество генерации' : 'Generation quality';
+    quality.options[0].text = ru ? 'Быстро' : 'Fast';
+    quality.options[1].text = ru ? 'Качество' : 'Quality';
+    quality.title = ru ? 'Быстро — 1 запрос. Качество — 2 запроса с проверкой результата.' : 'Fast uses 1 request. Quality uses 2 requests to review the result.';
+    quality.value = localStorage.getItem(qualityKey) === 'quality' ? 'quality' : 'fast';
+    quality.onchange = () => localStorage.setItem(qualityKey, quality.value);
     $('SkinSettings').hidden = !isSkin;
     $('BBSettings').hidden = !bb || !window.BBenchGen.modelView();
     const source = skinSource(thread);
@@ -1098,6 +1122,7 @@
     $('GuiControls').classList.toggle('is-auto',!!template.auto);
     if ($('GuiLayoutName')) $('GuiLayoutName').textContent = gui.label(template);
     if ($('GuiLayoutSize')) $('GuiLayoutSize').textContent = template.auto ? (document.documentElement.lang==='ru'?'По запросу':'From prompt') : `${template.viewWidth}×${template.viewHeight}`;
+    $('GuiLayout').title = gui.label(template) + ' · ' + $('GuiLayoutSize').textContent;
     $('GuiLayout').setAttribute('aria-label', `${t('guiLayout')}: ${gui.label(template)}`);
     const canvas = $('GuiPreview').querySelector('canvas');
     if (!template.auto && canvas.dataset.template !== template.id) canvasFor(template.src, canvas, false, template);
@@ -1108,7 +1133,7 @@
     $('Status').textContent = thread.status && !thread.job ? (t(thread.status) || errorText(thread.status)) : '';
     const locked = !!thread.job || thread.loading;
     syncGuiControls(thread);
-    $('Kind').disabled = $('GuiOpen').disabled = $('GuiLayout').disabled = $('BBSettings').disabled = locked;
+    $('GuiQuality').disabled = $('Kind').disabled = $('GuiOpen').disabled = $('GuiLayout').disabled = $('BBSettings').disabled = locked;
     $('SkinSettings').disabled = $('SkinModel').disabled = $('SkinFinish').disabled = $('SkinBlank').disabled = $('SkinShadeBtn').disabled = locked;
     $('Generate').disabled = $('Send').disabled = $('Find').disabled = $('Clear').disabled = locked;
     $('Generate').hidden = !!thread.job;
@@ -2041,7 +2066,7 @@
     const box = $('GuiCats');
     if (!box) return;
     const isRu = document.documentElement.lang === 'ru';
-    box.replaceChildren(...gui.categories.map(cat => {
+    box.replaceChildren(...gui.categories.filter(cat => cat.id !== 'custom').map(cat => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'texgen-cfg-filter-btn ui-focus';
@@ -2068,6 +2093,7 @@
     const query = ($('GuiSearch')?.value || '').trim().toLowerCase().replaceAll('ё', 'е');
     const selectedId = active?.layoutId || 'auto';
     const items = [gui.auto,...gui.templates].filter(tpl => {
+      if (tpl.category === 'custom') return false;
       if (guiCategoryFilter !== 'all' && tpl.category !== guiCategoryFilter) return false;
       if (!query) return true;
       const hay = `${tpl.id} ${tpl.ru} ${tpl.en}`.toLowerCase().replaceAll('ё', 'е');
@@ -3193,6 +3219,7 @@ ${count ? 'Return ' + count + ' distinct GUI layouts with all requested objects 
         ? Math.min(12288, 2200 * (count || 1) + 1500 + detailBudget)
         : Math.min(20480, 4200 * (count || 1) + detailBudget + (splitError(previous?.error)[0] === 'truncated' ? 4000 : 2500));
       const activeSchema = template?.auto ? gui.autoSchema : template ? gui.schema : isSkin ? (isSkinShade ? skin.shadeSchema : skinPlan.schema) : recipe.schema;
+      if (template && count) messages[0].content += '\nPlan the header, container, margins and player inventory separately. Keep every slot visible unless removal is explicit. Recolor wells instead of painting a solid rectangle over them. A linked border follows the perimeter continuously, with small ornaments ON the links. Respect the sketch and exact spelling.';
       const response = await call(job, messages, activeSchema, maxTokens);
       job.rendering = true;
       applyProgressVisual($('Log')?.querySelector('.texgen-ai-progress-col'), job);
@@ -3205,26 +3232,92 @@ ${count ? 'Return ' + count + ' distinct GUI layouts with all requested objects 
       }
       result.text = reply.message.slice(0, 4000);
       if (result.webFailed) result.text += (result.text ? '\n' : '') + t('webFailed');
+      const renderVariant = (item, warnings, format = skinTarget) => {
+        let rig = null;
+        if (isSkin) {
+          if (isSkinShade) rig = shadeRig;
+          else {
+            const returned = creatures.get(item.rig) ? item.rig : 'player';
+            const target = format || returned;
+            if (target === 'player' ? returned !== 'player' : returned === 'player' && !item.coat) throw Error('rig');
+            rig = target === 'player' ? null : target;
+          }
+        }
+        const image = template ? gui.render(item, base, template, original.text, warnings, original.attachments.find(a=>a.guiGuide)?.guiGuide)
+          : isSkin
+            ? (isSkinShade
+              ? skin.shadeUserSkin(skinShadeBase, item, { slim: isSkinSlim, rig })
+              : skin.renderGeneratedSkin(item, { rig, sourceSkin, style, prompt: original.text, player: !creatureModel, slim: isSkinSlim, finish: original.skinFinish || 'shaded' }))
+            : recipe.render(item, original.width, original.height, original.kind === 'block');
+        return { image, rig };
+      };
       const guiWarnings = [];
+      if (count && (original.quality ?? original.guiQuality) === 'quality' && reply.variants.length) {
+        const block = original.kind === 'block';
+        const drafts = reply.variants.slice(0, count);
+        const inspect = item => {
+          const warnings = [];
+          try {
+            const { image, rig } = renderVariant(item, warnings);
+            const summary = template ? gui.summary(item, base, template, original.text)
+              : isSkin && !isSkinShade ? skin.describeVariant(rig ? { ...item, rig } : item)
+              : Math.max(image.width, image.height) <= 32 ? recipe.pack(image)
+              : { width: image.width, height: image.height };
+            if (block && job.config.vision) {
+              const canvas = document.createElement('canvas');
+              canvas.width = image.width * 2;
+              canvas.height = image.height * 2;
+              const ctx = canvas.getContext('2d');
+              for (const x of [0,image.width]) for (const y of [0,image.height]) ctx.putImageData(image,x,y);
+              return { image: ctx.getImageData(0,0,canvas.width,canvas.height), warnings, summary };
+            }
+            return { image, rig, warnings, summary };
+          } catch { return { warnings: ['Invalid design. Rebuild this variant.'] }; }
+        };
+        const reports = drafts.map(inspect);
+        const focus = template ? 'Fixed layout: '+template.id+'. Correct placement, spelling, missing details, contrast and overlapping slots.'
+          : isSkinShade ? 'Only improve shading. Preserve original UV, colors, transparency and details.'
+          : isSkin ? 'Keep the rig and arm width. Check UV seams, face, connected accessories, clothing colors and outer layer against references.'
+          : block ? 'Check tiling at opposite edges, material, contrast and repeated patterns. Any review image is a 2x2 preview. Return a single tile per variant.'
+          : 'Check silhouette, transparent background, outline, highlights and readability at native size.';
+        const feedback = [{type:'text', text:'Review the first pass against the original request and sketch. '+focus+
+          ' Preserve good parts. Return complete corrected variants in the same order and schema. Do not describe the process.'}];
+        reports.forEach((r,i) => {
+          feedback.push({type:'text',text:JSON.stringify({variant:i+1, rendered:r.summary, warnings:r.warnings})});
+          if (job.config.vision && r.image) feedback.push({type:'image_url', image_url:{url:inputs.png(r.image)}});
+        });
+        job.rendering = false;
+        try {
+          const second = await call(job, [...messages,
+            {role:'assistant',content:JSON.stringify({...reply,variants:drafts})},
+            {role:'user',content:job.config.vision ? feedback : feedback.map(p=>p.text).join('\n')}
+          ], activeSchema, maxTokens);
+          const checked = readReply(second, r => Array.isArray(r?.variants), true);
+          if (template && checked.layoutId && checked.layoutId !== template.id) throw Error('layout');
+          let accepted = 0;
+          drafts.forEach((item,i) => {
+            const next = checked.variants[i];
+            if (!next) return;
+            const report = inspect(next);
+            if (isSkin && reports[i].image && reports[i].rig !== report.rig) return;
+            if (report.image && report.warnings.length <= reports[i].warnings.length) {
+              reply.variants[i] = next;
+              accepted++;
+            }
+          });
+          if (accepted === drafts.length && typeof checked.message === 'string') result.text = checked.message.slice(0,4000);
+          if (accepted !== drafts.length) throw Error('partial');
+        } catch (err) {
+          if (job.cancelled) throw err;
+          result.text += document.documentElement.lang === 'ru'
+            ? '\nПроверка не завершена. Для непроверенных вариантов сохранён первый результат.'
+            : '\nReview incomplete. Unverified variants kept their first result.';
+        } finally { job.rendering = true; }
+      }
       let replyFormat = skinTarget;
       for (const item of reply.variants.slice(0, count || 1)) {
         try {
-          let rig = null;
-          if (isSkin) {
-            if (isSkinShade) rig = shadeRig;
-            else {
-              const returned = creatures.get(item.rig) ? item.rig : 'player';
-              const target = replyFormat || returned;
-              if (target === 'player' ? returned !== 'player' : returned === 'player' && !item.coat) continue;
-              rig = target === 'player' ? null : target;
-            }
-          }
-          const image = template ? gui.render(item, base, template, original.text, guiWarnings, original.attachments.find(a=>a.guiGuide)?.guiGuide)
-            : isSkin
-              ? (isSkinShade
-                ? skin.shadeUserSkin(skinShadeBase, item, { slim: isSkinSlim, rig })
-                : skin.renderGeneratedSkin(item, { rig, sourceSkin, style, prompt: original.text, player: !creatureModel, slim: isSkinSlim, finish: original.skinFinish || 'shaded' }))
-              : recipe.render(item, original.width, original.height, original.kind === 'block');
+          const { image, rig } = renderVariant(item, guiWarnings, replyFormat);
           const src = inputs.png(image);
           if (isSkin && !replyFormat) replyFormat = rig || 'player';
           if (!result.variants.some(variant => variant.src === src) && !previous?.variants?.some(variant => variant.src === src)) {
@@ -3239,8 +3332,8 @@ ${count ? 'Return ' + count + ' distinct GUI layouts with all requested objects 
         } catch {}
       }
       if (guiWarnings.length) result.text += '\n' + (document.documentElement.lang === 'ru'
-        ? 'Не все элементы удалось отрисовать. Уточните размеры или выберите «Свободное меню».'
-        : 'Some elements could not be drawn. Adjust their size or try Free layout.');
+        ? 'Не все элементы удалось отрисовать. Уточните размеры или выберите «Авто».'
+        : 'Some elements could not be drawn. Adjust their size or try Auto.');
       result.missing = Math.max(0, count - result.variants.length);
       result.usage = job.usage;
       result.durationMs = Math.max(0, Math.round(performance.now() - runStarted));
@@ -3572,6 +3665,7 @@ ${count ? 'Return ' + count + ' distinct GUI layouts with all requested objects 
         width: template?.width ?? (kind === 'skin' ? 64 : image.width),
         height: template?.height ?? (kind === 'skin' ? 64 : image.height),
         ...(template && { layoutId: template.id }),
+        quality: $('GuiQuality').value,
         ...(kind === 'skin' && { skinModel: thread.skinModel || 'classic',
           skinFinish: thread.skinFinish || 'shaded', skinOperation }),
         attachments: await Promise.all(preparedAttachments.map(async item => item.kind === 'sketch' && !item.grid && !settings.vision

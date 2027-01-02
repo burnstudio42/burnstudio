@@ -791,13 +791,56 @@
 .texgen-skin-settings .texgen-ai-status:empty { display: none; }
 
 .texgen-ai-gui-layout:not([hidden]) {
+  --tool-size: 28px;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: end;
-  gap: var(--space-2);
+  grid-template-columns: var(--tool-size) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1);
+  container-type: inline-size;
 }
 
 .texgen-ai-gui-layout.is-auto:not([hidden]) { grid-template-columns: minmax(0,1fr); }
+#texgenAiGuiControls :is(button,select) {
+  height: var(--tool-size);
+  min-height: 0;
+  font-size: var(--type-caption);
+  padding-block: 0;
+}
+#texgenAiOptions:not([hidden]) {
+  --tool-size: 28px;
+  display: grid;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-hairline);
+}
+.texgen-ai-option-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--type-caption);
+}
+#texgenAiSkinSettings { margin-left: auto; }
+#texgenAiOptionsToggle[aria-expanded="true"] {
+  color: var(--ai-accent, var(--color-slot-02));
+  border-color: currentColor;
+}
+#texgenAiGuiQuality, #texgenAiCount, #texgenAiKind {
+  appearance: auto;
+  background-image: none;
+  padding-inline: 6px 2px;
+}
+#texgenAiKind { flex: 1 1 0; }
+#texgenAiCount { flex: none; width: 5.6em; }
+.texgen-ai-toolbar:has(#texgenAiOptionsToggle:not([hidden])) { gap: var(--space-1); }
+.texgen-ai-composer:has(#texgenAiOptionsToggle:not([hidden])) #texgenAiPrompt { scrollbar-width: none; }
+.texgen-ai-composer:has(#texgenAiOptionsToggle:not([hidden])) #texgenAiPrompt::-webkit-scrollbar { display: none; }
+#texgenAiGuiLayout { gap: var(--space-1); padding-inline: var(--space-2); }
+@container (max-width: 390px) {
+  .texgen-ai-gui-picker-btn__meta { display: none; }
+  #texgenAiGuiOpen { padding-inline: var(--space-1); }
+}
 .texgen-ai-gui-layout.is-auto .texgen-ai-gui-preview { display:none; }
 .texgen-ai-result--gui { grid-template-rows: 1fr auto; grid-template-columns:minmax(0,1fr); }
 .texgen-ai-result--gui .texgen-ai-result__stage { min-width:0; }
@@ -848,8 +891,8 @@
 .texgen-ai-gui-preview {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: var(--control-height);
+  width: var(--tool-size);
+  height: var(--tool-size);
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-sharp);
   background: var(--color-surface);
@@ -1230,14 +1273,6 @@
   background: var(--color-surface);
   color: var(--color-text-muted);
   cursor: pointer;
-  flex: none;
-}
-
-.texgen-ai-tool-sep {
-  width: 1px;
-  height: 16px;
-  background: var(--color-border-hairline);
-  margin-inline: 2px;
   flex: none;
 }
 

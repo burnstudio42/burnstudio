@@ -338,7 +338,9 @@
     draftPlan,
     normalScale = false;
   const tr = (ru, en) => (lang() === 'ru' ? ru : en);
-  const cityTitle = () => tr('План города', 'City plan');
+  // Keep the planner available for testing without exposing unfinished controls.
+  const plannerEnabled = document.documentElement.dataset.planEditor === 'enabled';
+  const cityTitle = () => tr('План', 'Plan');
   function prepareWorld(w) {
     w.bounds = w.info();
     w.occupied = {
@@ -448,7 +450,7 @@
     if (review) {
       const fix = await review(world);
       check();
-      if (fix) {
+      if (fix && !world.p.exact) {
         const nextSpec = isV2
           ? planV2.validatePlan({ ...world.p, ...fix }).plan || world.p
           : city.plan('', { ...world.p, ...fix, sketch: world.p.sketch });
@@ -545,7 +547,7 @@
       manual: edits.length,
       sites: (town?.sites || lots).slice(0, 128).map(({ kind, x, z, theme }) => [kind, x, z, theme]),
       district: area && { min: area.min, max: area.max },
-      instructions: city.instructions
+      instructions: city.instructions + (data.exact ? ' The sketch is authoritative. Only change requested style or season. Preserve all painted zones and leave empty areas clear.' : '')
     };
   }
   function applyCity(reply, request, check, review) {
@@ -559,6 +561,14 @@
       // Rebuild off-screen. Only commit the result once validation and lock checks pass.
       return createCity({ ...base, patches: [...base.patches, patch] }, check);
     }
+    if (base?.exact && reply.plan) {
+      // A replacement masterplan has no pixel mask. Keep the user's authoritative zones.
+      const style=reply.plan.meta?.theme;
+      const theme=style==='japanese'?'sakura':style;
+      const season=reply.plan.meta?.season;
+      return createCity({...base,theme:Object.hasOwn(city.themes,theme)?theme:base.theme,
+        season:['summer','autumn','winter'].includes(season)?season:base.season},check);
+    }
     if (reply.plan && planV2) {
       const previous = base?.type === city.typeV2 && reply.mode === 'edit' ? base : null;
       const spec = previous ? { ...previous, ...reply.plan, edits: previous.edits,
@@ -571,10 +581,11 @@
     if (!first.startsWith('city ') && first !== 'city') throw Error('Return a CityPlanV2 plan or city JSON step');
     const delta = first.startsWith('city ') ? JSON.parse(first.slice(5)) : {};
     const config = { ...base, ...delta };
+    if(base?.exact) Object.assign(config,{exact:true,landscape:1,size:base.size,sketch:base.sketch,lots:base.lots});
     if (base?.sketch) config.sketch = base.sketch;
     if (base && delta.edits) config.edits = [...(base.edits || []), ...delta.edits];
     if (base && delta.patches) config.patches = [...(base.patches || []), ...delta.patches];
-    if (area && state.city) {
+    if (area && state.city && !draftPlan) {
       const theme = delta.patches?.[0]?.theme || delta.theme;
       if (!theme) throw Error('Specify district theme');
       return createCity(
@@ -620,7 +631,8 @@
     $('texgenUndo').disabled = !past.length;
     $('texgenRedo').disabled = !future.length;
     sb('Clear').disabled = sb('Export').disabled = !view || !(state.blocks.length || town);
-    sb('CityOpen').disabled = !view;
+    sb('CityOpen').hidden = !plannerEnabled;
+    sb('CityOpen').disabled = !plannerEnabled || !view;
     sb('CityOpen').setAttribute('aria-pressed', String(!!draftPlan));
     sb('CityOpen').title = cityTitle();
     sb('CityOpen').setAttribute('aria-label', cityTitle());
@@ -774,6 +786,7 @@
     if (!normalScale && (draftPlan || state.cityV2 || state.city || (!area && !base && (promote && !state.blocks.length || city.wants(request) &&
         (!state.blocks.length || (planV2?.requestScale(request).size && !region.cosmetic(request) &&
           !/добав|замени|измени|оставь|сохрани|вокруг|достро|\b(?:add|edit|preserve|around|keep)\b/i.test(request))))))) {
+      if (draftPlan && draftPlan.type !== city.typeV2) return cityContext(draftPlan);
       if (state.cityV2 || draftPlan?.type === city.typeV2) {
         const data = draftPlan || state.cityV2;
         return { ...cityContext(data), constraints: planV2.extractConstraints(request, {size:data.site.size, sketch:data.rules.sketch, selection:area}) };
@@ -1320,7 +1333,7 @@
     }
   }
   sb('Example').onclick = () => loadExampleAt(exampleIndex);
-  function openCity() {
+  function openCity(fresh = false) {
     const dialog = sb('City'),
       form = sb('CityForm'),
       map = sb('CityMap'),
@@ -1329,7 +1342,7 @@
       msg = sb('CityStatus');
     const storage = 'burnstudio-city-modules-v1';
     const modules = JSON.parse(localStorage.getItem(storage) || '[]');
-    const v2Active = draftPlan?.type === city.typeV2 ? draftPlan : state.cityV2 || null;
+    const v2Active = fresh === true ? null : draftPlan ? (draftPlan.type === city.typeV2 ? draftPlan : null) : state.cityV2;
     const prev = v2Active
       ? {
           size: v2Active.site.size,
@@ -1342,7 +1355,7 @@
           river: !!v2Active.hydrology?.length,
           walls: !!v2Active.rules.walls
         }
-      : draftPlan || state.city || city.plan('', { size: 256, season: 'autumn' });
+      : (fresh !== true && (draftPlan || state.city)) || city.plan('', { size: 256, season: 'autumn', landscape: 1 });
     let pixels = (prev.sketch || '0'.repeat(4096)).split(''),
       brush = 4,
       drag,
@@ -1391,6 +1404,25 @@
       fields.append(b);
       return b;
     };
+    function heading(text) {
+      const h = document.createElement('strong');
+      h.className = 'wide plan-heading';
+      h.textContent = text;
+      fields.append(h);
+    }
+    map.parentNode.prepend(msg);
+    msg.className='plan-hint';
+    const mode = !v2Active && field(tr('Режим','Mode'),'Mode',prev.exact?'exact':'auto',{
+      auto:tr('Автозаполнение','Auto-fill'),
+      exact:tr('Точно по эскизу','Follow sketch')
+    },true);
+    if(v2Active) {
+      btn(tr('Новый план с нуля','New blank plan'),()=>openCity(true)).classList.add('wide');
+      msg.textContent=tr('Генплан ИИ. Для рисования откройте новый план.','AI masterplan. Start a blank plan to draw.');
+    }
+    if(fresh===true) mode.value='exact';
+    const areaLabel=tr('Размер карты','Map size');
+    heading(areaLabel);
     const scale = field(tr('Масштаб', 'Scale'), 'Scale', 'auto', {
       auto: tr('Авто', 'Auto'),
       normal: tr('Обычный', 'Normal'),
@@ -1398,7 +1430,7 @@
       complex: tr('Комплекс', 'Complex'),
       city: tr('Город', 'City')
     });
-    const size = field(tr('Сторона', 'Side'), 'Size', prev.size);
+    const size = field(tr('Сторона, блоков', 'Side in blocks'), 'Size', prev.size);
     size.min = 96;
     size.max = 1024;
     scale.onchange = () => {
@@ -1449,6 +1481,94 @@
         theme.value = prev.theme = v2Active.meta.theme;
       }
     }
+    const enhanced = !v2Active && prev.landscape === 1;
+    const slider = (title,key,n,min,max) => {
+      const input = field(title,key,n*100);
+      input.type='range';
+      input.min=min;
+      input.max=max;
+      input.step=5;
+      input.value=Math.round(n*100);
+      const sync=()=>input.parentElement.firstChild.textContent=title+' · '+input.value+'%';
+      input.oninput=sync;
+      sync();
+      return input;
+    };
+    let forest,relief,density;
+    if (!v2Active) {
+      heading(tr('Ландшафт и застройка','Landscape and buildings'));
+      relief=slider(tr('Рельеф','Relief'),'Relief',prev.relief ?? 1,0,200);
+      forest=slider(tr('Лес','Forest'),'Forest',prev.forest ?? 1,0,200);
+      density=slider(tr('Застройка','Buildings'),'Density',prev.density,25,150);
+    }
+    let autoSwitch=!!mode && !prev.exact && !prev.sketch && !prev.lots.length;
+    const syncMode=()=>{
+      if(!mode)return;
+      const exact=mode.value==='exact';
+      for(const field of [layout,river,walls,density]) field.parentElement.hidden=exact;
+      msg.textContent=exact
+        ? tr('Рисуйте зоны. Пустые клетки останутся равниной. Дом и замок ставятся одним кликом.','Paint zones. Blank cells stay flat. Click once for a house or castle.')
+        : tr('Контуры — участки. Первый мазок на новом плане переключает режим на «Точно по эскизу».','Outlines show lots. Painting a new map switches to Follow sketch.');
+    };
+    if(mode) mode.onchange=()=>{autoSwitch=false;syncMode();};
+    syncMode();
+    const toolbar=document.createElement('div');
+    toolbar.className='plan-tools';
+    map.parentNode.querySelector('.plan-tools')?.remove();
+    map.after(toolbar);
+    const info=document.createElement('span');
+    const width=document.createElement('select');
+    width.className='select-input ui-field';
+    width.ariaLabel=tr('Диаметр кисти','Brush diameter');
+    for(const n of [1,3,5,9]) width.add(new Option(tr('Кисть ','Brush ')+n+' × '+n,n));
+    const history=[];
+    const undo=btn(tr('Отменить','Undo'),()=>{
+      const snapshot=history.pop();
+      if(!snapshot)return;
+      if(mode) mode.value=snapshot.mode;
+      autoSwitch=snapshot.autoSwitch;
+      syncMode();
+      pixels=snapshot.pixels;
+      custom=snapshot.custom;
+      undo.disabled=!history.length;
+      draw();
+    });
+    undo.disabled=true;
+    function remember(){
+      history.push({pixels:pixels.slice(),custom:custom.slice(),mode:mode?.value,autoSwitch});
+      if(history.length>40)history.shift();
+      undo.disabled=false;
+    }
+    toolbar.append(info,width,undo);
+    if(mode) {
+      const demo=btn(tr('Пример','Example'),()=>{
+        remember();
+        pixels.fill('0');
+        custom=[];
+        mode.value='exact';
+        autoSwitch=false;
+        syncMode();
+        const rect=(x,z,w,d,c)=>{
+          for(let j=z;j<z+d;j++) pixels.fill(String(c),j*64+x,j*64+x+w);
+        };
+        rect(2,2,60,8,7);
+        rect(3,10,57,8,2);
+        rect(3,48,57,13,2);
+        rect(22,22,25,21,5);
+        rect(27,26,15,13,2);
+        rect(30,29,9,7,5);
+        rect(33,18,3,29,3);
+        rect(12,31,44,3,3);
+        for(let z=0;z<64;z++)rect(7+Math.round(3*Math.sin(z/6)),z,4,1,1);
+        for(const x of [17,52]) for(const z of [23,41]) rect(x,z,1,1,4);
+        draw();
+      });
+      toolbar.append(demo);
+    }
+    sb('CityBrushes').hidden=!!v2Active;
+    width.hidden=undo.hidden=!!v2Active;
+    map.style.cursor=v2Active?'default':'crosshair';
+    heading(tr('Постройки и файлы','Buildings and files'));
     const library = field(
       tr('Мои постройки', 'My buildings'),
       'Library',
@@ -1480,7 +1600,9 @@
         msg.textContent = e.message;
       }
     }).disabled = !state.blocks.length;
-    btn(tr('Очистить план', 'Clear plan'), () => {
+    if(mode) btn(tr('Очистить план', 'Clear plan'), () => {
+      remember();
+      mode.value='exact';syncMode();
       pixels.fill('0');
       custom = [];
       draw();
@@ -1564,10 +1686,45 @@
           msg.textContent = e.message;
         }
       }).classList.add('wide');
-    const draw = () => {
+    let preview, timer;
+    function refresh(){
+      if(v2Active) return;
+      try {
+        preview=city.generate(read(),undefined,{preview:true});
+        info.textContent=preview.warnings.length
+          ? tr('Конфликтов: ','Conflicts: ')+preview.warnings.length
+          : preview.N+' × '+preview.N+' · '+preview.sites.length+tr(' уч.',' lots');
+        info.title=preview.warnings.join('\n');
+      } catch(err) {
+        preview=null;
+        info.textContent=String(err.message);
+      }
+      draw(false);
+    }
+    const draw = (update=true) => {
+      if(update && !v2Active) {
+        clearTimeout(timer);
+        timer=setTimeout(refresh,130);
+      }
+      const N=preview?.N;
       for (let i = 0; i < 4096; i++) {
-        ctx.fillStyle = colors[pixels[i]];
+        let color=colors[pixels[i]];
+        if (preview && pixels[i]==='0') {
+          const x=Math.floor((i%64+0.5)*N/64), z=Math.floor((Math.floor(i/64)+0.5)*N/64);
+          const k=z*N+x, h=preview.ground[k], m=preview.mask[k];
+          const hue=theme.value==='desert'?39:season.value==='winter'?204:season.value==='autumn'?76:125;
+          const light=24+Math.min(18,h*1.6)+((x*13+z*17)%7);
+          color=m===1?'#245888':m===4?'#514338':
+            'hsl('+hue+',24%,'+light+'%)';
+        }
+        ctx.fillStyle = color;
         ctx.fillRect((i % 64) * 6, Math.floor(i / 64) * 6, 6, 6);
+      }
+      if(preview) {
+        const k=384/N;
+        ctx.strokeStyle='#ffce86';
+        for(const site of preview.sites)
+          ctx.strokeRect(192+(site.x-site.a)*k,192+(site.z-site.a)*k,2*site.a*k,2*site.a*k);
       }
       ctx.fillStyle = '#ffffff18';
       for (let i = 0; i < 384; i += 48) {
@@ -1577,7 +1734,7 @@
       ctx.fillStyle = '#fff9';
       ctx.fillRect(185, 192, 15, 1);
       ctx.fillRect(192, 185, 1, 15);
-      if (town && Number(size.value) === town.N) {
+      if (!preview && town && Number(size.value) === town.N) {
         ctx.strokeStyle = '#ffffff55';
         for (const s of town.sites) {
           const k = 384 / town.N;
@@ -1588,7 +1745,7 @@
         ctx.fillStyle = '#ffbb77';
         ctx.fillRect(189 + (lot.x / size.value) * 384, 189 + (lot.z / size.value) * 384, 7, 7);
       }
-      if (town?.spawn && Number(size.value) === town.N) {
+      if (!preview && town?.spawn && Number(size.value) === town.N) {
         const k = 384 / town.N;
         const sx = 192 + town.spawn[0] * k, sz = 192 + town.spawn[2] * k;
         if (town.spawnTarget) {
@@ -1619,14 +1776,26 @@
           b.append(dot, name);
           b.onclick = () => {
             brush = i;
+            width.disabled=[4,6].includes(i);
+            msg.textContent=[
+              tr('Сотрите метку, чтобы вернуть автоматическую генерацию.','Erase marks to restore automatic generation.'),
+              tr('Нарисуйте русло. Оно заменит автоматическую реку.','Draw a channel to replace the automatic river.'),
+              tr('Закрасьте лесные участки. Ползунок «Лес» задаёт густоту.','Paint woodland. Forest controls tree density.'),
+              tr('Проведите дорогу между участками.','Draw a road between lots.'),
+              tr('Щёлкните для размещения дома. Метки заменяют автоматическую застройку.','Click to place houses instead of automatic buildings.'),
+              tr('Закрасьте площадь. Для внутреннего двора сотрите середину.','Paint a plaza. Erase the middle to leave a courtyard.'),
+              tr('Оставьте вокруг замка свободную территорию.','Leave room around the castle.'),
+              tr('Закрасьте возвышенности.','Paint raised terrain.')
+            ][i];
             select();
           };
           return b;
         })
       );
     select();
-    draw();
-    size.oninput = draw;
+    width.disabled=true;
+    fields.oninput=()=>draw();
+    fields.onchange=()=>draw();
     function dab(e) {
       const bounds = map.getBoundingClientRect(),
         x = Math.floor(((e.clientX - bounds.left) * 64) / bounds.width),
@@ -1643,18 +1812,31 @@
       } else {
         const [u, v] = drag || [x, z],
           steps = Math.max(1, Math.abs(u - x), Math.abs(v - z));
-        for (let i = 1; i <= steps; i++)
-          pixels[Math.round(v + ((z - v) * i) / steps) * 64 + Math.round(u + ((x - u) * i) / steps)] = String(brush);
+        const radius=width.disabled ? 0 : (+width.value-1)/2;
+        for (let i=1;i<=steps;i++) {
+          const X=Math.round(u+(x-u)*i/steps), Z=Math.round(v+(z-v)*i/steps);
+          for(let j=-radius;j<=radius;j++) for(let k=-radius;k<=radius;k++){
+            const a=X+j,b=Z+k;
+            if(a>=0 && b>=0 && a<64 && b<64 && j*j+k*k<=(radius+0.4)**2)
+              pixels[b*64+a]=String(brush);
+          }
+          if(!brush) custom=custom.filter(lot=>Math.hypot(
+            Math.floor((lot.x+Math.floor(size.value/2))*64/size.value)-X,
+            Math.floor((lot.z+Math.floor(size.value/2))*64/size.value)-Z)>radius+0.4);
+        }
       }
       drag = [x, z];
       draw();
     }
     map.onpointerdown = (e) => {
+      if(v2Active || e.button!==0 || !e.isPrimary)return;
+      remember();
+      if(autoSwitch){mode.value='exact';syncMode();autoSwitch=false;}
       map.setPointerCapture(e.pointerId);
       dab(e);
     };
     map.onpointermove = (e) => {
-      if (drag) dab(e);
+      if (drag && e.isPrimary && ![4,6].includes(brush)) dab(e);
     };
     map.onlostpointercapture = () => (drag = null);
     const read = () => {
@@ -1687,6 +1869,9 @@
         river: river.value === 'yes',
         walls: walls.value === 'yes',
         seed: +seed.value,
+        ...(enhanced || mode.value==="exact" || +forest.value!==100 || +relief.value!==100
+          ? {landscape:1,exact:mode.value==="exact",forest:+forest.value/100,relief:+relief.value/100} : {}),
+        density:+density.value/100,
         lots: custom,
         sketch: pixels.some((v) => v !== '0') ? pixels.join('') : ''
       });
@@ -1744,7 +1929,9 @@
       }
     };
     sb('CityClose').onclick = () => dialog.close();
-    dialog.onclose = () => cityJob?.();
+    dialog.onclose = () => { clearTimeout(timer); cityJob?.(); };
+    if(v2Active) draw(false);
+    else refresh();
     form.onsubmit = (e) => {
       e.preventDefault();
       try {
@@ -1753,7 +1940,8 @@
         msg.textContent = err.message;
       }
     };
-    dialog.showModal();
+    if(!dialog.open) dialog.showModal();
+    fields.scrollTop=dialog.querySelector('.dialog-body').scrollTop=0;
   }
   sb('CityOpen').onclick = openCity;
   function renderExampleMenu() {
@@ -1761,7 +1949,7 @@
     if (!menu) return;
     const names = t('presets');
     menu.replaceChildren(
-      ...[...names, cityTitle()].map((label, idx) => {
+      ...(plannerEnabled ? [...names, cityTitle()] : names).map((label, idx) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'slot-menu__item ui-focus';
@@ -2028,7 +2216,7 @@
     if (savedPlan && build.completedStage === 'hydrology') {
       delete build.completedStage;
       queueMicrotask(() => {
-        if (draftPlan === savedPlan) status(tr('План восстановлен. Откройте «План города» → «Построить».','Plan recovered. Open City plan → Build.'));
+        if (plannerEnabled && draftPlan === savedPlan) status(tr('План восстановлен. Откройте «План» → «Построить».','Plan recovered. Open Plan → Build.'));
       });
     }
     state = build;
@@ -2091,7 +2279,7 @@
     applyCity,
     connectSource() {
       if (normalScale && town) return;
-      if (draftPlan?.type === city.typeV2 || state.cityV2)
+      if (draftPlan ? draftPlan.type === city.typeV2 : state.cityV2)
         return {
           type: city.typeV2,
           schemaVersion: planV2.SCHEMA_VERSION,
@@ -2111,7 +2299,7 @@
     },
     connectScope() {
       if (normalScale) return { scale: 'normal' };
-      if (town || draftPlan) return { city: true, cityV2: !!town?.isV2, district: area && { min: area.min, max: area.max } };
+      if (town || draftPlan) return { city: true, cityV2: draftPlan ? draftPlan.type===city.typeV2 : !!town?.isV2, district: area && { min: area.min, max: area.max } };
       if (!area) return;
       return area.members
         ? { connected: [...area.members][0].split(',').map(Number) }
